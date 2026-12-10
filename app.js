@@ -11256,7 +11256,161 @@ const QuickKitApp = () => {
                     'A premium website must achieve supreme search dominance while unlocking absolute commercial viability. We integrate technical on-page and programmatic SEO frameworks into the core architecture of every platform, compiling structured JSON-LD schemas and fine-tuning Core Web Vitals to guarantee 100% indexability on search engines. Additionally, we possess specialized expertise in optimizing high-yield monetization structures, embedding clean ad unit platforms like Adsterra, Advertica, and Monetag. We safely deploy ad delivery loops and user tracking metrics without degrading layout stability, causing script blocks, or interrupting user interfaces.'
                 )
             ),
+React.createElement('div', { style: sectionStyle },
+    React.createElement('div', { style: glowLineStyle('#00d2ff') }),
+    
+    // Heading Section
+    React.createElement('div', { 
+        style: { 
+            display: 'flex', 
+            gap: '12px', 
+            alignItems: 'center', 
+            marginBottom: '25px',
+            flexWrap: 'wrap'
+        } 
+    },
+        React.createElement('span', { style: { color: '#00d2ff', fontSize: '1.5rem' } }, '✦'),
+        React.createElement('h3', { 
+            style: { 
+                color: '#ffffff', 
+                fontSize: 'clamp(1.35rem, 4vw, 1.75rem)', 
+                fontWeight: '700', 
+                margin: 0,
+                lineHeight: '1.3'
+            } 
+        }, 'Strategic Alliance: Apex Code × Zarvix Digital')
+    ),
 
+    // Dual Brand Showcase (Premium & Fully Mobile Responsive)
+    React.createElement('div', { 
+        style: { 
+            display: 'flex', 
+            justifyContent: 'center', 
+            alignItems: 'center', 
+            gap: 'clamp(16px, 4vw, 35px)', 
+            margin: '30px 0',
+            padding: 'clamp(20px, 4vw, 30px)',
+            background: 'linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(0,210,255,0.03) 100%)',
+            borderRadius: '20px',
+            border: '1px solid rgba(0, 210, 255, 0.18)',
+            flexWrap: 'wrap',
+            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.35)'
+        } 
+    },
+        // Brand 1: Apex Code
+        React.createElement('div', { 
+            style: { 
+                display: 'flex', 
+                flexDirection: 'column', 
+                alignItems: 'center', 
+                textAlign: 'center',
+                flex: '1 1 130px',
+                maxWidth: '200px'
+            } 
+        },
+            React.createElement('img', { 
+                src: 'header.jpeg', // Apex Code Logo
+                alt: 'Apex Code - Software Engineering & Web Development',
+                style: { 
+                    width: 'clamp(85px, 22vw, 135px)', 
+                    height: 'clamp(85px, 22vw, 135px)', 
+                    borderRadius: '50%', 
+                    objectFit: 'cover',
+                    border: '2px solid #00d2ff',
+                    boxShadow: '0 0 22px rgba(0, 210, 255, 0.45)',
+                    marginBottom: '12px'
+                } 
+            }),
+            React.createElement('span', { 
+                style: { 
+                    color: '#ffffff', 
+                    fontWeight: '700', 
+                    fontSize: 'clamp(0.95rem, 2.5vw, 1.15rem)',
+                    letterSpacing: '0.5px'
+                } 
+            }, 'APEX CODE'),
+            React.createElement('span', { 
+                style: { 
+                    color: '#00d2ff', 
+                    fontSize: 'clamp(0.75rem, 2vw, 0.85rem)',
+                    marginTop: '3px'
+                } 
+            }, 'Software Engineering')
+        ),
+
+        // Partnership Connector Badge
+        React.createElement('div', { 
+            style: { 
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: 'clamp(36px, 8vw, 46px)',
+                height: 'clamp(36px, 8vw, 46px)',
+                borderRadius: '50%',
+                background: 'rgba(0, 210, 255, 0.12)',
+                border: '1px solid rgba(0, 210, 255, 0.4)',
+                color: '#00d2ff', 
+                fontSize: 'clamp(1.1rem, 3vw, 1.4rem)', 
+                fontWeight: '700',
+                boxShadow: '0 0 15px rgba(0, 210, 255, 0.25)'
+            } 
+        }, '✕'),
+
+        // Brand 2: Zarvix Digital
+        React.createElement('div', { 
+            style: { 
+                display: 'flex', 
+                flexDirection: 'column', 
+                alignItems: 'center', 
+                textAlign: 'center',
+                flex: '1 1 130px',
+                maxWidth: '200px'
+            } 
+        },
+            React.createElement('img', { 
+                src: 'zarvix.jpeg', // Zarvix Digital Logo
+                alt: 'Zarvix Digital - Where Innovation Meets Results',
+                style: { 
+                    width: 'clamp(85px, 22vw, 135px)', 
+                    height: 'clamp(85px, 22vw, 135px)', 
+                    borderRadius: '50%', 
+                    objectFit: 'cover',
+                    border: '2px solid #3b82f6',
+                    boxShadow: '0 0 22px rgba(59, 130, 246, 0.45)',
+                    marginBottom: '12px'
+                } 
+            }),
+            React.createElement('span', { 
+                style: { 
+                    color: '#ffffff', 
+                    fontWeight: '700', 
+                    fontSize: 'clamp(0.95rem, 2.5vw, 1.15rem)',
+                    letterSpacing: '0.5px'
+                } 
+            }, 'ZARVIX DIGITAL'),
+            React.createElement('span', { 
+                style: { 
+                    color: '#60a5fa', 
+                    fontSize: 'clamp(0.75rem, 2vw, 0.85rem)',
+                    marginTop: '3px'
+                } 
+            }, 'Software Engineering')
+        )
+    ),
+
+    // Partnership Description Paragraph
+    React.createElement('p', { 
+        style: { 
+            color: 'rgba(255,255,255,0.8)', 
+            lineHeight: '1.85', 
+            fontSize: 'clamp(0.95rem, 2.5vw, 1.1rem)', 
+            fontWeight: '300',
+            margin: 0
+        } 
+    },
+        'Apex Code and Zarvix Digital operate in a dedicated strategic partnership to deliver complete, enterprise-grade digital ecosystems under one unified vision. Combining Apex Code’s mastery in custom software engineering, high-performance web architecture, and scalable e-commerce development with Zarvix Digital’s results-driven digital strategy, brand innovation, and growth solutions, our alliance transforms ambitious ideas into market-leading digital products. Together, we engineer seamless, future-ready platforms designed for maximum reliability, aesthetic excellence, and measurable business success.'
+    )
+),
             // 📊 PREMIUM STATS GRID
             React.createElement('div', {
                 style: {
