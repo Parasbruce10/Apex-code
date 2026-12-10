@@ -11283,120 +11283,129 @@ React.createElement('div', { style: sectionStyle },
 
     // Dual Brand Showcase (Premium & Fully Mobile Responsive)
     React.createElement('div', { 
+    style: { 
+        display: 'flex', 
+        justifyContent: 'space-evenly', 
+        alignItems: 'center', 
+        gap: 'clamp(8px, 2.5vw, 35px)', 
+        margin: '30px 0',
+        padding: 'clamp(16px, 4vw, 30px) clamp(10px, 3vw, 25px)',
+        background: 'linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(0,210,255,0.03) 100%)',
+        borderRadius: '20px',
+        border: '1px solid rgba(0, 210, 255, 0.18)',
+        flexWrap: 'nowrap',
+        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.35)'
+    } 
+},
+    // Brand 1: Apex Code
+    React.createElement('div', { 
         style: { 
             display: 'flex', 
-            justifyContent: 'center', 
+            flexDirection: 'column', 
             alignItems: 'center', 
-            gap: 'clamp(16px, 4vw, 35px)', 
-            margin: '30px 0',
-            padding: 'clamp(20px, 4vw, 30px)',
-            background: 'linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(0,210,255,0.03) 100%)',
-            borderRadius: '20px',
-            border: '1px solid rgba(0, 210, 255, 0.18)',
-            flexWrap: 'wrap',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.35)'
+            textAlign: 'center',
+            flex: '1 1 0',
+            minWidth: 0
         } 
     },
-        // Brand 1: Apex Code
-        React.createElement('div', { 
+        React.createElement('img', { 
+            src: 'header.jpeg',
+            alt: 'Apex Code - Software Engineering & Web Development',
             style: { 
-                display: 'flex', 
-                flexDirection: 'column', 
-                alignItems: 'center', 
-                textAlign: 'center',
-                flex: '1 1 130px',
-                maxWidth: '200px'
+                width: 'clamp(72px, 21vw, 135px)', 
+                height: 'clamp(72px, 21vw, 135px)', 
+                aspectRatio: '1 / 1',
+                flexShrink: 0,
+                borderRadius: '50%', 
+                objectFit: 'cover',
+                border: '2px solid #00d2ff',
+                boxShadow: '0 0 22px rgba(0, 210, 255, 0.45)',
+                marginBottom: '10px'
             } 
-        },
-            React.createElement('img', { 
-                src: 'header.jpeg', // Apex Code Logo
-                alt: 'Apex Code - Software Engineering & Web Development',
-                style: { 
-                    width: 'clamp(85px, 22vw, 135px)', 
-                    height: 'clamp(85px, 22vw, 135px)', 
-                    borderRadius: '50%', 
-                    objectFit: 'cover',
-                    border: '2px solid #00d2ff',
-                    boxShadow: '0 0 22px rgba(0, 210, 255, 0.45)',
-                    marginBottom: '12px'
-                } 
-            }),
-            React.createElement('span', { 
-                style: { 
-                    color: '#ffffff', 
-                    fontWeight: '700', 
-                    fontSize: 'clamp(0.95rem, 2.5vw, 1.15rem)',
-                    letterSpacing: '0.5px'
-                } 
-            }, 'APEX CODE'),
-            React.createElement('span', { 
-                style: { 
-                    color: '#00d2ff', 
-                    fontSize: 'clamp(0.75rem, 2vw, 0.85rem)',
-                    marginTop: '3px'
-                } 
-            }, 'Software Engineering')
-        ),
-
-        // Partnership Connector Badge
-        React.createElement('div', { 
+        }),
+        React.createElement('span', { 
             style: { 
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: 'clamp(36px, 8vw, 46px)',
-                height: 'clamp(36px, 8vw, 46px)',
-                borderRadius: '50%',
-                background: 'rgba(0, 210, 255, 0.12)',
-                border: '1px solid rgba(0, 210, 255, 0.4)',
+                color: '#ffffff', 
+                fontWeight: '700', 
+                fontSize: 'clamp(0.82rem, 2.8vw, 1.15rem)',
+                letterSpacing: '0.4px',
+                lineHeight: '1.2'
+            } 
+        }, 'APEX CODE'),
+        React.createElement('span', { 
+            style: { 
                 color: '#00d2ff', 
-                fontSize: 'clamp(1.1rem, 3vw, 1.4rem)', 
-                fontWeight: '700',
-                boxShadow: '0 0 15px rgba(0, 210, 255, 0.25)'
+                fontSize: 'clamp(0.68rem, 2.2vw, 0.85rem)',
+                marginTop: '4px',
+                lineHeight: '1.2'
             } 
-        }, '✕'),
-
-        // Brand 2: Zarvix Digital
-        React.createElement('div', { 
-            style: { 
-                display: 'flex', 
-                flexDirection: 'column', 
-                alignItems: 'center', 
-                textAlign: 'center',
-                flex: '1 1 130px',
-                maxWidth: '200px'
-            } 
-        },
-            React.createElement('img', { 
-                src: 'zarvix.jpeg', // Zarvix Digital Logo
-                alt: 'Zarvix Digital - Where Innovation Meets Results',
-                style: { 
-                    width: 'clamp(85px, 22vw, 135px)', 
-                    height: 'clamp(85px, 22vw, 135px)', 
-                    borderRadius: '50%', 
-                    objectFit: 'cover',
-                    border: '2px solid #3b82f6',
-                    boxShadow: '0 0 22px rgba(59, 130, 246, 0.45)',
-                    marginBottom: '12px'
-                } 
-            }),
-            React.createElement('span', { 
-                style: { 
-                    color: '#ffffff', 
-                    fontWeight: '700', 
-                    fontSize: 'clamp(0.95rem, 2.5vw, 1.15rem)',
-                    letterSpacing: '0.5px'
-                } 
-            }, 'ZARVIX DIGITAL'),
-            React.createElement('span', { 
-                style: { 
-                    color: '#60a5fa', 
-                    fontSize: 'clamp(0.75rem, 2vw, 0.85rem)',
-                    marginTop: '3px'
-                } 
-            }, 'Software Engineering')
-        )
+        }, 'Software Engineering')
     ),
+
+    // Partnership Connector Badge
+    React.createElement('div', { 
+        style: { 
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+            width: 'clamp(28px, 7vw, 46px)',
+            height: 'clamp(28px, 7vw, 46px)',
+            borderRadius: '50%',
+            background: 'rgba(0, 210, 255, 0.12)',
+            border: '1px solid rgba(0, 210, 255, 0.4)',
+            color: '#00d2ff', 
+            fontSize: 'clamp(0.9rem, 2.8vw, 1.4rem)', 
+            fontWeight: '700',
+            boxShadow: '0 0 15px rgba(0, 210, 255, 0.25)'
+        } 
+    }, '✕'),
+
+    // Brand 2: Zarvix Digital
+    React.createElement('div', { 
+        style: { 
+            display: 'flex', 
+            flexDirection: 'column', 
+            alignItems: 'center', 
+            textAlign: 'center',
+            flex: '1 1 0',
+            minWidth: 0
+        } 
+    },
+        React.createElement('img', { 
+            src: 'zarvix.jpeg',
+            alt: 'Zarvix Digital - Where Innovation Meets Results',
+            style: { 
+                width: 'clamp(72px, 21vw, 135px)', 
+                height: 'clamp(72px, 21vw, 135px)', 
+                aspectRatio: '1 / 1',
+                flexShrink: 0,
+                borderRadius: '50%', 
+                objectFit: 'cover',
+                border: '2px solid #3b82f6',
+                boxShadow: '0 0 22px rgba(59, 130, 246, 0.45)',
+                marginBottom: '10px'
+            } 
+        }),
+        React.createElement('span', { 
+            style: { 
+                color: '#ffffff', 
+                fontWeight: '700', 
+                fontSize: 'clamp(0.82rem, 2.8vw, 1.15rem)',
+                letterSpacing: '0.4px',
+                lineHeight: '1.2'
+            } 
+        }, 'ZARVIX DIGITAL'),
+        React.createElement('span', { 
+            style: { 
+                color: '#60a5fa', 
+                fontSize: 'clamp(0.68rem, 2.2vw, 0.85rem)',
+                marginTop: '4px',
+                lineHeight: '1.2'
+            } 
+        }, 'Software Engineering')
+    )
+),
 
     // Partnership Description Paragraph
     React.createElement('p', { 
