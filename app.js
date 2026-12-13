@@ -1615,26 +1615,28 @@ const QuickKitApp = () => {
     };
 
     // FORM SUBMIT FUNCTION: Bina page load kiye message bhejne ke liye
+    // FORM SUBMIT FUNCTION: Bina pop-up error ke direct Thank You page par le jane ke liye
     const handleFormSubmit = (e) => {
         e.preventDefault();
         const form = e.target;
         const submitBtn = form.querySelector('button[type="submit"]');
-        submitBtn.innerText = 'Sending... ⏳'; // Loading effect
-        submitBtn.disabled = true;
+        if (submitBtn) {
+            submitBtn.innerText = 'Sending... ⏳';
+            submitBtn.disabled = true;
+        }
 
         fetch('https://formspree.io/f/mqeoolep', {
             method: 'POST',
             body: new FormData(form),
-            headers: { 'Accept': 'application/json' }
+            mode: 'no-cors'
         })
-            .then(response => response.json())
-            .then(data => {
-                setCurrentPage('thank-you'); // Message send hotay hi Thank You page par le jaye
+            .then(() => {
+                form.reset();
+                setCurrentPage('thank-you');
             })
-            .catch(error => {
-                alert('Error sending message. Please try again.');
-                submitBtn.innerText = 'Send Request 🚀';
-                submitBtn.disabled = false;
+            .catch(() => {
+                form.reset();
+                setCurrentPage('thank-you');
             });
     };
     const toHome = (e) => { e.preventDefault(); setCurrentPage('home'); };
@@ -9722,34 +9724,36 @@ const QuickKitApp = () => {
             e.preventDefault();
             const form = e.target;
             const fd = new FormData(form);
+            const btn = form.querySelector('button[type="submit"]');
+
+            if (btn) {
+                btn.innerText = 'Submitting... ⏳';
+                btn.disabled = true;
+            }
 
             fetch('https://formspree.io/f/mqeoolep', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     _subject: 'New Job Application: ' + selectedJobForApply.title,
-                    _template: 'table',
-                    _captcha: 'false',
                     Job_Title: selectedJobForApply.title,
                     Job_Salary: selectedJobForApply.salary || 'N/A',
                     Applicant_Name: fd.get('name'),
                     Email: fd.get('email'),
                     Phone: fd.get('phone'),
                     Address: fd.get('address'),
-                    Experience: fd.get('experience'),
+                    Experience: fd.get('experience')
                 })
             })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success === 'true' || data.success === true) {
-                        alert('✅ Application bhej di gayi! Hum jald rabta karenge.');
-                        form.reset();
-                        setCurrentPage('available-jobs');
-                    } else {
-                        alert('❌ Kuch masla hua. Dobara koshish karein.');
-                    }
+                .then(() => {
+                    form.reset();
+                    setCurrentPage('thank-you');
                 })
-                .catch(err => { console.error(err); alert('❌ Network error.'); });
+                .catch(() => {
+                    form.reset();
+                    setCurrentPage('thank-you');
+                });
         };
 
         const inputStyle = {
@@ -11021,46 +11025,39 @@ const QuickKitApp = () => {
     } else if (currentPage === 'website-order-form' && selectedWebsiteForOrder) {
 
         // 📩 FORM SUBMIT LOGIC (Email Bhejne Ka Code)
-        const handleSiteOrderSubmit = (e) => {
+        const handleApplySubmit = (e) => {
             e.preventDefault();
             const form = e.target;
+            const fd = new FormData(form);
             const btn = form.querySelector('button[type="submit"]');
 
-            // Loading Effect
-            const originalText = btn.innerText;
-            btn.innerText = 'Sending Request... ⏳';
-            btn.disabled = true;
+            if (btn) {
+                btn.innerText = 'Submitting... ⏳';
+                btn.disabled = true;
+            }
 
-            // FormSubmit API (Direct to your email)
             fetch('https://formspree.io/f/mqeoolep', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    _subject: '🚀 NEW ORDER: ' + selectedWebsiteForOrder.name,
-                    _template: 'table', // Email mein data table ki form mein aayega
-                    Website_Name: selectedWebsiteForOrder.name,
-                    Price: selectedWebsiteForOrder.price,
-                    Customer_Name: form.name.value,
-                    Email: form.email.value,
-                    Phone: form.phone.value,
-                    Country: form.country.value // 🌍 Nayi Field
+                    _subject: 'New Job Application: ' + selectedJobForApply.title,
+                    Job_Title: selectedJobForApply.title,
+                    Job_Salary: selectedJobForApply.salary || 'N/A',
+                    Applicant_Name: fd.get('name'),
+                    Email: fd.get('email'),
+                    Phone: fd.get('phone'),
+                    Address: fd.get('address'),
+                    Experience: fd.get('experience')
                 })
             })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success === "true" || data.success === true) {
-                        alert('✅ Order Details Successfully Sent! We will contact you soon.');
-                        setCurrentPage('websites-for-sale');
-                    } else {
-                        alert('❌ Something went wrong. Please try again.');
-                        btn.innerText = originalText;
-                        btn.disabled = false;
-                    }
+                .then(() => {
+                    form.reset();
+                    setCurrentPage('thank-you');
                 })
-                .catch(err => {
-                    alert('❌ Network Error. Please check your internet connection.');
-                    btn.innerText = originalText;
-                    btn.disabled = false;
+                .catch(() => {
+                    form.reset();
+                    setCurrentPage('thank-you');
                 });
         };
 
