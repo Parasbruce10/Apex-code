@@ -9723,7 +9723,7 @@ const QuickKitApp = () => {
             const form = e.target;
             const fd = new FormData(form);
 
-            fetch('https://formsubmit.co/ajax/book.apexcode@gmail.com', {
+            fetch('https://formspree.io/f/mqeoolep', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify({
@@ -11032,7 +11032,7 @@ const QuickKitApp = () => {
             btn.disabled = true;
 
             // FormSubmit API (Direct to your email)
-            fetch('https://formsubmit.co/ajax/book.apexcode@gmail.com', {
+            fetch('https://formspree.io/f/mqeoolep', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify({
