@@ -211,28 +211,48 @@ const EngineeringSlider = () => {
     const baseSlides = [
         {
             tag: 'Custom Codebase',
-            title: 'Full-Stack Web Development',
-            img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80'
+            title: 'Full-Stack Web Engineering',
+            subtitle: 'Bespoke React, Python & High-Velocity Cloud Architecture',
+            badge: '50K – 200K PKR',
+            icon: '⚡',
+            accent: '#00f2fe',
+            img: 'https://images.unsplash.com/photo-1618477388954-7852f32655ec?auto=format&fit=crop&w=1200&q=85'
         },
         {
             tag: 'E-Commerce',
-            title: 'Shopify Storefront Architecture',
-            img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80'
+            title: 'Shopify Brand Architecture',
+            subtitle: 'High-Converting Luxury Storefronts Engineered to Scale',
+            badge: '25K – 90K PKR',
+            icon: '🛍️',
+            accent: '#ff007f',
+            img: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1200&q=85'
         },
         {
             tag: 'CMS & Scalability',
-            title: 'Custom WordPress Platforms',
-            img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80'
+            title: 'Enterprise WordPress Systems',
+            subtitle: 'Ultra-Fast Custom Themes, WooCommerce & SEO Infrastructure',
+            badge: '35K – 150K PKR',
+            icon: '🌐',
+            accent: '#a855f7',
+            img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85'
         },
         {
             tag: 'Monetization',
-            title: 'Google AdSense & Revenue Setup',
-            img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80'
+            title: 'AdSense & Revenue Optimization',
+            subtitle: 'Strategic Ad Placements & High-Yield Approval Architecture',
+            badge: 'HIGH-YIELD SETUP',
+            icon: '💎',
+            accent: '#10b981',
+            img: 'https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1200&q=85'
         },
         {
             tag: 'Creative Production',
-            title: 'Asera & Video Montage Editing',
-            img: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=80'
+            title: 'Cinema-Grade Video & Montage',
+            subtitle: 'High-Retention Visual Storytelling, VFX & Brand Edits',
+            badge: '4K STUDIO EDIT',
+            icon: '🎬',
+            accent: '#fbbf24',
+            img: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1200&q=85'
         }
     ];
 
@@ -469,6 +489,8 @@ const websiteSaleDetails = [
         img: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=600&q=80"
     }
 ];
+
+
 
 // 🌟 2. RENDER LOGIC (Zigzag Layout with Premium CSS)
 const renderSaleDetailsBlocks = () => {
@@ -738,293 +760,294 @@ const FloatingContactWidget = () => {
 
     // Enhanced English Smart Bot Logic
     const generateBotResponse = (userText) => {
-    const text = userText.toLowerCase().trim();
+        const text = userText.toLowerCase().trim();
 
-    // 🔍 Helper: Exact word/phrase matcher (taake "hi" se "which" ya "hiring" match na ho)
-    const hasWord = (words) =>
-        words.some((word) => new RegExp(`\\b${word}\\b`, 'i').test(text));
+        // 🔍 Helper: Exact word/phrase matcher (taake "hi" se "which" ya "hiring" match na ho)
+        const hasWord = (words) =>
+            words.some((word) => new RegExp(`\\b${word}\\b`, 'i').test(text));
 
-    const hasPhrase = (phrases) =>
-        phrases.some((phrase) => text.includes(phrase));
+        const hasPhrase = (phrases) =>
+            phrases.some((phrase) => text.includes(phrase));
 
-    // 🌐 Detect Roman Urdu vs English
-    const romanUrduMarkers = [
-        'kya', 'kia', 'kaise', 'kesy', 'kese', 'hai', 'hy', 'hain', 'hen',
-        'kitne', 'kitny', 'kitna', 'kitni', 'chahiye', 'chahye', 'banwani',
-        'bnwani', 'banani', 'bnani', 'krwani', 'karwani', 'krna', 'karna',
-        'bhai', 'yar', 'yaar', 'salam', 'aoa', 'assalam', 'kaam', 'kam',
-        'paisay', 'paise', 'paisy', 'qeemat', 'kimat', 'mujhe', 'mjhy', 'mjhe',
-        'ap', 'aap', 'tum', 'konsi', 'kon si', 'konsa', 'batao', 'btao',
-        'btayen', 'batayen', 'rabta', 'baat', 'bat', 'sakte', 'sakty',
-        'milega', 'milegi', 'hogaya', 'hoga', 'hogi', 'acha', 'theek', 'thik',
-        'shukriya', 'meherbani', 'nahi', 'nhi', 'ni', 'aur', 'or', 'mein', 'mi',
-        'per', 'par', 'pai', 'pe', 'wala', 'wali', 'walay', 'waly', 'khud',
-        'dunga', 'denge', 'dega', 'naukri', 'bani banayi'
-    ];
-    const isUrdu = hasWord(romanUrduMarkers);
+        // 🌐 Detect Roman Urdu vs English
+        const romanUrduMarkers = [
+            'kya', 'kia', 'kaise', 'kesy', 'kese', 'hai', 'hy', 'hain', 'hen',
+            'kitne', 'kitny', 'kitna', 'kitni', 'chahiye', 'chahye', 'banwani',
+            'bnwani', 'banani', 'bnani', 'krwani', 'karwani', 'krna', 'karna',
+            'bhai', 'yar', 'yaar', 'salam', 'aoa', 'assalam', 'kaam', 'kam',
+            'paisay', 'paise', 'paisy', 'qeemat', 'kimat', 'mujhe', 'mjhy', 'mjhe',
+            'ap', 'aap', 'tum', 'konsi', 'kon si', 'konsa', 'batao', 'btao',
+            'btayen', 'batayen', 'rabta', 'baat', 'bat', 'sakte', 'sakty',
+            'milega', 'milegi', 'hogaya', 'hoga', 'hogi', 'acha', 'theek', 'thik',
+            'shukriya', 'meherbani', 'nahi', 'nhi', 'ni', 'aur', 'or', 'mein', 'mi',
+            'per', 'par', 'pai', 'pe', 'wala', 'wali', 'walay', 'waly', 'khud',
+            'dunga', 'denge', 'dega', 'naukri', 'bani banayi'
+        ];
+        const isUrdu = hasWord(romanUrduMarkers);
 
-    // =========================================================
-    // 1. PLATFORM-SPECIFIC PRICING & PACKAGES (Aapke Exact Rates)
-    // =========================================================
+        // =========================================================
+        // 1. PLATFORM-SPECIFIC PRICING & PACKAGES (Aapke Exact Rates)
+        // =========================================================
 
-    // 💻 A. CODEBASE / CUSTOM DEVELOPMENT (50k / 100k / 200k)
-    if (
-        hasPhrase(['codebase', 'code base', 'custom web', 'custom site', 'custom website', 'react', 'python', 'flask', 'full stack', 'fullstack', 'coding'])
-    ) {
+        // 💻 A. CODEBASE / CUSTOM DEVELOPMENT (50k / 100k / 200k)
+        if (
+            hasPhrase(['codebase', 'code base', 'custom web', 'custom site', 'custom website', 'react', 'python', 'flask', 'full stack', 'fullstack', 'coding'])
+        ) {
+            return isUrdu
+                ? "💻 **Custom Codebase Web Development Packages (React / Python / Full-Stack):**\n\n" +
+                "• 🔹 **Basic Plan — 50,000 PKR (50k):** Custom responsive design, fast performance, aur essential business pages.\n" +
+                "• 🚀 **Standard Plan — 100,000 PKR (100k):** Multi-page custom web app, admin panel/backend integration, aur advanced animations.\n" +
+                "• 👑 **Premium Plan — 200,000 PKR (200k):** Complete enterprise-grade custom system, full database, APIs, high-end UI/UX aur priority support.\n\n" +
+                "Aap in mein se kaunsa plan select karna chahenge? Order ke liye WhatsApp par rabta karein: **+92 342 1287734**"
+                : "💻 **Custom Codebase Web Development Packages (React / Python / Full-Stack):**\n\n" +
+                "• 🔹 **Basic Plan — 50,000 PKR (50k):** Custom responsive UI, high-speed performance, and essential business sections.\n" +
+                "• 🚀 **Standard Plan — 100,000 PKR (100k):** Multi-page custom web application with tailored backend/admin integration and modern UI/UX.\n" +
+                "• 👑 **Premium Plan — 200,000 PKR (200k):** Full-scale enterprise solution, custom APIs, database architecture, and priority support.\n\n" +
+                "Which plan fits your project best? Connect with us on WhatsApp to get started: **+92 342 1287734**";
+        }
+
+        // 📝 B. WORDPRESS DEVELOPMENT (35k / 75k / 150k)
+        if (hasPhrase(['wordpress', 'word press', 'wp', 'woocommerce', 'elementor'])) {
+            return isUrdu
+                ? "📝 **WordPress Website Development Packages:**\n\n" +
+                "• 🔹 **Basic Plan — 35,000 PKR (35k):** Clean business ya blog website, mobile-friendly design aur basic speed optimization.\n" +
+                "• 🚀 **Standard Plan — 75,000 PKR (75k):** Professional multi-page company website ya WooCommerce store with premium theme & SEO setup.\n" +
+                "• 👑 **Premium Plan — 150,000 PKR (150k):** High-converting custom WordPress/E-Commerce platform, advanced security, speed optimization aur complete setup.\n\n" +
+                "Batayein aap ko kaunsa package chahiye? WhatsApp: **+92 342 1287734**"
+                : "📝 **WordPress Website Development Packages:**\n\n" +
+                "• 🔹 **Basic Plan — 35,000 PKR (35k):** Sleek business or blog website, mobile-responsive layout, and core setup.\n" +
+                "• 🚀 **Standard Plan — 75,000 PKR (75k):** Full-featured multi-page business site or WooCommerce store with premium styling & on-page SEO.\n" +
+                "• 👑 **Premium Plan — 150,000 PKR (150k):** Custom high-converting WordPress/E-Commerce store with advanced integrations, speed & security.\n\n" +
+                "Would you like to proceed with one of these plans? WhatsApp: **+92 342 1287734**";
+        }
+
+        // 🛍️ C. SHOPIFY STORE DEVELOPMENT (25k / 50k / 90k)
+        if (hasPhrase(['shopify', 'ecommerce', 'e-commerce', 'online store', 'dropshipping'])) {
+            return isUrdu
+                ? "🛍️ **Shopify Store Development Packages:**\n\n" +
+                "• 🔹 **Basic Plan — 25,000 PKR (25k):** Ready-to-launch Shopify store setup, essential pages, payment & shipping configuration.\n" +
+                "• 🚀 **Standard Plan — 50,000 PKR (50k):** Branded custom store design, product collections, conversion apps aur mobile optimization.\n" +
+                "• 👑 **Premium Plan — 90,000 PKR (90k):** High-converting luxury brand store, custom sections, speed optimization, SEO aur complete launch setup.\n\n" +
+                "Kaunsa Shopify plan aap ke business ke liye best rahega? WhatsApp: **+92 342 1287734**"
+                : "🛍️ **Shopify Store Development Packages:**\n\n" +
+                "• 🔹 **Basic Plan — 25,000 PKR (25k):** Clean, ready-to-launch Shopify store with core pages, payment & shipping setup.\n" +
+                "• 🚀 **Standard Plan — 50,000 PKR (50k):** Custom branded theme styling, organized collections, conversion-boosting apps & mobile UX.\n" +
+                "• 👑 **Premium Plan — 90,000 PKR (90k):** Luxury high-converting Shopify brand store with custom layouts, speed tuning & full launch setup.\n\n" +
+                "Let us know which Shopify package you'd like to book! WhatsApp: **+92 342 1287734**";
+        }
+
+        // 🎯 D. PORTFOLIO / 1-PAGE WEBSITE (15k - Client provides domain)
+        if (
+            hasPhrase(['portfolio', '1 page', '1-page', 'one page', 'single page', 'landing page', '15k'])
+        ) {
+            return isUrdu
+                ? "🎯 **Portfolio / 1-Page Website Package — 15,000 PKR (15k):**\n\n" +
+                "• ✨ **Price:** Sirf **15,000 PKR**\n" +
+                "• 🌐 **Domain Note:** Is package mein **domain client khud provide karega**.\n" +
+                "• 🚀 **Features:** Modern high-end single-page design, mobile responsive layout, fast loading aur direct WhatsApp/Contact integration.\n\n" +
+                "Apni Portfolio ya 1-Page website aaj hi book karne ke liye WhatsApp karein: **+92 342 1287734**"
+                : "🎯 **Portfolio / 1-Page Website Package — 15,000 PKR (15k):**\n\n" +
+                "• ✨ **Price:** Only **15,000 PKR**\n" +
+                "• 🌐 **Domain Policy:** Please note that **the domain will be provided by the client** in this plan.\n" +
+                "• 🚀 **Includes:** Modern sleek single-page UI, full mobile responsiveness, fast load speed, and direct WhatsApp/Contact integration.\n\n" +
+                "Ready to launch your Portfolio or 1-Page site? Message us on WhatsApp: **+92 342 1287734**";
+        }
+
+        // 📋 E. ALL PRICES / COMPLETE RATE LIST
+        if (
+            hasPhrase(['all price', 'all plan', 'full list', 'rate list', 'sab ki price', 'sari price', 'all packages'])
+        ) {
+            return isUrdu
+                ? "💎 **Apex Code — Complete Web Development Price List:**\n\n" +
+                "1️⃣ **Codebase (Custom):** Basic **50k** | Standard **100k** | Premium **200k** PKR\n" +
+                "2️⃣ **WordPress:** Basic **35k** | Standard **75k** | Premium **150k** PKR\n" +
+                "3️⃣ **Shopify:** Basic **25k** | Standard **50k** | Premium **90k** PKR\n" +
+                "4️⃣ **Portfolio / 1-Page Website:** **15k** PKR *(Domain client khud provide karega)*\n\n" +
+                "Aap kis category mein apni website banwana chahte hain?"
+                : "💎 **Apex Code — Complete Web Development Rate Card:**\n\n" +
+                "1️⃣ **Codebase (Custom):** Basic **50k** | Standard **100k** | Premium **200k** PKR\n" +
+                "2️⃣ **WordPress:** Basic **35k** | Standard **75k** | Premium **150k** PKR\n" +
+                "3️⃣ **Shopify:** Basic **25k** | Standard **50k** | Premium **90k** PKR\n" +
+                "4️⃣ **Portfolio / 1-Page Website:** **15k** PKR *(Domain provided by client)*\n\n" +
+                "Which category would you like to get started with?";
+        }
+
+        // 💰 F. GENERAL PRICING / COST QUERY (Pehle platform poochega!)
+        if (
+            hasWord(['price', 'pricing', 'rate', 'rates', 'cost', 'pkr', 'charges', 'plan', 'plans', 'package', 'packages', 'fee', 'budget', 'cheap', 'expensive', 'paisay', 'paise', 'paisy', 'qeemat', 'kimat', 'kitne', 'kitny', 'kitna', 'kitni']) ||
+            hasPhrase(['how much', 'kya rate', 'kia rate'])
+        ) {
+            return isUrdu
+                ? "Apex Code mein hum har business ke liye high-end websites banate hain! 💎\n\n" +
+                "Exact price batane ke liye pehle yeh batayein ke **aap ko kis par web development karwani hai?**\n\n" +
+                "1️⃣ **Codebase** (Custom React / Python)\n" +
+                "2️⃣ **WordPress**\n" +
+                "3️⃣ **Shopify**\n" +
+                "4️⃣ **Portfolio / 1-Page Website**\n\n" +
+                "Bas in mein se kisi ek ka naam likh kar bhejein (jaise *'Codebase'*, *'WordPress'*, *'Shopify'* ya *'Portfolio'*), main aap ko uske complete packages aur rates bata dunga! 🚀"
+                : "At Apex Code, we craft high-converting, premium websites tailored to your goals! 💎\n\n" +
+                "To share the exact packages with you, please let me know **which platform you want your website built on:**\n\n" +
+                "1️⃣ **Codebase** (Custom React / Python)\n" +
+                "2️⃣ **WordPress**\n" +
+                "3️⃣ **Shopify**\n" +
+                "4️⃣ **Portfolio / 1-Page Website**\n\n" +
+                "Simply reply with the platform name (e.g., *'Codebase'*, *'WordPress'*, *'Shopify'*, or *'Portfolio'*) and I'll share the exact pricing tiers! 🚀";
+        }
+
+        // =========================================================
+        // 2. ESSENTIAL AGENCY QUERIES (Time, Payment, Domain, SEO, Jobs, Ready Sites)
+        // =========================================================
+
+        // ⏳ Delivery Time / Timeline
+        if (
+            hasWord(['time', 'days', 'duration', 'delivery', 'deadline', 'din', 'waqt', 'kab']) ||
+            hasPhrase(['how long', 'kitne din', 'kitny din', 'kab tak'])
+        ) {
+            return isUrdu
+                ? "⏳ **Project Delivery Timeline:**\n\n" +
+                "• **Portfolio / 1-Page Website:** 2 se 4 din\n" +
+                "• **Shopify / WordPress Store:** 5 se 10 din\n" +
+                "• **Custom Codebase Web App:** 2 se 4 haftay (features ke mutabiq)\n\n" +
+                "Hum har project ko waqt par aur full quality ke saath deliver karte hain! 🚀"
+                : "⏳ **Estimated Project Delivery Timeline:**\n\n" +
+                "• **Portfolio / 1-Page Website:** 2 to 4 days\n" +
+                "• **Shopify / WordPress Website:** 5 to 10 days\n" +
+                "• **Custom Codebase Application:** 2 to 4 weeks (depending on complexity)\n\n" +
+                "We strictly prioritize on-time delivery without compromising quality! 🚀";
+        }
+
+        // 💳 Payment Terms & Advance
+        if (
+            hasWord(['payment', 'advance', 'installment', 'bank', 'easypaisa', 'jazzcash', 'pay', 'method'])
+        ) {
+            return isUrdu
+                ? "💳 **Payment Terms & Methods:**\n\n" +
+                "• Kaam start karne ke liye **50% Advance** aur project complete hone par **50% Final Payment** hoti hai.\n" +
+                "• Hum **Bank Transfer, JazzCash, aur EasyPaisa** accept karte hain.\n\n" +
+                "Mazeed maloomat ke liye WhatsApp par rabta karein: **+92 342 1287734**"
+                : "💳 **Payment Terms & Methods:**\n\n" +
+                "• We work on a transparent **50% Upfront Advance** to initiate development and **50% upon final completion**.\n" +
+                "• Supported methods: **Bank Transfer, JazzCash, and EasyPaisa**.\n\n" +
+                "Reach out on WhatsApp to get your invoice & start: **+92 342 1287734**";
+        }
+
+        // 🌐 Domain & Hosting Queries
+        if (hasWord(['domain', 'hosting', 'server', 'ssl'])) {
+            return isUrdu
+                ? "🌐 **Domain & Hosting Policy:**\n\n" +
+                "• **15k Portfolio / 1-Page Plan** mein domain client khud provide karta hai.\n" +
+                "• Baqi tamama plans (**Codebase, WordPress, Shopify**) mein hum aap ko best domain & hosting selection, free SSL setup, aur live deployment mein complete guide aur setup provide karte hain!"
+                : "🌐 **Domain & Hosting Policy:**\n\n" +
+                "• In our **15k Portfolio / 1-Page Plan**, the domain is provided by the client.\n" +
+                "• For all other packages (**Codebase, WordPress, Shopify**), we assist you with domain connection, hosting setup, free SSL configuration, and full live deployment!";
+        }
+
+
+        // 📈 SEO & Ads Monetization
+        if (hasWord(['seo', 'ads', 'adsense', 'monetag', 'adsterra', 'monetize', 'monetization', 'ranking', 'approval'])) {
+            return isUrdu
+                ? "📈 **Technical SEO & Ads Monetization Services:**\n\n" +
+                "• **Technical & On-Page SEO:** Google ranking improve karne ke liye complete speed, meta tags aur indexing optimization.\n" +
+                "• **Ads Monetization Setup:** Google AdSense, Adsterra, aur Monetag ki high-earning configuration bina website slow kiye.\n\n" +
+                "Apni website ko monetize ya rank karwane ke liye WhatsApp karein: **+92 342 1287734**"
+                : "📈 **Technical SEO & Ads Monetization Services:**\n\n" +
+                "• **Technical & On-Page SEO:** Complete site structure, speed, and indexing optimization to rank higher on Google.\n" +
+                "• **Ad Network Monetization:** High-yield configuration for Google AdSense, Adsterra, and Monetag without hurting user experience.\n\n" +
+                "Message us on WhatsApp to audit or monetize your site: **+92 342 1287734**";
+        }
+
+        // 💼 Jobs / Careers / Hiring
+        if (hasWord(['job', 'jobs', 'hiring', 'vacancy', 'internship', 'career', 'careers', 'cv', 'resume', 'naukri'])) {
+            return isUrdu
+                ? "💼 **Apex Code Careers & Jobs:**\n\n" +
+                "Ji bilkul! Hum talent ki talash mein rehte hain. Hamari website ke **Jobs / Careers** section mein mojood open positions dekhein aur jis role ke liye aap eligible hain us par **'Apply Now'** click karke apni application submit karein! 🚀"
+                : "💼 **Careers & Job Openings at Apex Code:**\n\n" +
+                "We're always excited to meet talented developers and creators! Please check the **Jobs / Careers** cards right here on our website and click **'Apply Now'** on any open role that matches your skills. 🚀";
+        }
+
+        // 🏪 Ready-Made Websites for Sale
+        if (hasPhrase(['for sale', 'ready made', 'readymade', 'ready website', 'bani banayi', 'buy website'])) {
+            return isUrdu
+                ? "🏪 **Ready-Made Websites For Sale:**\n\n" +
+                "Agar aap foran business start karna chahte hain to hamare **'Websites For Sale'** section mein pre-built premium websites mojood hain! Kisi bhi website ka preview aur price dekh kar **'Buy Now'** par click karein ya WhatsApp par rabta karein: **+92 342 1287734**"
+                : "🏪 **Ready-Made Websites For Sale:**\n\n" +
+                "Want to launch immediately? Browse our **'Websites For Sale'** showcase on this page to explore ready-to-deploy digital assets, and click **'Buy Now'** or message us on WhatsApp: **+92 342 1287734**";
+        }
+
+        // 🛠️ General Services & Capabilities
+        if (
+            hasWord(['service', 'services', 'build', 'develop', 'development', 'website', 'kaam', 'work', 'app', 'coder', 'banwani', 'bnwani'])
+        ) {
+            return isUrdu
+                ? "🚀 **Apex Code ki Premium Services:**\n\n" +
+                "1️⃣ **Custom Codebase Development:** React & Python/Flask par high-speed web apps (50k – 200k PKR)\n" +
+                "2️⃣ **WordPress Development:** Business sites & WooCommerce stores (35k – 150k PKR)\n" +
+                "3️⃣ **Shopify E-Commerce:** High-converting online stores (25k – 90k PKR)\n" +
+                "4️⃣ **Portfolio / 1-Page Sites:** Sirf 15k PKR mein *(Domain client ka hoga)*\n" +
+                "5️⃣ **SEO & Ads Monetization:** Google AdSense, Adsterra & Monetag setup\n\n" +
+                "Aap ko kaunsi service chahiye? Batayein taake hum aap ki madad kar sakein!"
+                : "🚀 **Apex Code Premium Digital Services:**\n\n" +
+                "1️⃣ **Custom Codebase Development:** Bespoke React & Python/Flask web applications (50k – 200k PKR)\n" +
+                "2️⃣ **WordPress Development:** Corporate websites & WooCommerce stores (35k – 150k PKR)\n" +
+                "3️⃣ **Shopify E-Commerce:** High-converting online brand stores (25k – 90k PKR)\n" +
+                "4️⃣ **Portfolio / 1-Page Websites:** Sleek single-page sites at 15k PKR *(Domain provided by client)*\n" +
+                "5️⃣ **Technical SEO & Monetization:** Google AdSense, Adsterra & Monetag optimization\n\n" +
+                "Which service aligns with your goals?";
+        }
+
+        // 👑 Team, Owner & Company Info
+        if (
+            hasWord(['owner', 'founder', 'ceo', 'paras', 'team', 'company', 'agency']) ||
+            hasPhrase(['who are you', 'tum kaun', 'ap kon', 'aap kaun'])
+        ) {
+            return isUrdu
+                ? "👑 **Apex Code** ek elite software aur web development agency hai, jis ke Founder & CEO **Paras** hain. Hamari expert developers aur UI/UX designers ki team modern businesses ke liye high-converting websites aur web applications banati hai."
+                : "👑 **Apex Code** is an elite digital development agency led by our Founder & CEO, **Paras**. Our dedicated team of software engineers, UI/UX designers, and SEO specialists turns ambitious ideas into high-converting digital products.";
+        }
+
+        // 📞 Contact, Ordering & Booking
+        if (
+            hasWord(['order', 'book', 'booking', 'buy', 'hire', 'project', 'contact', 'rabta', 'whatsapp', 'email', 'call', 'phone', 'number'])
+        ) {
+            return isUrdu
+                ? "🚀 **Aaiye Aap Ke Project Par Kaam Shuru Karein!**\n\n" +
+                "Aap hamari official team se direct rabta kar sakte hain:\n" +
+                "💬 **WhatsApp / Call:** +92 342 1287734\n" +
+                "📧 **Email:** book.apexcode@gmail.com\n\n" +
+                "Ya phir website par mojood contact form fill karein, hamari team jald aap se rabta karegi!"
+                : "🚀 **Let's Turn Your Vision Into Code!**\n\n" +
+                "Connect directly with our verified official channels:\n" +
+                "💬 **WhatsApp / Call:** +92 342 1287734\n" +
+                "📧 **Email:** book.apexcode@gmail.com\n\n" +
+                "Alternatively, submit the contact form on this page and our team will get back to you within 24 hours!";
+        }
+
+        // 👋 Greetings & Salutations
+        if (
+            hasWord(['hi', 'hello', 'hey', 'aoa', 'salam', 'assalam', 'helo', 'greetings', 'hy']) ||
+            hasPhrase(['assalam o alaikum', 'assalamualaikum', 'kya hal', 'kaise ho', 'how are you'])
+        ) {
+            return isUrdu
+                ? "Assalam-o-Alaikum aur **Apex Code** mein khush amdeed! 👋\n\nMain aap ki kya madad kar sakta hoon? Aap mujh se **Website Development (Codebase, WordPress, Shopify, Portfolio)** ke packages, prices, ya project booking ke baare mein pooch sakte hain! 🚀"
+                : "Hello and welcome to **Apex Code**! 👋\n\nHow can I assist you today? Feel free to ask about our **Web Development packages (Codebase, WordPress, Shopify, Portfolio)**, pricing, timelines, or how to start your project! 🚀";
+        }
+
+        // 🙏 Thanks / Goodbye
+        if (hasWord(['thanks', 'thank', 'shukriya', 'jazakallah', 'bye', 'allah hafiz', 'khuda hafiz', 'ok', 'okay', 'theek', 'thik'])) {
+            return isUrdu
+                ? "Bohat shukriya **Apex Code** se rabta karne ka! 😊 Agar mazeed koi sawal ho to zaroor poochein, ya direct WhatsApp karein: **+92 342 1287734**. Allah Hafiz! ✨"
+                : "Thank you for reaching out to **Apex Code**! 😊 If you have any more questions, feel free to ask anytime or message us on WhatsApp: **+92 342 1287734**. Have a great day! ✨";
+        }
+
+        // 🤷 Smart Default Fallback
         return isUrdu
-            ? "💻 **Custom Codebase Web Development Packages (React / Python / Full-Stack):**\n\n" +
-              "• 🔹 **Basic Plan — 50,000 PKR (50k):** Custom responsive design, fast performance, aur essential business pages.\n" +
-              "• 🚀 **Standard Plan — 100,000 PKR (100k):** Multi-page custom web app, admin panel/backend integration, aur advanced animations.\n" +
-              "• 👑 **Premium Plan — 200,000 PKR (200k):** Complete enterprise-grade custom system, full database, APIs, high-end UI/UX aur priority support.\n\n" +
-              "Aap in mein se kaunsa plan select karna chahenge? Order ke liye WhatsApp par rabta karein: **+92 342 1287734**"
-            : "💻 **Custom Codebase Web Development Packages (React / Python / Full-Stack):**\n\n" +
-              "• 🔹 **Basic Plan — 50,000 PKR (50k):** Custom responsive UI, high-speed performance, and essential business sections.\n" +
-              "• 🚀 **Standard Plan — 100,000 PKR (100k):** Multi-page custom web application with tailored backend/admin integration and modern UI/UX.\n" +
-              "• 👑 **Premium Plan — 200,000 PKR (200k):** Full-scale enterprise solution, custom APIs, database architecture, and priority support.\n\n" +
-              "Which plan fits your project best? Connect with us on WhatsApp to get started: **+92 342 1287734**";
-    }
-
-    // 📝 B. WORDPRESS DEVELOPMENT (35k / 75k / 150k)
-    if (hasPhrase(['wordpress', 'word press', 'wp', 'woocommerce', 'elementor'])) {
-        return isUrdu
-            ? "📝 **WordPress Website Development Packages:**\n\n" +
-              "• 🔹 **Basic Plan — 35,000 PKR (35k):** Clean business ya blog website, mobile-friendly design aur basic speed optimization.\n" +
-              "• 🚀 **Standard Plan — 75,000 PKR (75k):** Professional multi-page company website ya WooCommerce store with premium theme & SEO setup.\n" +
-              "• 👑 **Premium Plan — 150,000 PKR (150k):** High-converting custom WordPress/E-Commerce platform, advanced security, speed optimization aur complete setup.\n\n" +
-              "Batayein aap ko kaunsa package chahiye? WhatsApp: **+92 342 1287734**"
-            : "📝 **WordPress Website Development Packages:**\n\n" +
-              "• 🔹 **Basic Plan — 35,000 PKR (35k):** Sleek business or blog website, mobile-responsive layout, and core setup.\n" +
-              "• 🚀 **Standard Plan — 75,000 PKR (75k):** Full-featured multi-page business site or WooCommerce store with premium styling & on-page SEO.\n" +
-              "• 👑 **Premium Plan — 150,000 PKR (150k):** Custom high-converting WordPress/E-Commerce store with advanced integrations, speed & security.\n\n" +
-              "Would you like to proceed with one of these plans? WhatsApp: **+92 342 1287734**";
-    }
-
-    // 🛍️ C. SHOPIFY STORE DEVELOPMENT (25k / 50k / 90k)
-    if (hasPhrase(['shopify', 'ecommerce', 'e-commerce', 'online store', 'dropshipping'])) {
-        return isUrdu
-            ? "🛍️ **Shopify Store Development Packages:**\n\n" +
-              "• 🔹 **Basic Plan — 25,000 PKR (25k):** Ready-to-launch Shopify store setup, essential pages, payment & shipping configuration.\n" +
-              "• 🚀 **Standard Plan — 50,000 PKR (50k):** Branded custom store design, product collections, conversion apps aur mobile optimization.\n" +
-              "• 👑 **Premium Plan — 90,000 PKR (90k):** High-converting luxury brand store, custom sections, speed optimization, SEO aur complete launch setup.\n\n" +
-              "Kaunsa Shopify plan aap ke business ke liye best rahega? WhatsApp: **+92 342 1287734**"
-            : "🛍️ **Shopify Store Development Packages:**\n\n" +
-              "• 🔹 **Basic Plan — 25,000 PKR (25k):** Clean, ready-to-launch Shopify store with core pages, payment & shipping setup.\n" +
-              "• 🚀 **Standard Plan — 50,000 PKR (50k):** Custom branded theme styling, organized collections, conversion-boosting apps & mobile UX.\n" +
-              "• 👑 **Premium Plan — 90,000 PKR (90k):** Luxury high-converting Shopify brand store with custom layouts, speed tuning & full launch setup.\n\n" +
-              "Let us know which Shopify package you'd like to book! WhatsApp: **+92 342 1287734**";
-    }
-
-    // 🎯 D. PORTFOLIO / 1-PAGE WEBSITE (15k - Client provides domain)
-    if (
-        hasPhrase(['portfolio', '1 page', '1-page', 'one page', 'single page', 'landing page', '15k'])
-    ) {
-        return isUrdu
-            ? "🎯 **Portfolio / 1-Page Website Package — 15,000 PKR (15k):**\n\n" +
-              "• ✨ **Price:** Sirf **15,000 PKR**\n" +
-              "• 🌐 **Domain Note:** Is package mein **domain client khud provide karega**.\n" +
-              "• 🚀 **Features:** Modern high-end single-page design, mobile responsive layout, fast loading aur direct WhatsApp/Contact integration.\n\n" +
-              "Apni Portfolio ya 1-Page website aaj hi book karne ke liye WhatsApp karein: **+92 342 1287734**"
-            : "🎯 **Portfolio / 1-Page Website Package — 15,000 PKR (15k):**\n\n" +
-              "• ✨ **Price:** Only **15,000 PKR**\n" +
-              "• 🌐 **Domain Policy:** Please note that **the domain will be provided by the client** in this plan.\n" +
-              "• 🚀 **Includes:** Modern sleek single-page UI, full mobile responsiveness, fast load speed, and direct WhatsApp/Contact integration.\n\n" +
-              "Ready to launch your Portfolio or 1-Page site? Message us on WhatsApp: **+92 342 1287734**";
-    }
-
-    // 📋 E. ALL PRICES / COMPLETE RATE LIST
-    if (
-        hasPhrase(['all price', 'all plan', 'full list', 'rate list', 'sab ki price', 'sari price', 'all packages'])
-    ) {
-        return isUrdu
-            ? "💎 **Apex Code — Complete Web Development Price List:**\n\n" +
-              "1️⃣ **Codebase (Custom):** Basic **50k** | Standard **100k** | Premium **200k** PKR\n" +
-              "2️⃣ **WordPress:** Basic **35k** | Standard **75k** | Premium **150k** PKR\n" +
-              "3️⃣ **Shopify:** Basic **25k** | Standard **50k** | Premium **90k** PKR\n" +
-              "4️⃣ **Portfolio / 1-Page Website:** **15k** PKR *(Domain client khud provide karega)*\n\n" +
-              "Aap kis category mein apni website banwana chahte hain?"
-            : "💎 **Apex Code — Complete Web Development Rate Card:**\n\n" +
-              "1️⃣ **Codebase (Custom):** Basic **50k** | Standard **100k** | Premium **200k** PKR\n" +
-              "2️⃣ **WordPress:** Basic **35k** | Standard **75k** | Premium **150k** PKR\n" +
-              "3️⃣ **Shopify:** Basic **25k** | Standard **50k** | Premium **90k** PKR\n" +
-              "4️⃣ **Portfolio / 1-Page Website:** **15k** PKR *(Domain provided by client)*\n\n" +
-              "Which category would you like to get started with?";
-    }
-
-    // 💰 F. GENERAL PRICING / COST QUERY (Pehle platform poochega!)
-    if (
-        hasWord(['price', 'pricing', 'rate', 'rates', 'cost', 'pkr', 'charges', 'plan', 'plans', 'package', 'packages', 'fee', 'budget', 'cheap', 'expensive', 'paisay', 'paise', 'paisy', 'qeemat', 'kimat', 'kitne', 'kitny', 'kitna', 'kitni']) ||
-        hasPhrase(['how much', 'kya rate', 'kia rate'])
-    ) {
-        return isUrdu
-            ? "Apex Code mein hum har business ke liye high-end websites banate hain! 💎\n\n" +
-              "Exact price batane ke liye pehle yeh batayein ke **aap ko kis par web development karwani hai?**\n\n" +
-              "1️⃣ **Codebase** (Custom React / Python)\n" +
-              "2️⃣ **WordPress**\n" +
-              "3️⃣ **Shopify**\n" +
-              "4️⃣ **Portfolio / 1-Page Website**\n\n" +
-              "Bas in mein se kisi ek ka naam likh kar bhejein (jaise *'Codebase'*, *'WordPress'*, *'Shopify'* ya *'Portfolio'*), main aap ko uske complete packages aur rates bata dunga! 🚀"
-            : "At Apex Code, we craft high-converting, premium websites tailored to your goals! 💎\n\n" +
-              "To share the exact packages with you, please let me know **which platform you want your website built on:**\n\n" +
-              "1️⃣ **Codebase** (Custom React / Python)\n" +
-              "2️⃣ **WordPress**\n" +
-              "3️⃣ **Shopify**\n" +
-              "4️⃣ **Portfolio / 1-Page Website**\n\n" +
-              "Simply reply with the platform name (e.g., *'Codebase'*, *'WordPress'*, *'Shopify'*, or *'Portfolio'*) and I'll share the exact pricing tiers! 🚀";
-    }
-
-    // =========================================================
-    // 2. ESSENTIAL AGENCY QUERIES (Time, Payment, Domain, SEO, Jobs, Ready Sites)
-    // =========================================================
-
-    // ⏳ Delivery Time / Timeline
-    if (
-        hasWord(['time', 'days', 'duration', 'delivery', 'deadline', 'din', 'waqt', 'kab']) ||
-        hasPhrase(['how long', 'kitne din', 'kitny din', 'kab tak'])
-    ) {
-        return isUrdu
-            ? "⏳ **Project Delivery Timeline:**\n\n" +
-              "• **Portfolio / 1-Page Website:** 2 se 4 din\n" +
-              "• **Shopify / WordPress Store:** 5 se 10 din\n" +
-              "• **Custom Codebase Web App:** 2 se 4 haftay (features ke mutabiq)\n\n" +
-              "Hum har project ko waqt par aur full quality ke saath deliver karte hain! 🚀"
-            : "⏳ **Estimated Project Delivery Timeline:**\n\n" +
-              "• **Portfolio / 1-Page Website:** 2 to 4 days\n" +
-              "• **Shopify / WordPress Website:** 5 to 10 days\n" +
-              "• **Custom Codebase Application:** 2 to 4 weeks (depending on complexity)\n\n" +
-              "We strictly prioritize on-time delivery without compromising quality! 🚀";
-    }
-
-    // 💳 Payment Terms & Advance
-    if (
-        hasWord(['payment', 'advance', 'installment', 'bank', 'easypaisa', 'jazzcash', 'pay', 'method'])
-    ) {
-        return isUrdu
-            ? "💳 **Payment Terms & Methods:**\n\n" +
-              "• Kaam start karne ke liye **50% Advance** aur project complete hone par **50% Final Payment** hoti hai.\n" +
-              "• Hum **Bank Transfer, JazzCash, aur EasyPaisa** accept karte hain.\n\n" +
-              "Mazeed maloomat ke liye WhatsApp par rabta karein: **+92 342 1287734**"
-            : "💳 **Payment Terms & Methods:**\n\n" +
-              "• We work on a transparent **50% Upfront Advance** to initiate development and **50% upon final completion**.\n" +
-              "• Supported methods: **Bank Transfer, JazzCash, and EasyPaisa**.\n\n" +
-              "Reach out on WhatsApp to get your invoice & start: **+92 342 1287734**";
-    }
-
-    // 🌐 Domain & Hosting Queries
-    if (hasWord(['domain', 'hosting', 'server', 'ssl'])) {
-        return isUrdu
-            ? "🌐 **Domain & Hosting Policy:**\n\n" +
-              "• **15k Portfolio / 1-Page Plan** mein domain client khud provide karta hai.\n" +
-              "• Baqi tamama plans (**Codebase, WordPress, Shopify**) mein hum aap ko best domain & hosting selection, free SSL setup, aur live deployment mein complete guide aur setup provide karte hain!"
-            : "🌐 **Domain & Hosting Policy:**\n\n" +
-              "• In our **15k Portfolio / 1-Page Plan**, the domain is provided by the client.\n" +
-              "• For all other packages (**Codebase, WordPress, Shopify**), we assist you with domain connection, hosting setup, free SSL configuration, and full live deployment!";
-    }
-
-    // 📈 SEO & Ads Monetization
-    if (hasWord(['seo', 'ads', 'adsense', 'monetag', 'adsterra', 'monetize', 'monetization', 'ranking', 'approval'])) {
-        return isUrdu
-            ? "📈 **Technical SEO & Ads Monetization Services:**\n\n" +
-              "• **Technical & On-Page SEO:** Google ranking improve karne ke liye complete speed, meta tags aur indexing optimization.\n" +
-              "• **Ads Monetization Setup:** Google AdSense, Adsterra, aur Monetag ki high-earning configuration bina website slow kiye.\n\n" +
-              "Apni website ko monetize ya rank karwane ke liye WhatsApp karein: **+92 342 1287734**"
-            : "📈 **Technical SEO & Ads Monetization Services:**\n\n" +
-              "• **Technical & On-Page SEO:** Complete site structure, speed, and indexing optimization to rank higher on Google.\n" +
-              "• **Ad Network Monetization:** High-yield configuration for Google AdSense, Adsterra, and Monetag without hurting user experience.\n\n" +
-              "Message us on WhatsApp to audit or monetize your site: **+92 342 1287734**";
-    }
-
-    // 💼 Jobs / Careers / Hiring
-    if (hasWord(['job', 'jobs', 'hiring', 'vacancy', 'internship', 'career', 'careers', 'cv', 'resume', 'naukri'])) {
-        return isUrdu
-            ? "💼 **Apex Code Careers & Jobs:**\n\n" +
-              "Ji bilkul! Hum talent ki talash mein rehte hain. Hamari website ke **Jobs / Careers** section mein mojood open positions dekhein aur jis role ke liye aap eligible hain us par **'Apply Now'** click karke apni application submit karein! 🚀"
-            : "💼 **Careers & Job Openings at Apex Code:**\n\n" +
-              "We're always excited to meet talented developers and creators! Please check the **Jobs / Careers** cards right here on our website and click **'Apply Now'** on any open role that matches your skills. 🚀";
-    }
-
-    // 🏪 Ready-Made Websites for Sale
-    if (hasPhrase(['for sale', 'ready made', 'readymade', 'ready website', 'bani banayi', 'buy website'])) {
-        return isUrdu
-            ? "🏪 **Ready-Made Websites For Sale:**\n\n" +
-              "Agar aap foran business start karna chahte hain to hamare **'Websites For Sale'** section mein pre-built premium websites mojood hain! Kisi bhi website ka preview aur price dekh kar **'Buy Now'** par click karein ya WhatsApp par rabta karein: **+92 342 1287734**"
-            : "🏪 **Ready-Made Websites For Sale:**\n\n" +
-              "Want to launch immediately? Browse our **'Websites For Sale'** showcase on this page to explore ready-to-deploy digital assets, and click **'Buy Now'** or message us on WhatsApp: **+92 342 1287734**";
-    }
-
-    // 🛠️ General Services & Capabilities
-    if (
-        hasWord(['service', 'services', 'build', 'develop', 'development', 'website', 'kaam', 'work', 'app', 'coder', 'banwani', 'bnwani'])
-    ) {
-        return isUrdu
-            ? "🚀 **Apex Code ki Premium Services:**\n\n" +
-              "1️⃣ **Custom Codebase Development:** React & Python/Flask par high-speed web apps (50k – 200k PKR)\n" +
-              "2️⃣ **WordPress Development:** Business sites & WooCommerce stores (35k – 150k PKR)\n" +
-              "3️⃣ **Shopify E-Commerce:** High-converting online stores (25k – 90k PKR)\n" +
-              "4️⃣ **Portfolio / 1-Page Sites:** Sirf 15k PKR mein *(Domain client ka hoga)*\n" +
-              "5️⃣ **SEO & Ads Monetization:** Google AdSense, Adsterra & Monetag setup\n\n" +
-              "Aap ko kaunsi service chahiye? Batayein taake hum aap ki madad kar sakein!"
-            : "🚀 **Apex Code Premium Digital Services:**\n\n" +
-              "1️⃣ **Custom Codebase Development:** Bespoke React & Python/Flask web applications (50k – 200k PKR)\n" +
-              "2️⃣ **WordPress Development:** Corporate websites & WooCommerce stores (35k – 150k PKR)\n" +
-              "3️⃣ **Shopify E-Commerce:** High-converting online brand stores (25k – 90k PKR)\n" +
-              "4️⃣ **Portfolio / 1-Page Websites:** Sleek single-page sites at 15k PKR *(Domain provided by client)*\n" +
-              "5️⃣ **Technical SEO & Monetization:** Google AdSense, Adsterra & Monetag optimization\n\n" +
-              "Which service aligns with your goals?";
-    }
-
-    // 👑 Team, Owner & Company Info
-    if (
-        hasWord(['owner', 'founder', 'ceo', 'paras', 'team', 'company', 'agency']) ||
-        hasPhrase(['who are you', 'tum kaun', 'ap kon', 'aap kaun'])
-    ) {
-        return isUrdu
-            ? "👑 **Apex Code** ek elite software aur web development agency hai, jis ke Founder & CEO **Paras** hain. Hamari expert developers aur UI/UX designers ki team modern businesses ke liye high-converting websites aur web applications banati hai."
-            : "👑 **Apex Code** is an elite digital development agency led by our Founder & CEO, **Paras**. Our dedicated team of software engineers, UI/UX designers, and SEO specialists turns ambitious ideas into high-converting digital products.";
-    }
-
-    // 📞 Contact, Ordering & Booking
-    if (
-        hasWord(['order', 'book', 'booking', 'buy', 'hire', 'project', 'contact', 'rabta', 'whatsapp', 'email', 'call', 'phone', 'number'])
-    ) {
-        return isUrdu
-            ? "🚀 **Aaiye Aap Ke Project Par Kaam Shuru Karein!**\n\n" +
-              "Aap hamari official team se direct rabta kar sakte hain:\n" +
-              "💬 **WhatsApp / Call:** +92 342 1287734\n" +
-              "📧 **Email:** book.apexcode@gmail.com\n\n" +
-              "Ya phir website par mojood contact form fill karein, hamari team jald aap se rabta karegi!"
-            : "🚀 **Let's Turn Your Vision Into Code!**\n\n" +
-              "Connect directly with our verified official channels:\n" +
-              "💬 **WhatsApp / Call:** +92 342 1287734\n" +
-              "📧 **Email:** book.apexcode@gmail.com\n\n" +
-              "Alternatively, submit the contact form on this page and our team will get back to you within 24 hours!";
-    }
-
-    // 👋 Greetings & Salutations
-    if (
-        hasWord(['hi', 'hello', 'hey', 'aoa', 'salam', 'assalam', 'helo', 'greetings', 'hy']) ||
-        hasPhrase(['assalam o alaikum', 'assalamualaikum', 'kya hal', 'kaise ho', 'how are you'])
-    ) {
-        return isUrdu
-            ? "Assalam-o-Alaikum aur **Apex Code** mein khush amdeed! 👋\n\nMain aap ki kya madad kar sakta hoon? Aap mujh se **Website Development (Codebase, WordPress, Shopify, Portfolio)** ke packages, prices, ya project booking ke baare mein pooch sakte hain! 🚀"
-            : "Hello and welcome to **Apex Code**! 👋\n\nHow can I assist you today? Feel free to ask about our **Web Development packages (Codebase, WordPress, Shopify, Portfolio)**, pricing, timelines, or how to start your project! 🚀";
-    }
-
-    // 🙏 Thanks / Goodbye
-    if (hasWord(['thanks', 'thank', 'shukriya', 'jazakallah', 'bye', 'allah hafiz', 'khuda hafiz', 'ok', 'okay', 'theek', 'thik'])) {
-        return isUrdu
-            ? "Bohat shukriya **Apex Code** se rabta karne ka! 😊 Agar mazeed koi sawal ho to zaroor poochein, ya direct WhatsApp karein: **+92 342 1287734**. Allah Hafiz! ✨"
-            : "Thank you for reaching out to **Apex Code**! 😊 If you have any more questions, feel free to ask anytime or message us on WhatsApp: **+92 342 1287734**. Have a great day! ✨";
-    }
-
-    // 🤷 Smart Default Fallback
-    return isUrdu
-        ? "Maazrat, main aap ki baat mukammal samajh nahi saka. 😊\n\nAap mujh se **Codebase, WordPress, Shopify, ya 15k Portfolio Website** ki prices aur services ke baare mein pooch sakte hain, ya direct hamari team se rabta karein:\n\n" +
-          "📞 **WhatsApp / Call:** +92 342 1287734\n" +
-          "📧 **Email:** book.apexcode@gmail.com"
-        : "I didn't quite catch that detail. 😊\n\nYou can ask me about **Codebase, WordPress, Shopify, or 15k Portfolio Website** pricing and services, or connect directly with our team:\n\n" +
-          "📞 **WhatsApp / Call:** +92 342 1287734\n" +
-          "📧 **Email:** book.apexcode@gmail.com";
-};
+            ? "Maazrat, main aap ki baat mukammal samajh nahi saka. 😊\n\nAap mujh se **Codebase, WordPress, Shopify, ya 15k Portfolio Website** ki prices aur services ke baare mein pooch sakte hain, ya direct hamari team se rabta karein:\n\n" +
+            "📞 **WhatsApp / Call:** +92 342 1287734\n" +
+            "📧 **Email:** book.apexcode@gmail.com"
+            : "I didn't quite catch that detail. 😊\n\nYou can ask me about **Codebase, WordPress, Shopify, or 15k Portfolio Website** pricing and services, or connect directly with our team:\n\n" +
+            "📞 **WhatsApp / Call:** +92 342 1287734\n" +
+            "📧 **Email:** book.apexcode@gmail.com";
+    };
 
     const handleSend = (e) => {
         if (e) e.preventDefault();
@@ -9643,361 +9666,361 @@ const QuickKitApp = () => {
             }, 'There are no vacancies available at the moment. Please try again later.') :
 
                 React.createElement('div', {
-    style: {
-        display: 'flex',
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        alignItems: 'stretch',
-        gap: 'clamp(24px, 4vw, 38px)',
-        width: '100%',
-        maxWidth: '1220px',
-        margin: '0 auto',
-        padding: '16px',
-        boxSizing: 'border-box',
-        fontFamily: "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
-    }
-},
-    jobs.map(job => React.createElement('div', {
-        key: job.id,
-        className: 'card',
-        style: {
-            position: 'relative',
-            background: 'linear-gradient(165deg, #141829 0%, #0b0e18 52%, #070910 100%)',
-            borderRadius: '32px',
-            padding: 'clamp(28px, 5vw, 38px) clamp(24px, 4.5vw, 34px) clamp(26px, 4.5vw, 34px)',
-            boxShadow: '0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)',
-            textAlign: 'left',
-            maxWidth: '430px',
-            width: '100%',
-            boxSizing: 'border-box',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            gap: '26px',
-            overflow: 'hidden',
-            transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
-        },
-        onMouseEnter: (e) => {
-            e.currentTarget.style.transform = 'translateY(-10px)';
-            e.currentTarget.style.boxShadow = '0 40px 85px -12px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 242, 254, 0.42), 0 0 45px rgba(0, 242, 254, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.25)';
-        },
-        onMouseLeave: (e) => {
-            e.currentTarget.style.transform = 'translateY(0)';
-            e.currentTarget.style.boxShadow = '0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)';
-        }
-    },
-        // 🌌 SUBTLE LUXURY MESH GRID OVERLAY
-        React.createElement('div', {
-            style: {
-                position: 'absolute',
-                inset: 0,
-                backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px)',
-                backgroundSize: '20px 20px',
-                maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 75%)',
-                WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 75%)',
-                pointerEvents: 'none',
-                zIndex: 0
-            }
-        }),
-
-        // ✨ AMBIENT CYAN LIGHT AURA (TOP-RIGHT)
-        React.createElement('div', {
-            style: {
-                position: 'absolute',
-                top: '-70px',
-                right: '-70px',
-                width: '210px',
-                height: '210px',
-                background: 'radial-gradient(circle, rgba(0, 242, 254, 0.16) 0%, transparent 68%)',
-                pointerEvents: 'none',
-                zIndex: 0
-            }
-        }),
-
-        // ✨ AMBIENT MAGENTA-GOLD LIGHT AURA (BOTTOM-LEFT)
-        React.createElement('div', {
-            style: {
-                position: 'absolute',
-                bottom: '-80px',
-                left: '-60px',
-                width: '200px',
-                height: '200px',
-                background: 'radial-gradient(circle, rgba(255, 0, 127, 0.12) 0%, transparent 68%)',
-                pointerEvents: 'none',
-                zIndex: 0
-            }
-        }),
-
-        // 🌟 TOP PRISMATIC ACCENT LINE
-        React.createElement('div', {
-            style: {
-                position: 'absolute',
-                top: 0,
-                left: '10%',
-                right: '10%',
-                height: '3px',
-                borderRadius: '0 0 8px 8px',
-                background: 'linear-gradient(90deg, transparent 0%, #00f2fe 30%, #a855f7 55%, #ff007f 80%, transparent 100%)',
-                boxShadow: '0 2px 18px rgba(0, 242, 254, 0.65)',
-                zIndex: 2
-            }
-        }),
-
-        // 👑 HEADER ROW: 3D ICON EMBLEM & STATUS PILL
-        React.createElement('div', {
-            style: {
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: '12px',
-                width: '100%',
-                position: 'relative',
-                zIndex: 1
-            }
-        },
-            // Architectural Icon Container
-            React.createElement('div', {
-                style: {
-                    width: '64px',
-                    height: '64px',
-                    borderRadius: '20px',
-                    background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 242, 254, 0.06) 100%)',
-                    border: '1px solid rgba(0, 242, 254, 0.3)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '1.75rem',
-                    boxShadow: '0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.2)',
-                    flexShrink: 0
-                }
-            }, '💼'),
-
-            // Crisp Editorial Status Badge
-            React.createElement('div', {
-                style: {
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    background: 'rgba(255, 0, 127, 0.09)',
-                    border: '1px solid rgba(255, 0, 127, 0.35)',
-                    padding: '7px 14px',
-                    borderRadius: '999px',
-                    boxShadow: '0 4px 16px rgba(255, 0, 127, 0.15)'
-                }
-            },
-                React.createElement('span', {
-                    style: {
-                        width: '7px',
-                        height: '7px',
-                        backgroundColor: '#ff2a9d',
-                        borderRadius: '50%',
-                        boxShadow: '0 0 10px #ff007f',
-                        flexShrink: 0
-                    }
-                }),
-                React.createElement('span', {
-                    style: {
-                        color: '#ff70b8',
-                        fontSize: '0.72rem',
-                        fontWeight: '700',
-                        letterSpacing: '0.14em',
-                        textTransform: 'uppercase',
-                        lineHeight: '1',
-                        whiteSpace: 'nowrap'
-                    }
-                }, 'HIRING NOW')
-            )
-        ),
-
-        // 📝 EDITORIAL TYPOGRAPHY & COMPENSATION CARD
-        React.createElement('div', {
-            style: {
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '18px',
-                position: 'relative',
-                zIndex: 1
-            }
-        },
-            // Main Role Title with Precision Alignment
-            React.createElement('div', {
-                style: {
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '6px'
-                }
-            },
-                React.createElement('span', {
-                    style: {
-                        color: '#64748b',
-                        fontSize: '0.72rem',
-                        fontWeight: '700',
-                        letterSpacing: '0.16em',
-                        textTransform: 'uppercase',
-                        lineHeight: '1.2'
-                    }
-                }, 'CAREER OPPORTUNITY'),
-
-                React.createElement('h3', {
-                    style: {
-                        color: '#f8fafc',
-                        fontSize: 'clamp(1.4rem, 4.5vw, 1.72rem)',
-                        fontWeight: '800',
-                        margin: '0',
-                        lineHeight: '1.25',
-                        letterSpacing: '-0.025em',
-                        wordBreak: 'break-word',
-                        display: '-webkit-box',
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden'
-                    }
-                }, job.title)
-            ),
-
-            // Luxury Compensation Panel
-            React.createElement('div', {
-                style: {
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '12px',
-                    background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%)',
-                    border: '1px solid rgba(0, 242, 254, 0.2)',
-                    padding: '12px 16px',
-                    borderRadius: '18px',
-                    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)'
-                }
-            },
-                React.createElement('div', {
                     style: {
                         display: 'flex',
-                        flexDirection: 'column',
-                        gap: '3px'
-                    }
-                },
-                    React.createElement('span', {
-                        style: {
-                            color: '#94a3b8',
-                            fontSize: '0.68rem',
-                            fontWeight: '700',
-                            letterSpacing: '0.13em',
-                            textTransform: 'uppercase',
-                            lineHeight: '1'
-                        }
-                    }, 'SALARY PACKAGE'),
-
-                    React.createElement('span', {
-                        style: {
-                            color: '#00f2fe',
-                            fontSize: 'clamp(1rem, 3.5vw, 1.15rem)',
-                            fontWeight: '800',
-                            letterSpacing: '-0.01em',
-                            lineHeight: '1.3'
-                        }
-                    }, job.salary || 'Competitive / Negotiable')
-                ),
-
-                React.createElement('div', {
-                    style: {
-                        width: '36px',
-                        height: '36px',
-                        borderRadius: '12px',
-                        background: 'rgba(0, 242, 254, 0.1)',
-                        border: '1px solid rgba(0, 242, 254, 0.22)',
-                        display: 'flex',
-                        alignItems: 'center',
+                        flexDirection: 'row',
+                        flexWrap: 'wrap',
                         justifyContent: 'center',
-                        fontSize: '1.05rem',
-                        flexShrink: 0
+                        alignItems: 'stretch',
+                        gap: 'clamp(24px, 4vw, 38px)',
+                        width: '100%',
+                        maxWidth: '1220px',
+                        margin: '0 auto',
+                        padding: '16px',
+                        boxSizing: 'border-box',
+                        fontFamily: "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
                     }
-                }, '💎')
-            )
-        ),
+                },
+                    jobs.map(job => React.createElement('div', {
+                        key: job.id,
+                        className: 'card',
+                        style: {
+                            position: 'relative',
+                            background: 'linear-gradient(165deg, #141829 0%, #0b0e18 52%, #070910 100%)',
+                            borderRadius: '32px',
+                            padding: 'clamp(28px, 5vw, 38px) clamp(24px, 4.5vw, 34px) clamp(26px, 4.5vw, 34px)',
+                            boxShadow: '0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)',
+                            textAlign: 'left',
+                            maxWidth: '430px',
+                            width: '100%',
+                            boxSizing: 'border-box',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between',
+                            gap: '26px',
+                            overflow: 'hidden',
+                            transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
+                        },
+                        onMouseEnter: (e) => {
+                            e.currentTarget.style.transform = 'translateY(-10px)';
+                            e.currentTarget.style.boxShadow = '0 40px 85px -12px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 242, 254, 0.42), 0 0 45px rgba(0, 242, 254, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.25)';
+                        },
+                        onMouseLeave: (e) => {
+                            e.currentTarget.style.transform = 'translateY(0)';
+                            e.currentTarget.style.boxShadow = '0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)';
+                        }
+                    },
+                        // 🌌 SUBTLE LUXURY MESH GRID OVERLAY
+                        React.createElement('div', {
+                            style: {
+                                position: 'absolute',
+                                inset: 0,
+                                backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px)',
+                                backgroundSize: '20px 20px',
+                                maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 75%)',
+                                WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 75%)',
+                                pointerEvents: 'none',
+                                zIndex: 0
+                            }
+                        }),
 
-        // 🛠️ LUXURY ACTION BAR
-        React.createElement('div', {
-            style: {
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '12px',
-                width: '100%',
-                marginTop: '4px',
-                paddingTop: '18px',
-                borderTop: '1px solid rgba(255, 255, 255, 0.07)',
-                position: 'relative',
-                zIndex: 1
-            }
-        },
-            // Frosted Glass Details Button
-            React.createElement('button', {
-                onClick: () => setSelectedJobDescription(job),
-                style: {
-                    flex: '1 1 130px',
-                    padding: '15px 14px',
-                    borderRadius: '16px',
-                    background: 'rgba(255, 255, 255, 0.035)',
-                    color: '#e2e8f0',
-                    border: '1px solid rgba(255, 255, 255, 0.14)',
-                    fontSize: '0.9rem',
-                    fontWeight: '700',
-                    letterSpacing: '0.02em',
-                    cursor: 'pointer',
-                    transition: 'all 0.25s ease',
-                    whiteSpace: 'nowrap',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '7px'
-                },
-                onMouseEnter: (e) => {
-                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.09)';
-                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.35)';
-                    e.currentTarget.style.color = '#ffffff';
-                },
-                onMouseLeave: (e) => {
-                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.035)';
-                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.14)';
-                    e.currentTarget.style.color = '#e2e8f0';
-                }
-            }, 'Details'),
+                        // ✨ AMBIENT CYAN LIGHT AURA (TOP-RIGHT)
+                        React.createElement('div', {
+                            style: {
+                                position: 'absolute',
+                                top: '-70px',
+                                right: '-70px',
+                                width: '210px',
+                                height: '210px',
+                                background: 'radial-gradient(circle, rgba(0, 242, 254, 0.16) 0%, transparent 68%)',
+                                pointerEvents: 'none',
+                                zIndex: 0
+                            }
+                        }),
 
-            // Signature Prismatic Apply Button
-            React.createElement('button', {
-                onClick: toJobApplyForm(job),
-                style: {
-                    flex: '1.35 1 145px',
-                    padding: '15px 18px',
-                    borderRadius: '16px',
-                    background: 'linear-gradient(135deg, #00f2fe 0%, #3b82f6 50%, #ff007f 100%)',
-                    color: '#ffffff',
-                    border: 'none',
-                    fontSize: '0.92rem',
-                    fontWeight: '800',
-                    letterSpacing: '0.03em',
-                    textShadow: '0 1px 3px rgba(0, 0, 0, 0.4)',
-                    cursor: 'pointer',
-                    boxShadow: '0 10px 25px rgba(0, 242, 254, 0.25), 0 4px 15px rgba(255, 0, 127, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35)',
-                    transition: 'all 0.25s ease',
-                    whiteSpace: 'nowrap',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '7px'
-                },
-                onMouseEnter: (e) => {
-                    e.currentTarget.style.transform = 'translateY(-2px)';
-                    e.currentTarget.style.boxShadow = '0 14px 32px rgba(0, 242, 254, 0.42), 0 6px 20px rgba(255, 0, 127, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5)';
-                },
-                onMouseLeave: (e) => {
-                    e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.boxShadow = '0 10px 25px rgba(0, 242, 254, 0.25), 0 4px 15px rgba(255, 0, 127, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35)';
-                }
-            }, 'Apply Now')
-        )
-    ))
-),
+                        // ✨ AMBIENT MAGENTA-GOLD LIGHT AURA (BOTTOM-LEFT)
+                        React.createElement('div', {
+                            style: {
+                                position: 'absolute',
+                                bottom: '-80px',
+                                left: '-60px',
+                                width: '200px',
+                                height: '200px',
+                                background: 'radial-gradient(circle, rgba(255, 0, 127, 0.12) 0%, transparent 68%)',
+                                pointerEvents: 'none',
+                                zIndex: 0
+                            }
+                        }),
+
+                        // 🌟 TOP PRISMATIC ACCENT LINE
+                        React.createElement('div', {
+                            style: {
+                                position: 'absolute',
+                                top: 0,
+                                left: '10%',
+                                right: '10%',
+                                height: '3px',
+                                borderRadius: '0 0 8px 8px',
+                                background: 'linear-gradient(90deg, transparent 0%, #00f2fe 30%, #a855f7 55%, #ff007f 80%, transparent 100%)',
+                                boxShadow: '0 2px 18px rgba(0, 242, 254, 0.65)',
+                                zIndex: 2
+                            }
+                        }),
+
+                        // 👑 HEADER ROW: 3D ICON EMBLEM & STATUS PILL
+                        React.createElement('div', {
+                            style: {
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                                gap: '12px',
+                                width: '100%',
+                                position: 'relative',
+                                zIndex: 1
+                            }
+                        },
+                            // Architectural Icon Container
+                            React.createElement('div', {
+                                style: {
+                                    width: '64px',
+                                    height: '64px',
+                                    borderRadius: '20px',
+                                    background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 242, 254, 0.06) 100%)',
+                                    border: '1px solid rgba(0, 242, 254, 0.3)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontSize: '1.75rem',
+                                    boxShadow: '0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.2)',
+                                    flexShrink: 0
+                                }
+                            }, '💼'),
+
+                            // Crisp Editorial Status Badge
+                            React.createElement('div', {
+                                style: {
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '8px',
+                                    background: 'rgba(255, 0, 127, 0.09)',
+                                    border: '1px solid rgba(255, 0, 127, 0.35)',
+                                    padding: '7px 14px',
+                                    borderRadius: '999px',
+                                    boxShadow: '0 4px 16px rgba(255, 0, 127, 0.15)'
+                                }
+                            },
+                                React.createElement('span', {
+                                    style: {
+                                        width: '7px',
+                                        height: '7px',
+                                        backgroundColor: '#ff2a9d',
+                                        borderRadius: '50%',
+                                        boxShadow: '0 0 10px #ff007f',
+                                        flexShrink: 0
+                                    }
+                                }),
+                                React.createElement('span', {
+                                    style: {
+                                        color: '#ff70b8',
+                                        fontSize: '0.72rem',
+                                        fontWeight: '700',
+                                        letterSpacing: '0.14em',
+                                        textTransform: 'uppercase',
+                                        lineHeight: '1',
+                                        whiteSpace: 'nowrap'
+                                    }
+                                }, 'HIRING NOW')
+                            )
+                        ),
+
+                        // 📝 EDITORIAL TYPOGRAPHY & COMPENSATION CARD
+                        React.createElement('div', {
+                            style: {
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '18px',
+                                position: 'relative',
+                                zIndex: 1
+                            }
+                        },
+                            // Main Role Title with Precision Alignment
+                            React.createElement('div', {
+                                style: {
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '6px'
+                                }
+                            },
+                                React.createElement('span', {
+                                    style: {
+                                        color: '#64748b',
+                                        fontSize: '0.72rem',
+                                        fontWeight: '700',
+                                        letterSpacing: '0.16em',
+                                        textTransform: 'uppercase',
+                                        lineHeight: '1.2'
+                                    }
+                                }, 'CAREER OPPORTUNITY'),
+
+                                React.createElement('h3', {
+                                    style: {
+                                        color: '#f8fafc',
+                                        fontSize: 'clamp(1.4rem, 4.5vw, 1.72rem)',
+                                        fontWeight: '800',
+                                        margin: '0',
+                                        lineHeight: '1.25',
+                                        letterSpacing: '-0.025em',
+                                        wordBreak: 'break-word',
+                                        display: '-webkit-box',
+                                        WebkitLineClamp: 2,
+                                        WebkitBoxOrient: 'vertical',
+                                        overflow: 'hidden'
+                                    }
+                                }, job.title)
+                            ),
+
+                            // Luxury Compensation Panel
+                            React.createElement('div', {
+                                style: {
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    gap: '12px',
+                                    background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%)',
+                                    border: '1px solid rgba(0, 242, 254, 0.2)',
+                                    padding: '12px 16px',
+                                    borderRadius: '18px',
+                                    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)'
+                                }
+                            },
+                                React.createElement('div', {
+                                    style: {
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '3px'
+                                    }
+                                },
+                                    React.createElement('span', {
+                                        style: {
+                                            color: '#94a3b8',
+                                            fontSize: '0.68rem',
+                                            fontWeight: '700',
+                                            letterSpacing: '0.13em',
+                                            textTransform: 'uppercase',
+                                            lineHeight: '1'
+                                        }
+                                    }, 'SALARY PACKAGE'),
+
+                                    React.createElement('span', {
+                                        style: {
+                                            color: '#00f2fe',
+                                            fontSize: 'clamp(1rem, 3.5vw, 1.15rem)',
+                                            fontWeight: '800',
+                                            letterSpacing: '-0.01em',
+                                            lineHeight: '1.3'
+                                        }
+                                    }, job.salary || 'Competitive / Negotiable')
+                                ),
+
+                                React.createElement('div', {
+                                    style: {
+                                        width: '36px',
+                                        height: '36px',
+                                        borderRadius: '12px',
+                                        background: 'rgba(0, 242, 254, 0.1)',
+                                        border: '1px solid rgba(0, 242, 254, 0.22)',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        fontSize: '1.05rem',
+                                        flexShrink: 0
+                                    }
+                                }, '💎')
+                            )
+                        ),
+
+                        // 🛠️ LUXURY ACTION BAR
+                        React.createElement('div', {
+                            style: {
+                                display: 'flex',
+                                flexWrap: 'wrap',
+                                gap: '12px',
+                                width: '100%',
+                                marginTop: '4px',
+                                paddingTop: '18px',
+                                borderTop: '1px solid rgba(255, 255, 255, 0.07)',
+                                position: 'relative',
+                                zIndex: 1
+                            }
+                        },
+                            // Frosted Glass Details Button
+                            React.createElement('button', {
+                                onClick: () => setSelectedJobDescription(job),
+                                style: {
+                                    flex: '1 1 130px',
+                                    padding: '15px 14px',
+                                    borderRadius: '16px',
+                                    background: 'rgba(255, 255, 255, 0.035)',
+                                    color: '#e2e8f0',
+                                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                                    fontSize: '0.9rem',
+                                    fontWeight: '700',
+                                    letterSpacing: '0.02em',
+                                    cursor: 'pointer',
+                                    transition: 'all 0.25s ease',
+                                    whiteSpace: 'nowrap',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    gap: '7px'
+                                },
+                                onMouseEnter: (e) => {
+                                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.09)';
+                                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.35)';
+                                    e.currentTarget.style.color = '#ffffff';
+                                },
+                                onMouseLeave: (e) => {
+                                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.035)';
+                                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.14)';
+                                    e.currentTarget.style.color = '#e2e8f0';
+                                }
+                            }, 'Details'),
+
+                            // Signature Prismatic Apply Button
+                            React.createElement('button', {
+                                onClick: toJobApplyForm(job),
+                                style: {
+                                    flex: '1.35 1 145px',
+                                    padding: '15px 18px',
+                                    borderRadius: '16px',
+                                    background: 'linear-gradient(135deg, #00f2fe 0%, #3b82f6 50%, #ff007f 100%)',
+                                    color: '#ffffff',
+                                    border: 'none',
+                                    fontSize: '0.92rem',
+                                    fontWeight: '800',
+                                    letterSpacing: '0.03em',
+                                    textShadow: '0 1px 3px rgba(0, 0, 0, 0.4)',
+                                    cursor: 'pointer',
+                                    boxShadow: '0 10px 25px rgba(0, 242, 254, 0.25), 0 4px 15px rgba(255, 0, 127, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35)',
+                                    transition: 'all 0.25s ease',
+                                    whiteSpace: 'nowrap',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    gap: '7px'
+                                },
+                                onMouseEnter: (e) => {
+                                    e.currentTarget.style.transform = 'translateY(-2px)';
+                                    e.currentTarget.style.boxShadow = '0 14px 32px rgba(0, 242, 254, 0.42), 0 6px 20px rgba(255, 0, 127, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5)';
+                                },
+                                onMouseLeave: (e) => {
+                                    e.currentTarget.style.transform = 'translateY(0)';
+                                    e.currentTarget.style.boxShadow = '0 10px 25px rgba(0, 242, 254, 0.25), 0 4px 15px rgba(255, 0, 127, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35)';
+                                }
+                            }, 'Apply Now')
+                        )
+                    ))
+                ),
 
             // 2. YEH WALA BLOCK HAMESHA SHOW HOGA
             renderAvailableJobsBlocks(),
@@ -11152,362 +11175,362 @@ const QuickKitApp = () => {
                         const adminImgSrc = web.imageLink || web.image || web.imageUrl;
 
                         return React.createElement('div', {
-    key: web.id,
-    className: 'card',
-    style: {
-        position: 'relative',
-        background: 'linear-gradient(165deg, #141829 0%, #0b0e18 52%, #070910 100%)',
-        borderRadius: '32px',
-        padding: '26px 26px 28px 26px',
-        boxShadow: '0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)',
-        textAlign: 'left',
-        fontFamily: "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+                            key: web.id,
+                            className: 'card',
+                            style: {
+                                position: 'relative',
+                                background: 'linear-gradient(165deg, #141829 0%, #0b0e18 52%, #070910 100%)',
+                                borderRadius: '32px',
+                                padding: '26px 26px 28px 26px',
+                                boxShadow: '0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)',
+                                textAlign: 'left',
+                                fontFamily: "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
 
-        // 💡 3 CARDS PER ROW LUXURY FLEX LOGIC
-        flex: '1 1 calc(33.333% - 28px)',
-        maxWidth: '410px',
-        minWidth: '290px',
-        width: '100%',
-        boxSizing: 'border-box',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        gap: '22px',
-        overflow: 'hidden',
-        transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
-    },
-    onMouseEnter: (e) => {
-        e.currentTarget.style.transform = 'translateY(-10px)';
-        e.currentTarget.style.boxShadow = '0 40px 85px -12px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 242, 254, 0.42), 0 0 45px rgba(0, 242, 254, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.25)';
-    },
-    onMouseLeave: (e) => {
-        e.currentTarget.style.transform = 'translateY(0)';
-        e.currentTarget.style.boxShadow = '0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)';
-    }
-},
-    // 🌌 SUBTLE LUXURY MESH GRID OVERLAY
-    React.createElement('div', {
-        style: {
-            position: 'absolute',
-            inset: 0,
-            backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px)',
-            backgroundSize: '20px 20px',
-            maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 75%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 75%)',
-            pointerEvents: 'none',
-            zIndex: 0
-        }
-    }),
+                                // 💡 3 CARDS PER ROW LUXURY FLEX LOGIC
+                                flex: '1 1 calc(33.333% - 28px)',
+                                maxWidth: '410px',
+                                minWidth: '290px',
+                                width: '100%',
+                                boxSizing: 'border-box',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                justifyContent: 'space-between',
+                                gap: '22px',
+                                overflow: 'hidden',
+                                transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
+                            },
+                            onMouseEnter: (e) => {
+                                e.currentTarget.style.transform = 'translateY(-10px)';
+                                e.currentTarget.style.boxShadow = '0 40px 85px -12px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 242, 254, 0.42), 0 0 45px rgba(0, 242, 254, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.25)';
+                            },
+                            onMouseLeave: (e) => {
+                                e.currentTarget.style.transform = 'translateY(0)';
+                                e.currentTarget.style.boxShadow = '0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)';
+                            }
+                        },
+                            // 🌌 SUBTLE LUXURY MESH GRID OVERLAY
+                            React.createElement('div', {
+                                style: {
+                                    position: 'absolute',
+                                    inset: 0,
+                                    backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px)',
+                                    backgroundSize: '20px 20px',
+                                    maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 75%)',
+                                    WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 75%)',
+                                    pointerEvents: 'none',
+                                    zIndex: 0
+                                }
+                            }),
 
-    // ✨ AMBIENT CYAN LIGHT AURA (TOP-RIGHT)
-    React.createElement('div', {
-        style: {
-            position: 'absolute',
-            top: '-70px',
-            right: '-70px',
-            width: '210px',
-            height: '210px',
-            background: 'radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 68%)',
-            pointerEvents: 'none',
-            zIndex: 0
-        }
-    }),
+                            // ✨ AMBIENT CYAN LIGHT AURA (TOP-RIGHT)
+                            React.createElement('div', {
+                                style: {
+                                    position: 'absolute',
+                                    top: '-70px',
+                                    right: '-70px',
+                                    width: '210px',
+                                    height: '210px',
+                                    background: 'radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 68%)',
+                                    pointerEvents: 'none',
+                                    zIndex: 0
+                                }
+                            }),
 
-    // ✨ AMBIENT MAGENTA LIGHT AURA (BOTTOM-LEFT)
-    React.createElement('div', {
-        style: {
-            position: 'absolute',
-            bottom: '-80px',
-            left: '-60px',
-            width: '200px',
-            height: '200px',
-            background: 'radial-gradient(circle, rgba(255, 0, 127, 0.12) 0%, transparent 68%)',
-            pointerEvents: 'none',
-            zIndex: 0
-        }
-    }),
+                            // ✨ AMBIENT MAGENTA LIGHT AURA (BOTTOM-LEFT)
+                            React.createElement('div', {
+                                style: {
+                                    position: 'absolute',
+                                    bottom: '-80px',
+                                    left: '-60px',
+                                    width: '200px',
+                                    height: '200px',
+                                    background: 'radial-gradient(circle, rgba(255, 0, 127, 0.12) 0%, transparent 68%)',
+                                    pointerEvents: 'none',
+                                    zIndex: 0
+                                }
+                            }),
 
-    // 🌟 TOP PRISMATIC ACCENT BAR
-    React.createElement('div', {
-        style: {
-            position: 'absolute',
-            top: 0,
-            left: '10%',
-            right: '10%',
-            height: '3px',
-            borderRadius: '0 0 8px 8px',
-            background: 'linear-gradient(90deg, transparent 0%, #00f2fe 30%, #a855f7 55%, #ff007f 80%, transparent 100%)',
-            boxShadow: '0 2px 18px rgba(0, 242, 254, 0.65)',
-            zIndex: 2
-        }
-    }),
+                            // 🌟 TOP PRISMATIC ACCENT BAR
+                            React.createElement('div', {
+                                style: {
+                                    position: 'absolute',
+                                    top: 0,
+                                    left: '10%',
+                                    right: '10%',
+                                    height: '3px',
+                                    borderRadius: '0 0 8px 8px',
+                                    background: 'linear-gradient(90deg, transparent 0%, #00f2fe 30%, #a855f7 55%, #ff007f 80%, transparent 100%)',
+                                    boxShadow: '0 2px 18px rgba(0, 242, 254, 0.65)',
+                                    zIndex: 2
+                                }
+                            }),
 
-    // 📸 CINEMA-FRAME IMAGE SHOWCASE BLOCK
-    React.createElement('div', {
-        style: {
-            width: '100%',
-            height: '185px',
-            borderRadius: '22px',
-            overflow: 'hidden',
-            background: 'linear-gradient(145deg, #161b2e 0%, #0d101d 100%)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            boxShadow: '0 14px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
-            position: 'relative',
-            zIndex: 1
-        }
-    },
-        adminImgSrc && React.createElement('img', {
-            src: adminImgSrc,
-            alt: web.name,
-            style: {
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                display: 'block',
-                transition: 'transform 0.5s ease'
-            }
-        }),
+                            // 📸 CINEMA-FRAME IMAGE SHOWCASE BLOCK
+                            React.createElement('div', {
+                                style: {
+                                    width: '100%',
+                                    height: '185px',
+                                    borderRadius: '22px',
+                                    overflow: 'hidden',
+                                    background: 'linear-gradient(145deg, #161b2e 0%, #0d101d 100%)',
+                                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                                    boxShadow: '0 14px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+                                    position: 'relative',
+                                    zIndex: 1
+                                }
+                            },
+                                adminImgSrc && React.createElement('img', {
+                                    src: adminImgSrc,
+                                    alt: web.name,
+                                    style: {
+                                        width: '100%',
+                                        height: '100%',
+                                        objectFit: 'cover',
+                                        display: 'block',
+                                        transition: 'transform 0.5s ease'
+                                    }
+                                }),
 
-        // Subtle Bottom Vignette Overlay on Image for Depth
-        React.createElement('div', {
-            style: {
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(180deg, rgba(7, 9, 16, 0.18) 0%, transparent 45%, rgba(7, 9, 16, 0.55) 100%)',
-                pointerEvents: 'none'
-            }
-        }),
+                                // Subtle Bottom Vignette Overlay on Image for Depth
+                                React.createElement('div', {
+                                    style: {
+                                        position: 'absolute',
+                                        inset: 0,
+                                        background: 'linear-gradient(180deg, rgba(7, 9, 16, 0.18) 0%, transparent 45%, rgba(7, 9, 16, 0.55) 100%)',
+                                        pointerEvents: 'none'
+                                    }
+                                }),
 
-        // Floating Frosted-Obsidian Status Badge (Always readable on any image)
-        React.createElement('div', {
-            style: {
-                position: 'absolute',
-                top: '12px',
-                right: '12px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '7px',
-                background: 'rgba(11, 14, 24, 0.78)',
-                backdropFilter: 'blur(10px)',
-                WebkitBackdropFilter: 'blur(10px)',
-                border: '1px solid rgba(255, 0, 127, 0.45)',
-                padding: '6px 13px',
-                borderRadius: '999px',
-                boxShadow: '0 6px 20px rgba(0, 0, 0, 0.5)'
-            }
-        },
-            React.createElement('span', {
-                style: {
-                    width: '7px',
-                    height: '7px',
-                    backgroundColor: '#ff2a9d',
-                    borderRadius: '50%',
-                    boxShadow: '0 0 10px #ff007f',
-                    flexShrink: 0
-                }
-            }),
-            React.createElement('span', {
-                style: {
-                    color: '#ff70b8',
-                    fontSize: '0.68rem',
-                    fontWeight: '800',
-                    letterSpacing: '0.13em',
-                    textTransform: 'uppercase',
-                    lineHeight: '1',
-                    whiteSpace: 'nowrap'
-                }
-            }, 'FOR SALE')
-        )
-    ),
+                                // Floating Frosted-Obsidian Status Badge (Always readable on any image)
+                                React.createElement('div', {
+                                    style: {
+                                        position: 'absolute',
+                                        top: '12px',
+                                        right: '12px',
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '7px',
+                                        background: 'rgba(11, 14, 24, 0.78)',
+                                        backdropFilter: 'blur(10px)',
+                                        WebkitBackdropFilter: 'blur(10px)',
+                                        border: '1px solid rgba(255, 0, 127, 0.45)',
+                                        padding: '6px 13px',
+                                        borderRadius: '999px',
+                                        boxShadow: '0 6px 20px rgba(0, 0, 0, 0.5)'
+                                    }
+                                },
+                                    React.createElement('span', {
+                                        style: {
+                                            width: '7px',
+                                            height: '7px',
+                                            backgroundColor: '#ff2a9d',
+                                            borderRadius: '50%',
+                                            boxShadow: '0 0 10px #ff007f',
+                                            flexShrink: 0
+                                        }
+                                    }),
+                                    React.createElement('span', {
+                                        style: {
+                                            color: '#ff70b8',
+                                            fontSize: '0.68rem',
+                                            fontWeight: '800',
+                                            letterSpacing: '0.13em',
+                                            textTransform: 'uppercase',
+                                            lineHeight: '1',
+                                            whiteSpace: 'nowrap'
+                                        }
+                                    }, 'FOR SALE')
+                                )
+                            ),
 
-    // 📝 EDITORIAL TYPOGRAPHY & PRICE BLOCK
-    React.createElement('div', {
-        style: {
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '16px',
-            position: 'relative',
-            zIndex: 1
-        }
-    },
-        // Category Micro-Label & Crisp Title
-        React.createElement('div', {
-            style: {
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '6px'
-            }
-        },
-            React.createElement('span', {
-                style: {
-                    color: '#64748b',
-                    fontSize: '0.7rem',
-                    fontWeight: '700',
-                    letterSpacing: '0.16em',
-                    textTransform: 'uppercase',
-                    lineHeight: '1.2'
-                }
-            }, 'PREMIUM DIGITAL ASSET'),
+                            // 📝 EDITORIAL TYPOGRAPHY & PRICE BLOCK
+                            React.createElement('div', {
+                                style: {
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '16px',
+                                    position: 'relative',
+                                    zIndex: 1
+                                }
+                            },
+                                // Category Micro-Label & Crisp Title
+                                React.createElement('div', {
+                                    style: {
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '6px'
+                                    }
+                                },
+                                    React.createElement('span', {
+                                        style: {
+                                            color: '#64748b',
+                                            fontSize: '0.7rem',
+                                            fontWeight: '700',
+                                            letterSpacing: '0.16em',
+                                            textTransform: 'uppercase',
+                                            lineHeight: '1.2'
+                                        }
+                                    }, 'PREMIUM DIGITAL ASSET'),
 
-            React.createElement('h3', {
-                style: {
-                    color: '#f8fafc',
-                    fontSize: 'clamp(1.32rem, 4vw, 1.58rem)',
-                    fontWeight: '800',
-                    margin: '0',
-                    lineHeight: '1.26',
-                    letterSpacing: '-0.025em',
-                    wordBreak: 'break-word',
-                    display: '-webkit-box',
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: 'vertical',
-                    overflow: 'hidden'
-                }
-            }, web.name)
-        ),
+                                    React.createElement('h3', {
+                                        style: {
+                                            color: '#f8fafc',
+                                            fontSize: 'clamp(1.32rem, 4vw, 1.58rem)',
+                                            fontWeight: '800',
+                                            margin: '0',
+                                            lineHeight: '1.26',
+                                            letterSpacing: '-0.025em',
+                                            wordBreak: 'break-word',
+                                            display: '-webkit-box',
+                                            WebkitLineClamp: 2,
+                                            WebkitBoxOrient: 'vertical',
+                                            overflow: 'hidden'
+                                        }
+                                    }, web.name)
+                                ),
 
-        // Luxury Price Showcase Box
-        React.createElement('div', {
-            style: {
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '12px',
-                background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%)',
-                border: '1px solid rgba(0, 242, 254, 0.2)',
-                padding: '12px 16px',
-                borderRadius: '18px',
-                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)'
-            }
-        },
-            React.createElement('div', {
-                style: {
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '3px'
-                }
-            },
-                React.createElement('span', {
-                    style: {
-                        color: '#94a3b8',
-                        fontSize: '0.67rem',
-                        fontWeight: '700',
-                        letterSpacing: '0.13em',
-                        textTransform: 'uppercase',
-                        lineHeight: '1'
-                    }
-                }, 'ASKING PRICE'),
+                                // Luxury Price Showcase Box
+                                React.createElement('div', {
+                                    style: {
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'space-between',
+                                        gap: '12px',
+                                        background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%)',
+                                        border: '1px solid rgba(0, 242, 254, 0.2)',
+                                        padding: '12px 16px',
+                                        borderRadius: '18px',
+                                        boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)'
+                                    }
+                                },
+                                    React.createElement('div', {
+                                        style: {
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            gap: '3px'
+                                        }
+                                    },
+                                        React.createElement('span', {
+                                            style: {
+                                                color: '#94a3b8',
+                                                fontSize: '0.67rem',
+                                                fontWeight: '700',
+                                                letterSpacing: '0.13em',
+                                                textTransform: 'uppercase',
+                                                lineHeight: '1'
+                                            }
+                                        }, 'ASKING PRICE'),
 
-                React.createElement('span', {
-                    key: 'price-val',
-                    style: {
-                        color: '#00f2fe',
-                        fontSize: 'clamp(1.02rem, 3.4vw, 1.16rem)',
-                        fontWeight: '800',
-                        letterSpacing: '-0.01em',
-                        lineHeight: '1.3'
-                    }
-                }, web.price || 'Negotiable')
-            ),
+                                        React.createElement('span', {
+                                            key: 'price-val',
+                                            style: {
+                                                color: '#00f2fe',
+                                                fontSize: 'clamp(1.02rem, 3.4vw, 1.16rem)',
+                                                fontWeight: '800',
+                                                letterSpacing: '-0.01em',
+                                                lineHeight: '1.3'
+                                            }
+                                        }, web.price || 'Negotiable')
+                                    ),
 
-            React.createElement('div', {
-                style: {
-                    width: '36px',
-                    height: '36px',
-                    borderRadius: '12px',
-                    background: 'rgba(0, 242, 254, 0.1)',
-                    border: '1px solid rgba(0, 242, 254, 0.22)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '1.05rem',
-                    flexShrink: 0
-                }
-            }, '🌐')
-        )
-    ),
+                                    React.createElement('div', {
+                                        style: {
+                                            width: '36px',
+                                            height: '36px',
+                                            borderRadius: '12px',
+                                            background: 'rgba(0, 242, 254, 0.1)',
+                                            border: '1px solid rgba(0, 242, 254, 0.22)',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            fontSize: '1.05rem',
+                                            flexShrink: 0
+                                        }
+                                    }, '🌐')
+                                )
+                            ),
 
-    // 🛠️ LUXURY ACTION BAR
-    React.createElement('div', {
-        style: {
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '12px',
-            width: '100%',
-            marginTop: '2px',
-            paddingTop: '16px',
-            borderTop: '1px solid rgba(255, 255, 255, 0.07)',
-            position: 'relative',
-            zIndex: 1
-        }
-    },
-        // Left Button: Frosted Glass Details
-        React.createElement('button', {
-            onClick: () => setSelectedWebsiteDesc(web),
-            style: {
-                flex: '1 1 115px',
-                padding: '14px 12px',
-                borderRadius: '16px',
-                background: 'rgba(255, 255, 255, 0.035)',
-                color: '#e2e8f0',
-                border: '1px solid rgba(255, 255, 255, 0.14)',
-                fontSize: '0.88rem',
-                fontWeight: '700',
-                letterSpacing: '0.02em',
-                cursor: 'pointer',
-                transition: 'all 0.25s ease',
-                whiteSpace: 'nowrap',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '6px'
-            },
-            onMouseEnter: (e) => {
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.09)';
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.35)';
-                e.currentTarget.style.color = '#ffffff';
-            },
-            onMouseLeave: (e) => {
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.035)';
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.14)';
-                e.currentTarget.style.color = '#e2e8f0';
-            }
-        }, 'Details'),
+                            // 🛠️ LUXURY ACTION BAR
+                            React.createElement('div', {
+                                style: {
+                                    display: 'flex',
+                                    flexWrap: 'wrap',
+                                    gap: '12px',
+                                    width: '100%',
+                                    marginTop: '2px',
+                                    paddingTop: '16px',
+                                    borderTop: '1px solid rgba(255, 255, 255, 0.07)',
+                                    position: 'relative',
+                                    zIndex: 1
+                                }
+                            },
+                                // Left Button: Frosted Glass Details
+                                React.createElement('button', {
+                                    onClick: () => setSelectedWebsiteDesc(web),
+                                    style: {
+                                        flex: '1 1 115px',
+                                        padding: '14px 12px',
+                                        borderRadius: '16px',
+                                        background: 'rgba(255, 255, 255, 0.035)',
+                                        color: '#e2e8f0',
+                                        border: '1px solid rgba(255, 255, 255, 0.14)',
+                                        fontSize: '0.88rem',
+                                        fontWeight: '700',
+                                        letterSpacing: '0.02em',
+                                        cursor: 'pointer',
+                                        transition: 'all 0.25s ease',
+                                        whiteSpace: 'nowrap',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: '6px'
+                                    },
+                                    onMouseEnter: (e) => {
+                                        e.currentTarget.style.background = 'rgba(255, 255, 255, 0.09)';
+                                        e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.35)';
+                                        e.currentTarget.style.color = '#ffffff';
+                                    },
+                                    onMouseLeave: (e) => {
+                                        e.currentTarget.style.background = 'rgba(255, 255, 255, 0.035)';
+                                        e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.14)';
+                                        e.currentTarget.style.color = '#e2e8f0';
+                                    }
+                                }, 'Details'),
 
-        // Right Button: Prismatic Buy Now
-        React.createElement('button', {
-            onClick: toWebsiteOrderForm(web),
-            style: {
-                flex: '1.35 1 135px',
-                padding: '14px 16px',
-                borderRadius: '16px',
-                background: 'linear-gradient(135deg, #00f2fe 0%, #3b82f6 50%, #ff007f 100%)',
-                color: '#ffffff',
-                border: 'none',
-                fontSize: '0.9rem',
-                fontWeight: '800',
-                letterSpacing: '0.03em',
-                textShadow: '0 1px 3px rgba(0, 0, 0, 0.4)',
-                cursor: 'pointer',
-                boxShadow: '0 10px 25px rgba(0, 242, 254, 0.25), 0 4px 15px rgba(255, 0, 127, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35)',
-                transition: 'all 0.25s ease',
-                whiteSpace: 'nowrap',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '6px'
-            },
-            onMouseEnter: (e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 14px 32px rgba(0, 242, 254, 0.42), 0 6px 20px rgba(255, 0, 127, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5)';
-            },
-            onMouseLeave: (e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 10px 25px rgba(0, 242, 254, 0.25), 0 4px 15px rgba(255, 0, 127, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35)';
-            }
-        }, 'Buy Now')
-    )
-);
+                                // Right Button: Prismatic Buy Now
+                                React.createElement('button', {
+                                    onClick: toWebsiteOrderForm(web),
+                                    style: {
+                                        flex: '1.35 1 135px',
+                                        padding: '14px 16px',
+                                        borderRadius: '16px',
+                                        background: 'linear-gradient(135deg, #00f2fe 0%, #3b82f6 50%, #ff007f 100%)',
+                                        color: '#ffffff',
+                                        border: 'none',
+                                        fontSize: '0.9rem',
+                                        fontWeight: '800',
+                                        letterSpacing: '0.03em',
+                                        textShadow: '0 1px 3px rgba(0, 0, 0, 0.4)',
+                                        cursor: 'pointer',
+                                        boxShadow: '0 10px 25px rgba(0, 242, 254, 0.25), 0 4px 15px rgba(255, 0, 127, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35)',
+                                        transition: 'all 0.25s ease',
+                                        whiteSpace: 'nowrap',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: '6px'
+                                    },
+                                    onMouseEnter: (e) => {
+                                        e.currentTarget.style.transform = 'translateY(-2px)';
+                                        e.currentTarget.style.boxShadow = '0 14px 32px rgba(0, 242, 254, 0.42), 0 6px 20px rgba(255, 0, 127, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5)';
+                                    },
+                                    onMouseLeave: (e) => {
+                                        e.currentTarget.style.transform = 'translateY(0)';
+                                        e.currentTarget.style.boxShadow = '0 10px 25px rgba(0, 242, 254, 0.25), 0 4px 15px rgba(255, 0, 127, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35)';
+                                    }
+                                }, 'Buy Now')
+                            )
+                        );
                     }),
                     renderSaleDetailsBlocks()
                 ),
@@ -11795,170 +11818,170 @@ const QuickKitApp = () => {
                     'A premium website must achieve supreme search dominance while unlocking absolute commercial viability. We integrate technical on-page and programmatic SEO frameworks into the core architecture of every platform, compiling structured JSON-LD schemas and fine-tuning Core Web Vitals to guarantee 100% indexability on search engines. Additionally, we possess specialized expertise in optimizing high-yield monetization structures, embedding clean ad unit platforms like Adsterra, Advertica, and Monetag. We safely deploy ad delivery loops and user tracking metrics without degrading layout stability, causing script blocks, or interrupting user interfaces.'
                 )
             ),
-React.createElement('div', { style: sectionStyle },
-    React.createElement('div', { style: glowLineStyle('#00d2ff') }),
-    
-    // Heading Section
-    React.createElement('div', { 
-        style: { 
-            display: 'flex', 
-            gap: '12px', 
-            alignItems: 'center', 
-            marginBottom: '25px',
-            flexWrap: 'wrap'
-        } 
-    },
-        React.createElement('span', { style: { color: '#00d2ff', fontSize: '1.5rem' } }, '✦'),
-        React.createElement('h3', { 
-            style: { 
-                color: '#ffffff', 
-                fontSize: 'clamp(1.35rem, 4vw, 1.75rem)', 
-                fontWeight: '700', 
-                margin: 0,
-                lineHeight: '1.3'
-            } 
-        }, 'Strategic Alliance: Apex Code × Zarvix Digital')
-    ),
+            React.createElement('div', { style: sectionStyle },
+                React.createElement('div', { style: glowLineStyle('#00d2ff') }),
 
-    // Dual Brand Showcase (Premium & Fully Mobile Responsive)
-    React.createElement('div', { 
-    style: { 
-        display: 'flex', 
-        justifyContent: 'space-evenly', 
-        alignItems: 'center', 
-        gap: 'clamp(8px, 2.5vw, 35px)', 
-        margin: '30px 0',
-        padding: 'clamp(16px, 4vw, 30px) clamp(10px, 3vw, 25px)',
-        background: 'linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(0,210,255,0.03) 100%)',
-        borderRadius: '20px',
-        border: '1px solid rgba(0, 210, 255, 0.18)',
-        flexWrap: 'nowrap',
-        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.35)'
-    } 
-},
-    // Brand 1: Apex Code
-    React.createElement('div', { 
-        style: { 
-            display: 'flex', 
-            flexDirection: 'column', 
-            alignItems: 'center', 
-            textAlign: 'center',
-            flex: '1 1 0',
-            minWidth: 0
-        } 
-    },
-        React.createElement('img', { 
-            src: 'header.jpeg',
-            alt: 'Apex Code - Software Engineering & Web Development',
-            style: { 
-                width: 'clamp(72px, 21vw, 135px)', 
-                height: 'clamp(72px, 21vw, 135px)', 
-                aspectRatio: '1 / 1',
-                flexShrink: 0,
-                borderRadius: '50%', 
-                objectFit: 'cover',
-                border: '2px solid #00d2ff',
-                boxShadow: '0 0 22px rgba(0, 210, 255, 0.45)',
-                marginBottom: '10px'
-            } 
-        }),
-        React.createElement('span', { 
-            style: { 
-                color: '#ffffff', 
-                fontWeight: '700', 
-                fontSize: 'clamp(0.82rem, 2.8vw, 1.15rem)',
-                letterSpacing: '0.4px',
-                lineHeight: '1.2'
-            } 
-        }, 'APEX CODE'),
-        React.createElement('span', { 
-            style: { 
-                color: '#00d2ff', 
-                fontSize: 'clamp(0.68rem, 2.2vw, 0.85rem)',
-                marginTop: '4px',
-                lineHeight: '1.2'
-            } 
-        }, 'Software Engineering')
-    ),
+                // Heading Section
+                React.createElement('div', {
+                    style: {
+                        display: 'flex',
+                        gap: '12px',
+                        alignItems: 'center',
+                        marginBottom: '25px',
+                        flexWrap: 'wrap'
+                    }
+                },
+                    React.createElement('span', { style: { color: '#00d2ff', fontSize: '1.5rem' } }, '✦'),
+                    React.createElement('h3', {
+                        style: {
+                            color: '#ffffff',
+                            fontSize: 'clamp(1.35rem, 4vw, 1.75rem)',
+                            fontWeight: '700',
+                            margin: 0,
+                            lineHeight: '1.3'
+                        }
+                    }, 'Strategic Alliance: Apex Code × Zarvix Digital')
+                ),
 
-    // Partnership Connector Badge
-    React.createElement('div', { 
-        style: { 
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0,
-            width: 'clamp(28px, 7vw, 46px)',
-            height: 'clamp(28px, 7vw, 46px)',
-            borderRadius: '50%',
-            background: 'rgba(0, 210, 255, 0.12)',
-            border: '1px solid rgba(0, 210, 255, 0.4)',
-            color: '#00d2ff', 
-            fontSize: 'clamp(0.9rem, 2.8vw, 1.4rem)', 
-            fontWeight: '700',
-            boxShadow: '0 0 15px rgba(0, 210, 255, 0.25)'
-        } 
-    }, '✕'),
+                // Dual Brand Showcase (Premium & Fully Mobile Responsive)
+                React.createElement('div', {
+                    style: {
+                        display: 'flex',
+                        justifyContent: 'space-evenly',
+                        alignItems: 'center',
+                        gap: 'clamp(8px, 2.5vw, 35px)',
+                        margin: '30px 0',
+                        padding: 'clamp(16px, 4vw, 30px) clamp(10px, 3vw, 25px)',
+                        background: 'linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(0,210,255,0.03) 100%)',
+                        borderRadius: '20px',
+                        border: '1px solid rgba(0, 210, 255, 0.18)',
+                        flexWrap: 'nowrap',
+                        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.35)'
+                    }
+                },
+                    // Brand 1: Apex Code
+                    React.createElement('div', {
+                        style: {
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            textAlign: 'center',
+                            flex: '1 1 0',
+                            minWidth: 0
+                        }
+                    },
+                        React.createElement('img', {
+                            src: 'header.jpeg',
+                            alt: 'Apex Code - Software Engineering & Web Development',
+                            style: {
+                                width: 'clamp(72px, 21vw, 135px)',
+                                height: 'clamp(72px, 21vw, 135px)',
+                                aspectRatio: '1 / 1',
+                                flexShrink: 0,
+                                borderRadius: '50%',
+                                objectFit: 'cover',
+                                border: '2px solid #00d2ff',
+                                boxShadow: '0 0 22px rgba(0, 210, 255, 0.45)',
+                                marginBottom: '10px'
+                            }
+                        }),
+                        React.createElement('span', {
+                            style: {
+                                color: '#ffffff',
+                                fontWeight: '700',
+                                fontSize: 'clamp(0.82rem, 2.8vw, 1.15rem)',
+                                letterSpacing: '0.4px',
+                                lineHeight: '1.2'
+                            }
+                        }, 'APEX CODE'),
+                        React.createElement('span', {
+                            style: {
+                                color: '#00d2ff',
+                                fontSize: 'clamp(0.68rem, 2.2vw, 0.85rem)',
+                                marginTop: '4px',
+                                lineHeight: '1.2'
+                            }
+                        }, 'Software Engineering')
+                    ),
 
-    // Brand 2: Zarvix Digital
-    React.createElement('div', { 
-        style: { 
-            display: 'flex', 
-            flexDirection: 'column', 
-            alignItems: 'center', 
-            textAlign: 'center',
-            flex: '1 1 0',
-            minWidth: 0
-        } 
-    },
-        React.createElement('img', { 
-            src: 'zarvix.jpeg',
-            alt: 'Zarvix Digital - Where Innovation Meets Results',
-            style: { 
-                width: 'clamp(72px, 21vw, 135px)', 
-                height: 'clamp(72px, 21vw, 135px)', 
-                aspectRatio: '1 / 1',
-                flexShrink: 0,
-                borderRadius: '50%', 
-                objectFit: 'cover',
-                border: '2px solid #3b82f6',
-                boxShadow: '0 0 22px rgba(59, 130, 246, 0.45)',
-                marginBottom: '10px'
-            } 
-        }),
-        React.createElement('span', { 
-            style: { 
-                color: '#ffffff', 
-                fontWeight: '700', 
-                fontSize: 'clamp(0.82rem, 2.8vw, 1.15rem)',
-                letterSpacing: '0.4px',
-                lineHeight: '1.2'
-            } 
-        }, 'ZARVIX DIGITAL'),
-        React.createElement('span', { 
-            style: { 
-                color: '#60a5fa', 
-                fontSize: 'clamp(0.68rem, 2.2vw, 0.85rem)',
-                marginTop: '4px',
-                lineHeight: '1.2'
-            } 
-        }, 'Software Engineering')
-    )
-),
+                    // Partnership Connector Badge
+                    React.createElement('div', {
+                        style: {
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0,
+                            width: 'clamp(28px, 7vw, 46px)',
+                            height: 'clamp(28px, 7vw, 46px)',
+                            borderRadius: '50%',
+                            background: 'rgba(0, 210, 255, 0.12)',
+                            border: '1px solid rgba(0, 210, 255, 0.4)',
+                            color: '#00d2ff',
+                            fontSize: 'clamp(0.9rem, 2.8vw, 1.4rem)',
+                            fontWeight: '700',
+                            boxShadow: '0 0 15px rgba(0, 210, 255, 0.25)'
+                        }
+                    }, '✕'),
 
-    // Partnership Description Paragraph
-    React.createElement('p', { 
-        style: { 
-            color: 'rgba(255,255,255,0.8)', 
-            lineHeight: '1.85', 
-            fontSize: 'clamp(0.95rem, 2.5vw, 1.1rem)', 
-            fontWeight: '300',
-            margin: 0
-        } 
-    },
-        'Apex Code and Zarvix Digital operate in a dedicated strategic partnership to deliver complete, enterprise-grade digital ecosystems under one unified vision. Combining Apex Code’s mastery in custom software engineering, high-performance web architecture, and scalable e-commerce development with Zarvix Digital’s results-driven digital strategy, brand innovation, and growth solutions, our alliance transforms ambitious ideas into market-leading digital products. Together, we engineer seamless, future-ready platforms designed for maximum reliability, aesthetic excellence, and measurable business success.'
-    )
-),
+                    // Brand 2: Zarvix Digital
+                    React.createElement('div', {
+                        style: {
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            textAlign: 'center',
+                            flex: '1 1 0',
+                            minWidth: 0
+                        }
+                    },
+                        React.createElement('img', {
+                            src: 'zarvix.jpeg',
+                            alt: 'Zarvix Digital - Where Innovation Meets Results',
+                            style: {
+                                width: 'clamp(72px, 21vw, 135px)',
+                                height: 'clamp(72px, 21vw, 135px)',
+                                aspectRatio: '1 / 1',
+                                flexShrink: 0,
+                                borderRadius: '50%',
+                                objectFit: 'cover',
+                                border: '2px solid #3b82f6',
+                                boxShadow: '0 0 22px rgba(59, 130, 246, 0.45)',
+                                marginBottom: '10px'
+                            }
+                        }),
+                        React.createElement('span', {
+                            style: {
+                                color: '#ffffff',
+                                fontWeight: '700',
+                                fontSize: 'clamp(0.82rem, 2.8vw, 1.15rem)',
+                                letterSpacing: '0.4px',
+                                lineHeight: '1.2'
+                            }
+                        }, 'ZARVIX DIGITAL'),
+                        React.createElement('span', {
+                            style: {
+                                color: '#60a5fa',
+                                fontSize: 'clamp(0.68rem, 2.2vw, 0.85rem)',
+                                marginTop: '4px',
+                                lineHeight: '1.2'
+                            }
+                        }, 'Software Engineering')
+                    )
+                ),
+
+                // Partnership Description Paragraph
+                React.createElement('p', {
+                    style: {
+                        color: 'rgba(255,255,255,0.8)',
+                        lineHeight: '1.85',
+                        fontSize: 'clamp(0.95rem, 2.5vw, 1.1rem)',
+                        fontWeight: '300',
+                        margin: 0
+                    }
+                },
+                    'Apex Code and Zarvix Digital operate in a dedicated strategic partnership to deliver complete, enterprise-grade digital ecosystems under one unified vision. Combining Apex Code’s mastery in custom software engineering, high-performance web architecture, and scalable e-commerce development with Zarvix Digital’s results-driven digital strategy, brand innovation, and growth solutions, our alliance transforms ambitious ideas into market-leading digital products. Together, we engineer seamless, future-ready platforms designed for maximum reliability, aesthetic excellence, and measurable business success.'
+                )
+            ),
             // 📊 PREMIUM STATS GRID
             React.createElement('div', {
                 style: {
@@ -13886,9 +13909,10 @@ React.createElement('div', { style: sectionStyle },
                     }
                 `),
 
+
                     // Subtle Background Grid Effect
                     React.createElement('div', { className: 'premium-grid-bg' }),
-React.createElement(EngineeringSlider),
+                    React.createElement(EngineeringSlider),
                     // Moving Animated Core Title
                     React.createElement('h2', {
                         className: 'moving-neon-text',
@@ -14753,7 +14777,7 @@ React.createElement(EngineeringSlider),
                 ),
                 React.createElement(TopFAQSection, null),
 
-                
+
 
                 // 🏷️ 8. APEX CODE ULTRALUXE BORDERLESS GRID CTA (Vercel/Stripe Style)
                 React.createElement('div', {
