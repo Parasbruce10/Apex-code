@@ -9457,189 +9457,361 @@ const QuickKitApp = () => {
             }, 'There are no vacancies available at the moment. Please try again later.') :
 
                 React.createElement('div', {
+    style: {
+        display: 'flex',
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        alignItems: 'stretch',
+        gap: 'clamp(24px, 4vw, 38px)',
+        width: '100%',
+        maxWidth: '1220px',
+        margin: '0 auto',
+        padding: '16px',
+        boxSizing: 'border-box',
+        fontFamily: "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+    }
+},
+    jobs.map(job => React.createElement('div', {
+        key: job.id,
+        className: 'card',
+        style: {
+            position: 'relative',
+            background: 'linear-gradient(165deg, #141829 0%, #0b0e18 52%, #070910 100%)',
+            borderRadius: '32px',
+            padding: 'clamp(28px, 5vw, 38px) clamp(24px, 4.5vw, 34px) clamp(26px, 4.5vw, 34px)',
+            boxShadow: '0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)',
+            textAlign: 'left',
+            maxWidth: '430px',
+            width: '100%',
+            boxSizing: 'border-box',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            gap: '26px',
+            overflow: 'hidden',
+            transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
+        },
+        onMouseEnter: (e) => {
+            e.currentTarget.style.transform = 'translateY(-10px)';
+            e.currentTarget.style.boxShadow = '0 40px 85px -12px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 242, 254, 0.42), 0 0 45px rgba(0, 242, 254, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.25)';
+        },
+        onMouseLeave: (e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = '0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)';
+        }
+    },
+        // 🌌 SUBTLE LUXURY MESH GRID OVERLAY
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                inset: 0,
+                backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px)',
+                backgroundSize: '20px 20px',
+                maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 75%)',
+                WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 75%)',
+                pointerEvents: 'none',
+                zIndex: 0
+            }
+        }),
+
+        // ✨ AMBIENT CYAN LIGHT AURA (TOP-RIGHT)
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: '-70px',
+                right: '-70px',
+                width: '210px',
+                height: '210px',
+                background: 'radial-gradient(circle, rgba(0, 242, 254, 0.16) 0%, transparent 68%)',
+                pointerEvents: 'none',
+                zIndex: 0
+            }
+        }),
+
+        // ✨ AMBIENT MAGENTA-GOLD LIGHT AURA (BOTTOM-LEFT)
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                bottom: '-80px',
+                left: '-60px',
+                width: '200px',
+                height: '200px',
+                background: 'radial-gradient(circle, rgba(255, 0, 127, 0.12) 0%, transparent 68%)',
+                pointerEvents: 'none',
+                zIndex: 0
+            }
+        }),
+
+        // 🌟 TOP PRISMATIC ACCENT LINE
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: 0,
+                left: '10%',
+                right: '10%',
+                height: '3px',
+                borderRadius: '0 0 8px 8px',
+                background: 'linear-gradient(90deg, transparent 0%, #00f2fe 30%, #a855f7 55%, #ff007f 80%, transparent 100%)',
+                boxShadow: '0 2px 18px rgba(0, 242, 254, 0.65)',
+                zIndex: 2
+            }
+        }),
+
+        // 👑 HEADER ROW: 3D ICON EMBLEM & STATUS PILL
+        React.createElement('div', {
+            style: {
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '12px',
+                width: '100%',
+                position: 'relative',
+                zIndex: 1
+            }
+        },
+            // Architectural Icon Container
+            React.createElement('div', {
+                style: {
+                    width: '64px',
+                    height: '64px',
+                    borderRadius: '20px',
+                    background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 242, 254, 0.06) 100%)',
+                    border: '1px solid rgba(0, 242, 254, 0.3)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '1.75rem',
+                    boxShadow: '0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.2)',
+                    flexShrink: 0
+                }
+            }, '💼'),
+
+            // Crisp Editorial Status Badge
+            React.createElement('div', {
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    background: 'rgba(255, 0, 127, 0.09)',
+                    border: '1px solid rgba(255, 0, 127, 0.35)',
+                    padding: '7px 14px',
+                    borderRadius: '999px',
+                    boxShadow: '0 4px 16px rgba(255, 0, 127, 0.15)'
+                }
+            },
+                React.createElement('span', {
+                    style: {
+                        width: '7px',
+                        height: '7px',
+                        backgroundColor: '#ff2a9d',
+                        borderRadius: '50%',
+                        boxShadow: '0 0 10px #ff007f',
+                        flexShrink: 0
+                    }
+                }),
+                React.createElement('span', {
+                    style: {
+                        color: '#ff70b8',
+                        fontSize: '0.72rem',
+                        fontWeight: '700',
+                        letterSpacing: '0.14em',
+                        textTransform: 'uppercase',
+                        lineHeight: '1',
+                        whiteSpace: 'nowrap'
+                    }
+                }, 'HIRING NOW')
+            )
+        ),
+
+        // 📝 EDITORIAL TYPOGRAPHY & COMPENSATION CARD
+        React.createElement('div', {
+            style: {
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '18px',
+                position: 'relative',
+                zIndex: 1
+            }
+        },
+            // Main Role Title with Precision Alignment
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '6px'
+                }
+            },
+                React.createElement('span', {
+                    style: {
+                        color: '#64748b',
+                        fontSize: '0.72rem',
+                        fontWeight: '700',
+                        letterSpacing: '0.16em',
+                        textTransform: 'uppercase',
+                        lineHeight: '1.2'
+                    }
+                }, 'CAREER OPPORTUNITY'),
+
+                React.createElement('h3', {
+                    style: {
+                        color: '#f8fafc',
+                        fontSize: 'clamp(1.4rem, 4.5vw, 1.72rem)',
+                        fontWeight: '800',
+                        margin: '0',
+                        lineHeight: '1.25',
+                        letterSpacing: '-0.025em',
+                        wordBreak: 'break-word',
+                        display: '-webkit-box',
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical',
+                        overflow: 'hidden'
+                    }
+                }, job.title)
+            ),
+
+            // Luxury Compensation Panel
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '12px',
+                    background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%)',
+                    border: '1px solid rgba(0, 242, 254, 0.2)',
+                    padding: '12px 16px',
+                    borderRadius: '18px',
+                    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)'
+                }
+            },
+                React.createElement('div', {
                     style: {
                         display: 'flex',
-                        flexDirection: 'row',
-                        flexWrap: 'wrap',
-                        justifyContent: 'center',
-                        gap: 'clamp(16px, 4vw, 30px)',
-                        width: '100%',
-                        maxWidth: '900px',
-                        margin: '0 auto',
-                        boxSizing: 'border-box'
+                        flexDirection: 'column',
+                        gap: '3px'
                     }
                 },
-                    jobs.map(job => React.createElement('div', {
-                        key: job.id,
-                        className: 'card',
+                    React.createElement('span', {
                         style: {
-                            position: 'relative',
-                            background: '#0b0d14',
-                            borderRadius: 'clamp(22px, 5vw, 32px)',
-                            padding: 'clamp(20px, 5vw, 32px) clamp(16px, 4vw, 24px) clamp(18px, 4vw, 24px)',
-                            boxShadow: '0 40px 80px rgba(0, 0, 0, 0.7)',
-                            border: '1px solid rgba(255, 255, 255, 0.04)',
-                            textAlign: 'left',
-                            maxWidth: '340px',
-                            width: '100%', // Mobile par full width (padding ke andar)
-                            boxSizing: 'border-box',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: 'clamp(14px, 3.5vw, 20px)',
-                            overflow: 'hidden',
-                            transition: 'transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)'
-                        },
-                        onMouseEnter: (e) => {
-                            e.currentTarget.style.transform = 'translateY(-6px)';
-                        },
-                        onMouseLeave: (e) => {
-                            e.currentTarget.style.transform = 'translateY(0)';
+                            color: '#94a3b8',
+                            fontSize: '0.68rem',
+                            fontWeight: '700',
+                            letterSpacing: '0.13em',
+                            textTransform: 'uppercase',
+                            lineHeight: '1'
                         }
-                    },
-                        // 🌟 TOP NEON GRADIENT LINE
-                        React.createElement('div', {
-                            style: {
-                                position: 'absolute',
-                                top: 0, left: 0, right: 0, height: '4px',
-                                background: 'linear-gradient(90deg, #00f2fe 0%, #ff007f 100%)'
-                            }
-                        }),
+                    }, 'SALARY PACKAGE'),
 
-                        // 👑 ROW: ICON & HOT JOB BADGE
-                        React.createElement('div', {
-                            style: {
-                                display: 'flex',
-                                justifyContent: 'space-between',
-                                alignItems: 'center',
-                                width: '100%'
-                            }
-                        },
-                            React.createElement('div', {
-                                style: {
-                                    width: 'clamp(44px, 12vw, 58px)',
-                                    height: 'clamp(44px, 12vw, 58px)',
-                                    borderRadius: 'clamp(14px, 3.5vw, 18px)',
-                                    background: 'rgba(0, 242, 254, 0.03)',
-                                    border: '1px solid rgba(0, 242, 254, 0.3)',
-                                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                    fontSize: 'clamp(1.2rem, 4vw, 1.5rem)',
-                                    boxShadow: '0 0 20px rgba(0, 242, 254, 0.15)',
-                                    flexShrink: 0
-                                }
-                            }, '💼'),
-
-                            // Magenta Pill Badge
-                            React.createElement('div', {
-                                style: {
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: '5px',
-                                    background: 'rgba(255, 0, 127, 0.06)',
-                                    border: '1px solid rgba(255, 0, 127, 0.3)',
-                                    padding: '4px 10px',
-                                    borderRadius: '20px'
-                                }
-                            },
-                                React.createElement('span', {
-                                    style: {
-                                        width: '5px', height: '5px',
-                                        backgroundColor: '#ff007f',
-                                        borderRadius: '50%',
-                                        display: 'inline-block'
-                                    }
-                                }),
-                                React.createElement('span', {
-                                    style: {
-                                        color: '#ff007f',
-                                        fontSize: 'clamp(0.6rem, 2.2vw, 0.65rem)',
-                                        fontWeight: '700',
-                                        letterSpacing: '0.8px',
-                                        whiteSpace: 'nowrap'
-                                    }
-                                }, 'NEW JOB')
-                            )
-                        ),
-
-                        // 📝 JOB TYPOGRAPHY BLOCK
-                        React.createElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '6px' } },
-                            React.createElement('h3', {
-                                style: {
-                                    color: '#ffffff',
-                                    fontSize: 'clamp(1.15rem, 4.5vw, 1.4rem)', // Mobile par compact title
-                                    fontWeight: '700',
-                                    margin: '0',
-                                    lineHeight: '1.3',
-                                    letterSpacing: '-0.2px',
-                                    wordBreak: 'break-word'
-                                }
-                            }, job.title),
-
-                            React.createElement('p', {
-                                style: {
-                                    color: '#a0aec0',
-                                    fontSize: 'clamp(0.85rem, 3.2vw, 0.95rem)',
-                                    margin: '0',
-                                    fontWeight: '500'
-                                }
-                            }, [
-                                'Salary: ',
-                                React.createElement('span', { style: { color: '#00f2fe', fontWeight: '600' } }, job.salary || 'Negotiable')
-                            ])
-                        ),
-
-                        // 🛠️ ACTION BUTTONS PANEL
-                        React.createElement('div', {
-                            style: {
-                                display: 'flex',
-                                flexWrap: 'wrap', // Boht choti screens (300px) par wrap ho sake
-                                gap: '10px',
-                                width: '100%',
-                                marginTop: 'auto'
-                            }
-                        },
-                            // Ghost Style Details Button
-                            React.createElement('button', {
-                                onClick: () => setSelectedJobDescription(job),
-                                style: {
-                                    flex: '1 1 110px',
-                                    padding: 'clamp(10px, 3vw, 14px) 8px',
-                                    borderRadius: '24px',
-                                    background: 'transparent',
-                                    color: '#ffffff',
-                                    border: '1px solid rgba(255, 255, 255, 0.15)',
-                                    fontSize: 'clamp(0.78rem, 3vw, 0.85rem)',
-                                    fontWeight: '600',
-                                    cursor: 'pointer',
-                                    transition: 'background 0.2s',
-                                    whiteSpace: 'nowrap'
-                                },
-                                onMouseEnter: (e) => e.target.style.background = 'rgba(255, 255, 255, 0.05)',
-                                onMouseLeave: (e) => e.target.style.background = 'transparent'
-                            }, 'Description 📋'),
-
-                            // Solid White Apply Button
-                            React.createElement('button', {
-                                onClick: toJobApplyForm(job),
-                                style: {
-                                    flex: '1.2 1 110px',
-                                    padding: 'clamp(10px, 3vw, 14px) 8px',
-                                    borderRadius: '24px',
-                                    background: '#ffffff',
-                                    color: '#0b0d14',
-                                    border: 'none',
-                                    fontSize: 'clamp(0.78rem, 3vw, 0.85rem)',
-                                    fontWeight: '700',
-                                    cursor: 'pointer',
-                                    boxShadow: '0 4px 20px rgba(255, 255, 255, 0.1)',
-                                    transition: 'opacity 0.2s',
-                                    whiteSpace: 'nowrap'
-                                },
-                                onMouseEnter: (e) => e.target.style.opacity = '0.9',
-                                onMouseLeave: (e) => e.target.style.opacity = '1'
-                            }, 'Apply 🚀')
-                        )
-                    ))
+                    React.createElement('span', {
+                        style: {
+                            color: '#00f2fe',
+                            fontSize: 'clamp(1rem, 3.5vw, 1.15rem)',
+                            fontWeight: '800',
+                            letterSpacing: '-0.01em',
+                            lineHeight: '1.3'
+                        }
+                    }, job.salary || 'Competitive / Negotiable')
                 ),
+
+                React.createElement('div', {
+                    style: {
+                        width: '36px',
+                        height: '36px',
+                        borderRadius: '12px',
+                        background: 'rgba(0, 242, 254, 0.1)',
+                        border: '1px solid rgba(0, 242, 254, 0.22)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '1.05rem',
+                        flexShrink: 0
+                    }
+                }, '💎')
+            )
+        ),
+
+        // 🛠️ LUXURY ACTION BAR
+        React.createElement('div', {
+            style: {
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '12px',
+                width: '100%',
+                marginTop: '4px',
+                paddingTop: '18px',
+                borderTop: '1px solid rgba(255, 255, 255, 0.07)',
+                position: 'relative',
+                zIndex: 1
+            }
+        },
+            // Frosted Glass Details Button
+            React.createElement('button', {
+                onClick: () => setSelectedJobDescription(job),
+                style: {
+                    flex: '1 1 130px',
+                    padding: '15px 14px',
+                    borderRadius: '16px',
+                    background: 'rgba(255, 255, 255, 0.035)',
+                    color: '#e2e8f0',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    fontSize: '0.9rem',
+                    fontWeight: '700',
+                    letterSpacing: '0.02em',
+                    cursor: 'pointer',
+                    transition: 'all 0.25s ease',
+                    whiteSpace: 'nowrap',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '7px'
+                },
+                onMouseEnter: (e) => {
+                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.09)';
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.35)';
+                    e.currentTarget.style.color = '#ffffff';
+                },
+                onMouseLeave: (e) => {
+                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.035)';
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.14)';
+                    e.currentTarget.style.color = '#e2e8f0';
+                }
+            }, 'Details'),
+
+            // Signature Prismatic Apply Button
+            React.createElement('button', {
+                onClick: toJobApplyForm(job),
+                style: {
+                    flex: '1.35 1 145px',
+                    padding: '15px 18px',
+                    borderRadius: '16px',
+                    background: 'linear-gradient(135deg, #00f2fe 0%, #3b82f6 50%, #ff007f 100%)',
+                    color: '#ffffff',
+                    border: 'none',
+                    fontSize: '0.92rem',
+                    fontWeight: '800',
+                    letterSpacing: '0.03em',
+                    textShadow: '0 1px 3px rgba(0, 0, 0, 0.4)',
+                    cursor: 'pointer',
+                    boxShadow: '0 10px 25px rgba(0, 242, 254, 0.25), 0 4px 15px rgba(255, 0, 127, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35)',
+                    transition: 'all 0.25s ease',
+                    whiteSpace: 'nowrap',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '7px'
+                },
+                onMouseEnter: (e) => {
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                    e.currentTarget.style.boxShadow = '0 14px 32px rgba(0, 242, 254, 0.42), 0 6px 20px rgba(255, 0, 127, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5)';
+                },
+                onMouseLeave: (e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 10px 25px rgba(0, 242, 254, 0.25), 0 4px 15px rgba(255, 0, 127, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35)';
+                }
+            }, 'Apply Now')
+        )
+    ))
+),
 
             // 2. YEH WALA BLOCK HAMESHA SHOW HOGA
             renderAvailableJobsBlocks(),
