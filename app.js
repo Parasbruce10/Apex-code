@@ -738,107 +738,293 @@ const FloatingContactWidget = () => {
 
     // Enhanced English Smart Bot Logic
     const generateBotResponse = (userText) => {
-        const text = userText.toLowerCase().trim();
+    const text = userText.toLowerCase().trim();
 
-        // 1. Greetings & Salutations
-        if (
-            text.includes('hi') ||
-            text.includes('hello') ||
-            text.includes('hey') ||
-            text.includes('aoa') ||
-            text.includes('salam') ||
-            text.includes('helo') ||
-            text.includes('greetings')
-        ) {
-            return "Hello and welcome to Apex Code! 👋 I am here to assist you. Ask me about our premium web development services, package pricing, or how to get started on your project!";
-        }
+    // 🔍 Helper: Exact word/phrase matcher (taake "hi" se "which" ya "hiring" match na ho)
+    const hasWord = (words) =>
+        words.some((word) => new RegExp(`\\b${word}\\b`, 'i').test(text));
 
-        // 2. Pricing, Cost, & Budget Queries
-        if (
-            text.includes('price') ||
-            text.includes('pricing') ||
-            text.includes('rate') ||
-            text.includes('cost') ||
-            text.includes('pkr') ||
-            text.includes('charges') ||
-            text.includes('plan') ||
-            text.includes('fee') ||
-            text.includes('budget') ||
-            text.includes('how much') ||
-            text.includes('cheap') ||
-            text.includes('expensive')
-        ) {
-            return "At Apex Code, we offer premium, budget-friendly web solutions tailored to scale your business:\n\n" +
-                "• 💻 **Starter Package (from 15k PKR):** Perfect for essential business setups, single landing pages, and sleek portfolios.\n" +
-                "• 🚀 **Standard Custom Site (15,000 to 50,000 PKR):** High-performance, fully custom multi-page React applications with tailored backend integrations.\n" +
-                "• 📝 **WordPress & CMS Plans:** Easily manageable templates optimized for e-commerce, blogs, and fast turnarounds.\n" +
-                "• 📈 **SEO & Ads Optimization:** Professional ad setup (AdSense, Monetag, Adsterra) & technical SEO audits to drive organic monetization.\n\n" +
-                "Would you like us to draft a custom proposal and quote for your project?";
-        }
+    const hasPhrase = (phrases) =>
+        phrases.some((phrase) => text.includes(phrase));
 
-        // 3. Services, Capabilities & Tech Stack Queries
-        if (
-            text.includes('service') ||
-            text.includes('build') ||
-            text.includes('develop') ||
-            text.includes('website') ||
-            text.includes('wordpress') ||
-            text.includes('seo') ||
-            text.includes('ads') ||
-            text.includes('kaam') ||
-            text.includes('work') ||
-            text.includes('react') ||
-            text.includes('flask') ||
-            text.includes('app') ||
-            text.includes('coder')
-        ) {
-            return "Apex Code delivers premium development and optimization services designed for growth:\n\n" +
-                "1. **Custom Web Development:** Custom React frontend + Python/Flask backend apps tailored for high speeds and immersive UX.\n" +
-                "2. **CMS (WordPress) Development:** Speed-optimized WordPress builds suited for portfolios, business blogs, or active e-commerce shops.\n" +
-                "3. **Technical SEO Audits:** On-page structure optimization to guarantee indexability and ranking improvements on Google.\n" +
-                "4. **Monetization Setup:** Expert configuration of high-conversion monetization strategies (Google AdSense, Adsterra, Monetag) without sacrificing site performance.\n\n" +
-                "Which service aligns with your project goals?";
-        }
+    // 🌐 Detect Roman Urdu vs English
+    const romanUrduMarkers = [
+        'kya', 'kia', 'kaise', 'kesy', 'kese', 'hai', 'hy', 'hain', 'hen',
+        'kitne', 'kitny', 'kitna', 'kitni', 'chahiye', 'chahye', 'banwani',
+        'bnwani', 'banani', 'bnani', 'krwani', 'karwani', 'krna', 'karna',
+        'bhai', 'yar', 'yaar', 'salam', 'aoa', 'assalam', 'kaam', 'kam',
+        'paisay', 'paise', 'paisy', 'qeemat', 'kimat', 'mujhe', 'mjhy', 'mjhe',
+        'ap', 'aap', 'tum', 'konsi', 'kon si', 'konsa', 'batao', 'btao',
+        'btayen', 'batayen', 'rabta', 'baat', 'bat', 'sakte', 'sakty',
+        'milega', 'milegi', 'hogaya', 'hoga', 'hogi', 'acha', 'theek', 'thik',
+        'shukriya', 'meherbani', 'nahi', 'nhi', 'ni', 'aur', 'or', 'mein', 'mi',
+        'per', 'par', 'pai', 'pe', 'wala', 'wali', 'walay', 'waly', 'khud',
+        'dunga', 'denge', 'dega', 'naukri', 'bani banayi'
+    ];
+    const isUrdu = hasWord(romanUrduMarkers);
 
-        // 4. Team, Owner, & Company Info (Enhances trust!)
-        if (
-            text.includes('who are you') ||
-            text.includes('owner') ||
-            text.includes('founder') ||
-            text.includes('ceo') ||
-            text.includes('paras') ||
-            text.includes('team') ||
-            text.includes('company')
-        ) {
-            return "Apex Code is an elite digital development agency led by our Founder & CEO, Paras. We are a dedicated team of software engineers, UI/UX designers, and SEO experts passionate about turning complex ideas into high-converting digital products.";
-        }
+    // =========================================================
+    // 1. PLATFORM-SPECIFIC PRICING & PACKAGES (Aapke Exact Rates)
+    // =========================================================
 
-        // 5. Contact, Ordering, & Booking Queries
-        if (
-            text.includes('order') ||
-            text.includes('book') ||
-            text.includes('buy') ||
-            text.includes('hire') ||
-            text.includes('project') ||
-            text.includes('contact') ||
-            text.includes('rabta') ||
-            text.includes('whatsapp') ||
-            text.includes('email') ||
-            text.includes('call') ||
-            text.includes('phone')
-        ) {
-            return "Let's turn your vision into code! 🚀 You can reach out directly via our verified official channels:\n\n" +
-                "💬 **WhatsApp Chat:** +92 342 1287734\n" +
-                "📧 **Email:** book.apexcode@gmail.com\n\n" +
-                "Alternatively, close this chat and use the WhatsApp/Email icons in the contact menu, or submit our contact form above, and our development team will connect with you within 24 hours!";
-        }
+    // 💻 A. CODEBASE / CUSTOM DEVELOPMENT (50k / 100k / 200k)
+    if (
+        hasPhrase(['codebase', 'code base', 'custom web', 'custom site', 'custom website', 'react', 'python', 'flask', 'full stack', 'fullstack', 'coding'])
+    ) {
+        return isUrdu
+            ? "💻 **Custom Codebase Web Development Packages (React / Python / Full-Stack):**\n\n" +
+              "• 🔹 **Basic Plan — 50,000 PKR (50k):** Custom responsive design, fast performance, aur essential business pages.\n" +
+              "• 🚀 **Standard Plan — 100,000 PKR (100k):** Multi-page custom web app, admin panel/backend integration, aur advanced animations.\n" +
+              "• 👑 **Premium Plan — 200,000 PKR (200k):** Complete enterprise-grade custom system, full database, APIs, high-end UI/UX aur priority support.\n\n" +
+              "Aap in mein se kaunsa plan select karna chahenge? Order ke liye WhatsApp par rabta karein: **+92 342 1287734**"
+            : "💻 **Custom Codebase Web Development Packages (React / Python / Full-Stack):**\n\n" +
+              "• 🔹 **Basic Plan — 50,000 PKR (50k):** Custom responsive UI, high-speed performance, and essential business sections.\n" +
+              "• 🚀 **Standard Plan — 100,000 PKR (100k):** Multi-page custom web application with tailored backend/admin integration and modern UI/UX.\n" +
+              "• 👑 **Premium Plan — 200,000 PKR (200k):** Full-scale enterprise solution, custom APIs, database architecture, and priority support.\n\n" +
+              "Which plan fits your project best? Connect with us on WhatsApp to get started: **+92 342 1287734**";
+    }
 
-        // 6. Default Fallback
-        return "I apologize, I didn't quite catch that details. For custom quotes, technical queries, or to discuss your specific requirements, please connect with us directly:\n\n" +
-            "📞 **WhatsApp/Call:** 03421287734\n" +
-            "📧 **Email:** book.apexcode@gmail.com\n\n" +
-            "Our team will be delighted to guide you further!";
-    };
+    // 📝 B. WORDPRESS DEVELOPMENT (35k / 75k / 150k)
+    if (hasPhrase(['wordpress', 'word press', 'wp', 'woocommerce', 'elementor'])) {
+        return isUrdu
+            ? "📝 **WordPress Website Development Packages:**\n\n" +
+              "• 🔹 **Basic Plan — 35,000 PKR (35k):** Clean business ya blog website, mobile-friendly design aur basic speed optimization.\n" +
+              "• 🚀 **Standard Plan — 75,000 PKR (75k):** Professional multi-page company website ya WooCommerce store with premium theme & SEO setup.\n" +
+              "• 👑 **Premium Plan — 150,000 PKR (150k):** High-converting custom WordPress/E-Commerce platform, advanced security, speed optimization aur complete setup.\n\n" +
+              "Batayein aap ko kaunsa package chahiye? WhatsApp: **+92 342 1287734**"
+            : "📝 **WordPress Website Development Packages:**\n\n" +
+              "• 🔹 **Basic Plan — 35,000 PKR (35k):** Sleek business or blog website, mobile-responsive layout, and core setup.\n" +
+              "• 🚀 **Standard Plan — 75,000 PKR (75k):** Full-featured multi-page business site or WooCommerce store with premium styling & on-page SEO.\n" +
+              "• 👑 **Premium Plan — 150,000 PKR (150k):** Custom high-converting WordPress/E-Commerce store with advanced integrations, speed & security.\n\n" +
+              "Would you like to proceed with one of these plans? WhatsApp: **+92 342 1287734**";
+    }
+
+    // 🛍️ C. SHOPIFY STORE DEVELOPMENT (25k / 50k / 90k)
+    if (hasPhrase(['shopify', 'ecommerce', 'e-commerce', 'online store', 'dropshipping'])) {
+        return isUrdu
+            ? "🛍️ **Shopify Store Development Packages:**\n\n" +
+              "• 🔹 **Basic Plan — 25,000 PKR (25k):** Ready-to-launch Shopify store setup, essential pages, payment & shipping configuration.\n" +
+              "• 🚀 **Standard Plan — 50,000 PKR (50k):** Branded custom store design, product collections, conversion apps aur mobile optimization.\n" +
+              "• 👑 **Premium Plan — 90,000 PKR (90k):** High-converting luxury brand store, custom sections, speed optimization, SEO aur complete launch setup.\n\n" +
+              "Kaunsa Shopify plan aap ke business ke liye best rahega? WhatsApp: **+92 342 1287734**"
+            : "🛍️ **Shopify Store Development Packages:**\n\n" +
+              "• 🔹 **Basic Plan — 25,000 PKR (25k):** Clean, ready-to-launch Shopify store with core pages, payment & shipping setup.\n" +
+              "• 🚀 **Standard Plan — 50,000 PKR (50k):** Custom branded theme styling, organized collections, conversion-boosting apps & mobile UX.\n" +
+              "• 👑 **Premium Plan — 90,000 PKR (90k):** Luxury high-converting Shopify brand store with custom layouts, speed tuning & full launch setup.\n\n" +
+              "Let us know which Shopify package you'd like to book! WhatsApp: **+92 342 1287734**";
+    }
+
+    // 🎯 D. PORTFOLIO / 1-PAGE WEBSITE (15k - Client provides domain)
+    if (
+        hasPhrase(['portfolio', '1 page', '1-page', 'one page', 'single page', 'landing page', '15k'])
+    ) {
+        return isUrdu
+            ? "🎯 **Portfolio / 1-Page Website Package — 15,000 PKR (15k):**\n\n" +
+              "• ✨ **Price:** Sirf **15,000 PKR**\n" +
+              "• 🌐 **Domain Note:** Is package mein **domain client khud provide karega**.\n" +
+              "• 🚀 **Features:** Modern high-end single-page design, mobile responsive layout, fast loading aur direct WhatsApp/Contact integration.\n\n" +
+              "Apni Portfolio ya 1-Page website aaj hi book karne ke liye WhatsApp karein: **+92 342 1287734**"
+            : "🎯 **Portfolio / 1-Page Website Package — 15,000 PKR (15k):**\n\n" +
+              "• ✨ **Price:** Only **15,000 PKR**\n" +
+              "• 🌐 **Domain Policy:** Please note that **the domain will be provided by the client** in this plan.\n" +
+              "• 🚀 **Includes:** Modern sleek single-page UI, full mobile responsiveness, fast load speed, and direct WhatsApp/Contact integration.\n\n" +
+              "Ready to launch your Portfolio or 1-Page site? Message us on WhatsApp: **+92 342 1287734**";
+    }
+
+    // 📋 E. ALL PRICES / COMPLETE RATE LIST
+    if (
+        hasPhrase(['all price', 'all plan', 'full list', 'rate list', 'sab ki price', 'sari price', 'all packages'])
+    ) {
+        return isUrdu
+            ? "💎 **Apex Code — Complete Web Development Price List:**\n\n" +
+              "1️⃣ **Codebase (Custom):** Basic **50k** | Standard **100k** | Premium **200k** PKR\n" +
+              "2️⃣ **WordPress:** Basic **35k** | Standard **75k** | Premium **150k** PKR\n" +
+              "3️⃣ **Shopify:** Basic **25k** | Standard **50k** | Premium **90k** PKR\n" +
+              "4️⃣ **Portfolio / 1-Page Website:** **15k** PKR *(Domain client khud provide karega)*\n\n" +
+              "Aap kis category mein apni website banwana chahte hain?"
+            : "💎 **Apex Code — Complete Web Development Rate Card:**\n\n" +
+              "1️⃣ **Codebase (Custom):** Basic **50k** | Standard **100k** | Premium **200k** PKR\n" +
+              "2️⃣ **WordPress:** Basic **35k** | Standard **75k** | Premium **150k** PKR\n" +
+              "3️⃣ **Shopify:** Basic **25k** | Standard **50k** | Premium **90k** PKR\n" +
+              "4️⃣ **Portfolio / 1-Page Website:** **15k** PKR *(Domain provided by client)*\n\n" +
+              "Which category would you like to get started with?";
+    }
+
+    // 💰 F. GENERAL PRICING / COST QUERY (Pehle platform poochega!)
+    if (
+        hasWord(['price', 'pricing', 'rate', 'rates', 'cost', 'pkr', 'charges', 'plan', 'plans', 'package', 'packages', 'fee', 'budget', 'cheap', 'expensive', 'paisay', 'paise', 'paisy', 'qeemat', 'kimat', 'kitne', 'kitny', 'kitna', 'kitni']) ||
+        hasPhrase(['how much', 'kya rate', 'kia rate'])
+    ) {
+        return isUrdu
+            ? "Apex Code mein hum har business ke liye high-end websites banate hain! 💎\n\n" +
+              "Exact price batane ke liye pehle yeh batayein ke **aap ko kis par web development karwani hai?**\n\n" +
+              "1️⃣ **Codebase** (Custom React / Python)\n" +
+              "2️⃣ **WordPress**\n" +
+              "3️⃣ **Shopify**\n" +
+              "4️⃣ **Portfolio / 1-Page Website**\n\n" +
+              "Bas in mein se kisi ek ka naam likh kar bhejein (jaise *'Codebase'*, *'WordPress'*, *'Shopify'* ya *'Portfolio'*), main aap ko uske complete packages aur rates bata dunga! 🚀"
+            : "At Apex Code, we craft high-converting, premium websites tailored to your goals! 💎\n\n" +
+              "To share the exact packages with you, please let me know **which platform you want your website built on:**\n\n" +
+              "1️⃣ **Codebase** (Custom React / Python)\n" +
+              "2️⃣ **WordPress**\n" +
+              "3️⃣ **Shopify**\n" +
+              "4️⃣ **Portfolio / 1-Page Website**\n\n" +
+              "Simply reply with the platform name (e.g., *'Codebase'*, *'WordPress'*, *'Shopify'*, or *'Portfolio'*) and I'll share the exact pricing tiers! 🚀";
+    }
+
+    // =========================================================
+    // 2. ESSENTIAL AGENCY QUERIES (Time, Payment, Domain, SEO, Jobs, Ready Sites)
+    // =========================================================
+
+    // ⏳ Delivery Time / Timeline
+    if (
+        hasWord(['time', 'days', 'duration', 'delivery', 'deadline', 'din', 'waqt', 'kab']) ||
+        hasPhrase(['how long', 'kitne din', 'kitny din', 'kab tak'])
+    ) {
+        return isUrdu
+            ? "⏳ **Project Delivery Timeline:**\n\n" +
+              "• **Portfolio / 1-Page Website:** 2 se 4 din\n" +
+              "• **Shopify / WordPress Store:** 5 se 10 din\n" +
+              "• **Custom Codebase Web App:** 2 se 4 haftay (features ke mutabiq)\n\n" +
+              "Hum har project ko waqt par aur full quality ke saath deliver karte hain! 🚀"
+            : "⏳ **Estimated Project Delivery Timeline:**\n\n" +
+              "• **Portfolio / 1-Page Website:** 2 to 4 days\n" +
+              "• **Shopify / WordPress Website:** 5 to 10 days\n" +
+              "• **Custom Codebase Application:** 2 to 4 weeks (depending on complexity)\n\n" +
+              "We strictly prioritize on-time delivery without compromising quality! 🚀";
+    }
+
+    // 💳 Payment Terms & Advance
+    if (
+        hasWord(['payment', 'advance', 'installment', 'bank', 'easypaisa', 'jazzcash', 'pay', 'method'])
+    ) {
+        return isUrdu
+            ? "💳 **Payment Terms & Methods:**\n\n" +
+              "• Kaam start karne ke liye **50% Advance** aur project complete hone par **50% Final Payment** hoti hai.\n" +
+              "• Hum **Bank Transfer, JazzCash, aur EasyPaisa** accept karte hain.\n\n" +
+              "Mazeed maloomat ke liye WhatsApp par rabta karein: **+92 342 1287734**"
+            : "💳 **Payment Terms & Methods:**\n\n" +
+              "• We work on a transparent **50% Upfront Advance** to initiate development and **50% upon final completion**.\n" +
+              "• Supported methods: **Bank Transfer, JazzCash, and EasyPaisa**.\n\n" +
+              "Reach out on WhatsApp to get your invoice & start: **+92 342 1287734**";
+    }
+
+    // 🌐 Domain & Hosting Queries
+    if (hasWord(['domain', 'hosting', 'server', 'ssl'])) {
+        return isUrdu
+            ? "🌐 **Domain & Hosting Policy:**\n\n" +
+              "• **15k Portfolio / 1-Page Plan** mein domain client khud provide karta hai.\n" +
+              "• Baqi tamama plans (**Codebase, WordPress, Shopify**) mein hum aap ko best domain & hosting selection, free SSL setup, aur live deployment mein complete guide aur setup provide karte hain!"
+            : "🌐 **Domain & Hosting Policy:**\n\n" +
+              "• In our **15k Portfolio / 1-Page Plan**, the domain is provided by the client.\n" +
+              "• For all other packages (**Codebase, WordPress, Shopify**), we assist you with domain connection, hosting setup, free SSL configuration, and full live deployment!";
+    }
+
+    // 📈 SEO & Ads Monetization
+    if (hasWord(['seo', 'ads', 'adsense', 'monetag', 'adsterra', 'monetize', 'monetization', 'ranking', 'approval'])) {
+        return isUrdu
+            ? "📈 **Technical SEO & Ads Monetization Services:**\n\n" +
+              "• **Technical & On-Page SEO:** Google ranking improve karne ke liye complete speed, meta tags aur indexing optimization.\n" +
+              "• **Ads Monetization Setup:** Google AdSense, Adsterra, aur Monetag ki high-earning configuration bina website slow kiye.\n\n" +
+              "Apni website ko monetize ya rank karwane ke liye WhatsApp karein: **+92 342 1287734**"
+            : "📈 **Technical SEO & Ads Monetization Services:**\n\n" +
+              "• **Technical & On-Page SEO:** Complete site structure, speed, and indexing optimization to rank higher on Google.\n" +
+              "• **Ad Network Monetization:** High-yield configuration for Google AdSense, Adsterra, and Monetag without hurting user experience.\n\n" +
+              "Message us on WhatsApp to audit or monetize your site: **+92 342 1287734**";
+    }
+
+    // 💼 Jobs / Careers / Hiring
+    if (hasWord(['job', 'jobs', 'hiring', 'vacancy', 'internship', 'career', 'careers', 'cv', 'resume', 'naukri'])) {
+        return isUrdu
+            ? "💼 **Apex Code Careers & Jobs:**\n\n" +
+              "Ji bilkul! Hum talent ki talash mein rehte hain. Hamari website ke **Jobs / Careers** section mein mojood open positions dekhein aur jis role ke liye aap eligible hain us par **'Apply Now'** click karke apni application submit karein! 🚀"
+            : "💼 **Careers & Job Openings at Apex Code:**\n\n" +
+              "We're always excited to meet talented developers and creators! Please check the **Jobs / Careers** cards right here on our website and click **'Apply Now'** on any open role that matches your skills. 🚀";
+    }
+
+    // 🏪 Ready-Made Websites for Sale
+    if (hasPhrase(['for sale', 'ready made', 'readymade', 'ready website', 'bani banayi', 'buy website'])) {
+        return isUrdu
+            ? "🏪 **Ready-Made Websites For Sale:**\n\n" +
+              "Agar aap foran business start karna chahte hain to hamare **'Websites For Sale'** section mein pre-built premium websites mojood hain! Kisi bhi website ka preview aur price dekh kar **'Buy Now'** par click karein ya WhatsApp par rabta karein: **+92 342 1287734**"
+            : "🏪 **Ready-Made Websites For Sale:**\n\n" +
+              "Want to launch immediately? Browse our **'Websites For Sale'** showcase on this page to explore ready-to-deploy digital assets, and click **'Buy Now'** or message us on WhatsApp: **+92 342 1287734**";
+    }
+
+    // 🛠️ General Services & Capabilities
+    if (
+        hasWord(['service', 'services', 'build', 'develop', 'development', 'website', 'kaam', 'work', 'app', 'coder', 'banwani', 'bnwani'])
+    ) {
+        return isUrdu
+            ? "🚀 **Apex Code ki Premium Services:**\n\n" +
+              "1️⃣ **Custom Codebase Development:** React & Python/Flask par high-speed web apps (50k – 200k PKR)\n" +
+              "2️⃣ **WordPress Development:** Business sites & WooCommerce stores (35k – 150k PKR)\n" +
+              "3️⃣ **Shopify E-Commerce:** High-converting online stores (25k – 90k PKR)\n" +
+              "4️⃣ **Portfolio / 1-Page Sites:** Sirf 15k PKR mein *(Domain client ka hoga)*\n" +
+              "5️⃣ **SEO & Ads Monetization:** Google AdSense, Adsterra & Monetag setup\n\n" +
+              "Aap ko kaunsi service chahiye? Batayein taake hum aap ki madad kar sakein!"
+            : "🚀 **Apex Code Premium Digital Services:**\n\n" +
+              "1️⃣ **Custom Codebase Development:** Bespoke React & Python/Flask web applications (50k – 200k PKR)\n" +
+              "2️⃣ **WordPress Development:** Corporate websites & WooCommerce stores (35k – 150k PKR)\n" +
+              "3️⃣ **Shopify E-Commerce:** High-converting online brand stores (25k – 90k PKR)\n" +
+              "4️⃣ **Portfolio / 1-Page Websites:** Sleek single-page sites at 15k PKR *(Domain provided by client)*\n" +
+              "5️⃣ **Technical SEO & Monetization:** Google AdSense, Adsterra & Monetag optimization\n\n" +
+              "Which service aligns with your goals?";
+    }
+
+    // 👑 Team, Owner & Company Info
+    if (
+        hasWord(['owner', 'founder', 'ceo', 'paras', 'team', 'company', 'agency']) ||
+        hasPhrase(['who are you', 'tum kaun', 'ap kon', 'aap kaun'])
+    ) {
+        return isUrdu
+            ? "👑 **Apex Code** ek elite software aur web development agency hai, jis ke Founder & CEO **Paras** hain. Hamari expert developers aur UI/UX designers ki team modern businesses ke liye high-converting websites aur web applications banati hai."
+            : "👑 **Apex Code** is an elite digital development agency led by our Founder & CEO, **Paras**. Our dedicated team of software engineers, UI/UX designers, and SEO specialists turns ambitious ideas into high-converting digital products.";
+    }
+
+    // 📞 Contact, Ordering & Booking
+    if (
+        hasWord(['order', 'book', 'booking', 'buy', 'hire', 'project', 'contact', 'rabta', 'whatsapp', 'email', 'call', 'phone', 'number'])
+    ) {
+        return isUrdu
+            ? "🚀 **Aaiye Aap Ke Project Par Kaam Shuru Karein!**\n\n" +
+              "Aap hamari official team se direct rabta kar sakte hain:\n" +
+              "💬 **WhatsApp / Call:** +92 342 1287734\n" +
+              "📧 **Email:** book.apexcode@gmail.com\n\n" +
+              "Ya phir website par mojood contact form fill karein, hamari team jald aap se rabta karegi!"
+            : "🚀 **Let's Turn Your Vision Into Code!**\n\n" +
+              "Connect directly with our verified official channels:\n" +
+              "💬 **WhatsApp / Call:** +92 342 1287734\n" +
+              "📧 **Email:** book.apexcode@gmail.com\n\n" +
+              "Alternatively, submit the contact form on this page and our team will get back to you within 24 hours!";
+    }
+
+    // 👋 Greetings & Salutations
+    if (
+        hasWord(['hi', 'hello', 'hey', 'aoa', 'salam', 'assalam', 'helo', 'greetings', 'hy']) ||
+        hasPhrase(['assalam o alaikum', 'assalamualaikum', 'kya hal', 'kaise ho', 'how are you'])
+    ) {
+        return isUrdu
+            ? "Assalam-o-Alaikum aur **Apex Code** mein khush amdeed! 👋\n\nMain aap ki kya madad kar sakta hoon? Aap mujh se **Website Development (Codebase, WordPress, Shopify, Portfolio)** ke packages, prices, ya project booking ke baare mein pooch sakte hain! 🚀"
+            : "Hello and welcome to **Apex Code**! 👋\n\nHow can I assist you today? Feel free to ask about our **Web Development packages (Codebase, WordPress, Shopify, Portfolio)**, pricing, timelines, or how to start your project! 🚀";
+    }
+
+    // 🙏 Thanks / Goodbye
+    if (hasWord(['thanks', 'thank', 'shukriya', 'jazakallah', 'bye', 'allah hafiz', 'khuda hafiz', 'ok', 'okay', 'theek', 'thik'])) {
+        return isUrdu
+            ? "Bohat shukriya **Apex Code** se rabta karne ka! 😊 Agar mazeed koi sawal ho to zaroor poochein, ya direct WhatsApp karein: **+92 342 1287734**. Allah Hafiz! ✨"
+            : "Thank you for reaching out to **Apex Code**! 😊 If you have any more questions, feel free to ask anytime or message us on WhatsApp: **+92 342 1287734**. Have a great day! ✨";
+    }
+
+    // 🤷 Smart Default Fallback
+    return isUrdu
+        ? "Maazrat, main aap ki baat mukammal samajh nahi saka. 😊\n\nAap mujh se **Codebase, WordPress, Shopify, ya 15k Portfolio Website** ki prices aur services ke baare mein pooch sakte hain, ya direct hamari team se rabta karein:\n\n" +
+          "📞 **WhatsApp / Call:** +92 342 1287734\n" +
+          "📧 **Email:** book.apexcode@gmail.com"
+        : "I didn't quite catch that detail. 😊\n\nYou can ask me about **Codebase, WordPress, Shopify, or 15k Portfolio Website** pricing and services, or connect directly with our team:\n\n" +
+          "📞 **WhatsApp / Call:** +92 342 1287734\n" +
+          "📧 **Email:** book.apexcode@gmail.com";
+};
 
     const handleSend = (e) => {
         if (e) e.preventDefault();
