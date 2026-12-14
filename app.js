@@ -10966,178 +10966,362 @@ const QuickKitApp = () => {
                         const adminImgSrc = web.imageLink || web.image || web.imageUrl;
 
                         return React.createElement('div', {
-                            key: web.id,
-                            className: 'card',
-                            style: {
-                                position: 'relative',
-                                background: '#0b0d14',
-                                borderRadius: '32px',
-                                padding: '32px 24px 24px 24px',
-                                boxShadow: '0 40px 80px rgba(0, 0, 0, 0.7)',
-                                border: '1px solid rgba(255, 255, 255, 0.04)',
-                                textAlign: 'left',
+    key: web.id,
+    className: 'card',
+    style: {
+        position: 'relative',
+        background: 'linear-gradient(165deg, #141829 0%, #0b0e18 52%, #070910 100%)',
+        borderRadius: '32px',
+        padding: '26px 26px 28px 26px',
+        boxShadow: '0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)',
+        textAlign: 'left',
+        fontFamily: "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
 
-                                // 💡 3 CARDS PER ROW FLEX LOGIC
-                                flex: '1 1 calc(33.333% - 20px)',
-                                maxWidth: '360px',
-                                minWidth: '280px',            // Auto collapses on mobile screens smoothly
+        // 💡 3 CARDS PER ROW LUXURY FLEX LOGIC
+        flex: '1 1 calc(33.333% - 28px)',
+        maxWidth: '410px',
+        minWidth: '290px',
+        width: '100%',
+        boxSizing: 'border-box',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        gap: '22px',
+        overflow: 'hidden',
+        transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
+    },
+    onMouseEnter: (e) => {
+        e.currentTarget.style.transform = 'translateY(-10px)';
+        e.currentTarget.style.boxShadow = '0 40px 85px -12px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 242, 254, 0.42), 0 0 45px rgba(0, 242, 254, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.25)';
+    },
+    onMouseLeave: (e) => {
+        e.currentTarget.style.transform = 'translateY(0)';
+        e.currentTarget.style.boxShadow = '0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)';
+    }
+},
+    // 🌌 SUBTLE LUXURY MESH GRID OVERLAY
+    React.createElement('div', {
+        style: {
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px)',
+            backgroundSize: '20px 20px',
+            maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 75%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 75%)',
+            pointerEvents: 'none',
+            zIndex: 0
+        }
+    }),
 
-                                width: '100%',
-                                boxSizing: 'border-box',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: '20px',
-                                overflow: 'hidden',
-                                transition: 'transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)'
-                            },
-                            // Desktop Hover Animation
-                            onMouseEnter: (e) => {
-                                e.currentTarget.style.transform = 'translateY(-6px)';
-                            },
-                            onMouseLeave: (e) => {
-                                e.currentTarget.style.transform = 'translateY(0)';
-                            }
-                        },
-                            // 🌟 THE HEADER NEON GRADIENT LINE (Exact Image Copy)
-                            React.createElement('div', {
-                                style: {
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    right: 0,
-                                    height: '4px',
-                                    background: 'linear-gradient(90deg, #00f2fe 0%, #ff007f 100%)'
-                                }
-                            }),
+    // ✨ AMBIENT CYAN LIGHT AURA (TOP-RIGHT)
+    React.createElement('div', {
+        style: {
+            position: 'absolute',
+            top: '-70px',
+            right: '-70px',
+            width: '210px',
+            height: '210px',
+            background: 'radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 68%)',
+            pointerEvents: 'none',
+            zIndex: 0
+        }
+    }),
 
-                            // 📸 IMAGE CONTAINER BLOCK
-                            React.createElement('div', {
-                                style: {
-                                    width: '100%',
-                                    height: '160px',
-                                    borderRadius: '20px',
-                                    overflow: 'hidden',
-                                    background: 'rgba(255, 255, 255, 0.02)',
-                                    border: '1px solid rgba(255, 255, 255, 0.06)',
-                                    position: 'relative'
-                                }
-                            },
-                                adminImgSrc && React.createElement('img', {
-                                    src: adminImgSrc,
-                                    alt: web.name,
-                                    style: {
-                                        width: '100%',
-                                        height: '100%',
-                                        objectFit: 'cover'
-                                    }
-                                }),
+    // ✨ AMBIENT MAGENTA LIGHT AURA (BOTTOM-LEFT)
+    React.createElement('div', {
+        style: {
+            position: 'absolute',
+            bottom: '-80px',
+            left: '-60px',
+            width: '200px',
+            height: '200px',
+            background: 'radial-gradient(circle, rgba(255, 0, 127, 0.12) 0%, transparent 68%)',
+            pointerEvents: 'none',
+            zIndex: 0
+        }
+    }),
 
-                                // Floating Premium Badge Overlay
-                                React.createElement('div', {
-                                    style: {
-                                        position: 'absolute',
-                                        top: '12px',
-                                        right: '12px',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: '6px',
-                                        background: 'rgba(255, 0, 127, 0.06)',
-                                        border: '1px solid rgba(255, 0, 127, 0.3)',
-                                        padding: '5px 12px',
-                                        borderRadius: '20px',
-                                    }
-                                },
-                                    // Glowing dot inside badge
-                                    React.createElement('span', {
-                                        style: {
-                                            width: '6px',
-                                            height: '6px',
-                                            backgroundColor: '#ff007f',
-                                            borderRadius: '50%',
-                                            display: 'inline-block'
-                                        }
-                                    }),
-                                    React.createElement('span', {
-                                        style: {
-                                            color: '#ff007f',
-                                            fontSize: '0.65rem',
-                                            fontWeight: '700',
-                                            letterSpacing: '0.8px'
-                                        }
-                                    }, 'Website For Sale')
-                                )
-                            ),
+    // 🌟 TOP PRISMATIC ACCENT BAR
+    React.createElement('div', {
+        style: {
+            position: 'absolute',
+            top: 0,
+            left: '10%',
+            right: '10%',
+            height: '3px',
+            borderRadius: '0 0 8px 8px',
+            background: 'linear-gradient(90deg, transparent 0%, #00f2fe 30%, #a855f7 55%, #ff007f 80%, transparent 100%)',
+            boxShadow: '0 2px 18px rgba(0, 242, 254, 0.65)',
+            zIndex: 2
+        }
+    }),
 
-                            // 📝 TYPOGRAPHY BLOCK
-                            React.createElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '8px' } },
-                                // Title
-                                React.createElement('h3', {
-                                    style: {
-                                        color: '#ffffff',
-                                        fontSize: '1.45rem',
-                                        fontWeight: '700',
-                                        margin: '0',
-                                        lineHeight: '1.25',
-                                        letterSpacing: '-0.2px'
-                                    }
-                                }, web.name),
+    // 📸 CINEMA-FRAME IMAGE SHOWCASE BLOCK
+    React.createElement('div', {
+        style: {
+            width: '100%',
+            height: '185px',
+            borderRadius: '22px',
+            overflow: 'hidden',
+            background: 'linear-gradient(145deg, #161b2e 0%, #0d101d 100%)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            boxShadow: '0 14px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+            position: 'relative',
+            zIndex: 1
+        }
+    },
+        adminImgSrc && React.createElement('img', {
+            src: adminImgSrc,
+            alt: web.name,
+            style: {
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                display: 'block',
+                transition: 'transform 0.5s ease'
+            }
+        }),
 
-                                // Price Accent
-                                React.createElement('p', {
-                                    style: {
-                                        color: '#a0aec0',
-                                        fontSize: '0.95rem',
-                                        margin: '0',
-                                        fontWeight: '500'
-                                    }
-                                }, [
-                                    'Price: ',
-                                    React.createElement('span', { key: 'price-val', style: { color: '#00f2fe', fontWeight: '600' } }, web.price || 'Negotiable')
-                                ])
-                            ),
+        // Subtle Bottom Vignette Overlay on Image for Depth
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(180deg, rgba(7, 9, 16, 0.18) 0%, transparent 45%, rgba(7, 9, 16, 0.55) 100%)',
+                pointerEvents: 'none'
+            }
+        }),
 
-                            // 🛠️ BUTTONS PANEL
-                            React.createElement('div', { style: { display: 'flex', gap: '12px', width: '100%', marginTop: '8px' } },
-                                // Left Button: Details
-                                React.createElement('button', {
-                                    onClick: () => setSelectedWebsiteDesc(web),
-                                    style: {
-                                        flex: '1',
-                                        padding: '14px 8px',
-                                        borderRadius: '24px',
-                                        background: 'transparent',
-                                        color: '#ffffff',
-                                        border: '1px solid rgba(255, 255, 255, 0.15)',
-                                        fontSize: '0.85rem',
-                                        fontWeight: '600',
-                                        cursor: 'pointer',
-                                        transition: 'background 0.2s'
-                                    },
-                                    onMouseEnter: (e) => e.target.style.background = 'rgba(255, 255, 255, 0.05)',
-                                    onMouseLeave: (e) => e.target.style.background = 'transparent'
-                                }, 'Details 📋'),
+        // Floating Frosted-Obsidian Status Badge (Always readable on any image)
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: '12px',
+                right: '12px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '7px',
+                background: 'rgba(11, 14, 24, 0.78)',
+                backdropFilter: 'blur(10px)',
+                WebkitBackdropFilter: 'blur(10px)',
+                border: '1px solid rgba(255, 0, 127, 0.45)',
+                padding: '6px 13px',
+                borderRadius: '999px',
+                boxShadow: '0 6px 20px rgba(0, 0, 0, 0.5)'
+            }
+        },
+            React.createElement('span', {
+                style: {
+                    width: '7px',
+                    height: '7px',
+                    backgroundColor: '#ff2a9d',
+                    borderRadius: '50%',
+                    boxShadow: '0 0 10px #ff007f',
+                    flexShrink: 0
+                }
+            }),
+            React.createElement('span', {
+                style: {
+                    color: '#ff70b8',
+                    fontSize: '0.68rem',
+                    fontWeight: '800',
+                    letterSpacing: '0.13em',
+                    textTransform: 'uppercase',
+                    lineHeight: '1',
+                    whiteSpace: 'nowrap'
+                }
+            }, 'FOR SALE')
+        )
+    ),
 
-                                // Right Button: Buy Now
-                                React.createElement('button', {
-                                    onClick: toWebsiteOrderForm(web),
-                                    style: {
-                                        flex: '1.4',
-                                        padding: '14px 8px',
-                                        borderRadius: '24px',
-                                        background: '#ffffff',
-                                        color: '#0b0d14',
-                                        border: 'none',
-                                        fontSize: '0.85rem',
-                                        fontWeight: '700',
-                                        cursor: 'pointer',
-                                        boxShadow: '0 4px 20px rgba(255, 255, 255, 0.1)',
-                                        transition: 'transform 0.1s step-end, opacity 0.2s'
-                                    },
-                                    onMouseEnter: (e) => e.target.style.opacity = '0.9',
-                                    onMouseLeave: (e) => e.target.style.opacity = '1'
-                                }, 'Buy Now 🚀')
-                            )
-                        );
+    // 📝 EDITORIAL TYPOGRAPHY & PRICE BLOCK
+    React.createElement('div', {
+        style: {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '16px',
+            position: 'relative',
+            zIndex: 1
+        }
+    },
+        // Category Micro-Label & Crisp Title
+        React.createElement('div', {
+            style: {
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '6px'
+            }
+        },
+            React.createElement('span', {
+                style: {
+                    color: '#64748b',
+                    fontSize: '0.7rem',
+                    fontWeight: '700',
+                    letterSpacing: '0.16em',
+                    textTransform: 'uppercase',
+                    lineHeight: '1.2'
+                }
+            }, 'PREMIUM DIGITAL ASSET'),
+
+            React.createElement('h3', {
+                style: {
+                    color: '#f8fafc',
+                    fontSize: 'clamp(1.32rem, 4vw, 1.58rem)',
+                    fontWeight: '800',
+                    margin: '0',
+                    lineHeight: '1.26',
+                    letterSpacing: '-0.025em',
+                    wordBreak: 'break-word',
+                    display: '-webkit-box',
+                    WebkitLineClamp: 2,
+                    WebkitBoxOrient: 'vertical',
+                    overflow: 'hidden'
+                }
+            }, web.name)
+        ),
+
+        // Luxury Price Showcase Box
+        React.createElement('div', {
+            style: {
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '12px',
+                background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%)',
+                border: '1px solid rgba(0, 242, 254, 0.2)',
+                padding: '12px 16px',
+                borderRadius: '18px',
+                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)'
+            }
+        },
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '3px'
+                }
+            },
+                React.createElement('span', {
+                    style: {
+                        color: '#94a3b8',
+                        fontSize: '0.67rem',
+                        fontWeight: '700',
+                        letterSpacing: '0.13em',
+                        textTransform: 'uppercase',
+                        lineHeight: '1'
+                    }
+                }, 'ASKING PRICE'),
+
+                React.createElement('span', {
+                    key: 'price-val',
+                    style: {
+                        color: '#00f2fe',
+                        fontSize: 'clamp(1.02rem, 3.4vw, 1.16rem)',
+                        fontWeight: '800',
+                        letterSpacing: '-0.01em',
+                        lineHeight: '1.3'
+                    }
+                }, web.price || 'Negotiable')
+            ),
+
+            React.createElement('div', {
+                style: {
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: '12px',
+                    background: 'rgba(0, 242, 254, 0.1)',
+                    border: '1px solid rgba(0, 242, 254, 0.22)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '1.05rem',
+                    flexShrink: 0
+                }
+            }, '🌐')
+        )
+    ),
+
+    // 🛠️ LUXURY ACTION BAR
+    React.createElement('div', {
+        style: {
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '12px',
+            width: '100%',
+            marginTop: '2px',
+            paddingTop: '16px',
+            borderTop: '1px solid rgba(255, 255, 255, 0.07)',
+            position: 'relative',
+            zIndex: 1
+        }
+    },
+        // Left Button: Frosted Glass Details
+        React.createElement('button', {
+            onClick: () => setSelectedWebsiteDesc(web),
+            style: {
+                flex: '1 1 115px',
+                padding: '14px 12px',
+                borderRadius: '16px',
+                background: 'rgba(255, 255, 255, 0.035)',
+                color: '#e2e8f0',
+                border: '1px solid rgba(255, 255, 255, 0.14)',
+                fontSize: '0.88rem',
+                fontWeight: '700',
+                letterSpacing: '0.02em',
+                cursor: 'pointer',
+                transition: 'all 0.25s ease',
+                whiteSpace: 'nowrap',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px'
+            },
+            onMouseEnter: (e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.09)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.35)';
+                e.currentTarget.style.color = '#ffffff';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.035)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.14)';
+                e.currentTarget.style.color = '#e2e8f0';
+            }
+        }, 'Details'),
+
+        // Right Button: Prismatic Buy Now
+        React.createElement('button', {
+            onClick: toWebsiteOrderForm(web),
+            style: {
+                flex: '1.35 1 135px',
+                padding: '14px 16px',
+                borderRadius: '16px',
+                background: 'linear-gradient(135deg, #00f2fe 0%, #3b82f6 50%, #ff007f 100%)',
+                color: '#ffffff',
+                border: 'none',
+                fontSize: '0.9rem',
+                fontWeight: '800',
+                letterSpacing: '0.03em',
+                textShadow: '0 1px 3px rgba(0, 0, 0, 0.4)',
+                cursor: 'pointer',
+                boxShadow: '0 10px 25px rgba(0, 242, 254, 0.25), 0 4px 15px rgba(255, 0, 127, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35)',
+                transition: 'all 0.25s ease',
+                whiteSpace: 'nowrap',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px'
+            },
+            onMouseEnter: (e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.boxShadow = '0 14px 32px rgba(0, 242, 254, 0.42), 0 6px 20px rgba(255, 0, 127, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 10px 25px rgba(0, 242, 254, 0.25), 0 4px 15px rgba(255, 0, 127, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35)';
+            }
+        }, 'Buy Now')
+    )
+);
                     }),
                     renderSaleDetailsBlocks()
                 ),
