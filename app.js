@@ -3359,235 +3359,1087 @@ const QuickKitApp = () => {
 
             // Grid Container
             React.createElement('div', {
-                style: { display: 'flex', flexWrap: 'wrap', gap: '30px', justifyContent: 'center', alignItems: 'stretch' }
+    style: {
+        display: 'flex',
+        flexDirection: 'column',
+        width: '100%'
+    }
+},
+
+    // =========================================================================
+    // 1. PRICING CARDS GRID (50K / 100K / 200K)
+    // =========================================================================
+    React.createElement('div', {
+        style: {
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '32px',
+            justifyContent: 'center',
+            alignItems: 'stretch',
+            padding: '35px 0',
+            position: 'relative'
+        }
+    },
+
+        // 📦 1st Card: Basic Plan (Obsidian Titanium Glass)
+        React.createElement('div', {
+            onMouseEnter: (e) => {
+                e.currentTarget.style.transform = 'translateY(-8px)';
+                e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.38)';
+                e.currentTarget.style.boxShadow = '0 28px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(0, 242, 254, 0.08)';
             },
-
-                // 📦 1st Card: Basic Plan
+            onMouseLeave: (e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                e.currentTarget.style.boxShadow = '0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12)';
+            },
+            style: {
+                flex: '1 1 320px',
+                maxWidth: '380px',
+                background: 'radial-gradient(circle at top right, rgba(0, 242, 254, 0.07), transparent 45%), linear-gradient(170deg, rgba(22, 27, 38, 0.88) 0%, rgba(10, 13, 20, 0.96) 100%)',
+                backdropFilter: 'blur(20px)',
+                WebkitBackdropFilter: 'blur(20px)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                borderRadius: '24px',
+                padding: '42px 30px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                boxShadow: '0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+                position: 'relative',
+                overflow: 'hidden',
+                transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+            }
+        },
+            // Top Light Beam
+            React.createElement('div', {
+                style: {
+                    position: 'absolute',
+                    top: 0,
+                    left: '12%',
+                    right: '12%',
+                    height: '2px',
+                    background: 'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent)'
+                }
+            }),
+            React.createElement('div', null,
                 React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }
-                },
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 10px 0' } }, 'Basic Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '50K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(255,255,255,0.1)', marginBottom: '25px' } }),
+                    style: {
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        padding: '5px 12px',
+                        borderRadius: '20px',
+                        background: 'rgba(255, 255, 255, 0.05)',
+                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        fontSize: '0.7rem',
+                        fontWeight: '700',
+                        letterSpacing: '1.5px',
+                        textTransform: 'uppercase',
+                        color: 'rgba(255, 255, 255, 0.65)',
+                        marginBottom: '16px'
+                    }
+                }, '● Frontend Core'),
+                React.createElement('h3', {
+                    style: {
+                        fontSize: '1.5rem',
+                        color: '#ffffff',
+                        margin: '0 0 6px 0',
+                        fontWeight: '800',
+                        letterSpacing: '-0.4px'
+                    }
+                }, 'Basic Plan'),
+                React.createElement('p', {
+                    style: {
+                        fontSize: '0.85rem',
+                        color: 'rgba(255, 255, 255, 0.48)',
+                        margin: '0 0 22px 0'
+                    }
+                }, 'Zero-bloat custom static architecture built from scratch'),
 
-                        // Features List
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Fast, clean custom static HTML/CSS/JS architecture engineered from scratch.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Fully responsive layouts customized for absolute fluid rendering on mobile & desktop.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Zero template bloat ensuring high speed and neat performance optimization.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Baseline setup & flawless deployment structure on modern cloud hosting pipelines.')
-                        )
-                    ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' },
-                        onClick: toContactForm('Basic Plan', '50K PKR')
-                    }, 'Select Basic Plan')
+                // Price Block (100% Solid Visible)
+                React.createElement('div', {
+                    style: {
+                        display: 'flex',
+                        alignItems: 'baseline',
+                        gap: '8px',
+                        marginBottom: '26px',
+                        position: 'relative',
+                        zIndex: 2
+                    }
+                },
+                    React.createElement('span', {
+                        style: {
+                            fontSize: '3rem',
+                            fontWeight: '900',
+                            color: '#ffffff',
+                            letterSpacing: '-1.5px',
+                            lineHeight: '1',
+                            display: 'inline-block'
+                        }
+                    }, '50K'),
+                    React.createElement('span', {
+                        style: {
+                            color: 'rgba(255, 255, 255, 0.52)',
+                            fontSize: '0.88rem',
+                            fontWeight: '600',
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.5px'
+                        }
+                    }, 'PKR / total')
                 ),
 
-                // 📦 2nd Card: Standard Plan (Highlighted Premium Center)
                 React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(0, 242, 254, 0.03)', border: '1px solid #00f2fe', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 10px 30px rgba(0, 242, 254, 0.05)', position: 'relative' }
-                },
-                    // Popular Badge
-                    React.createElement('div', { style: { position: 'absolute', top: '-15px', right: '25px', background: '#00f2fe', color: '#000', fontSize: '0.8rem', fontWeight: '700', padding: '4px 12px', borderRadius: '20px', textTransform: 'uppercase' } }, 'Best Value'),
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: '#00f2fe', margin: '0 0 10px 0', fontWeight: '700' } }, 'Standard Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '100K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(0, 242, 254, 0.2)', marginBottom: '25px' } }),
+                    style: {
+                        width: '100%',
+                        height: '1px',
+                        background: 'linear-gradient(90deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02))',
+                        marginBottom: '26px'
+                    }
+                }),
 
-                        // Features List
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Completely dynamic multi-page custom platform designed for scaling businesses.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Seamless declarative frontend UI framework architectures for ultimate smoothness.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Lightweight live database cluster configurations (MongoDB Atlas integration).'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Secure backend API routing handlers coupled with basic custom tracking structures.')
-                        )
+                // Features List
+                React.createElement('ul', {
+                    style: {
+                        listStyle: 'none',
+                        padding: '0',
+                        margin: '0',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '16px'
+                    }
+                },
+                    React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                        React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.14)', border: '1px solid rgba(0, 242, 254, 0.35)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                        'Fast, clean custom static HTML/CSS/JS architecture engineered from scratch.'
                     ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '700', background: '#00f2fe', color: '#000', border: 'none' },
-                        onClick: toContactForm('Standard Plan', '100K PKR')
-                    }, 'Select Standard Plan')
-                ),
-
-                // 📦 3rd Card: Premium Plan
-                React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }
-                },
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 10px 0' } }, 'Premium Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '200K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(255,255,255,0.1)', marginBottom: '25px' } }),
-
-                        // Features List
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Elite, enterprise full-stack suites modeled around highly scalable platforms.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Complex cloud system setups (Render/Vercel pipelines) with extreme runtime configurations.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Multi-layered data route firewalls combined with custom database structures.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Advanced core script optimization and intricate programmatic search indexing tracking.')
-                        )
+                    React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                        React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.14)', border: '1px solid rgba(0, 242, 254, 0.35)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                        'Fully responsive layouts customized for absolute fluid rendering on mobile & desktop.'
                     ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' },
-                        onClick: toContactForm('Premium Plan', '200K PKR')
-                    }, 'Select Premium Plan')
-                ), // <-- Ye aapke existing Website Development Grid Container ka closing bracket hai
-                // ✨ UPGRADED DESIGN: Modern Grid Pricing Table for Website Development Plans
-                mainElement = React.createElement('main', {
-                    style: { padding: '40px 20px', maxWidth: '1200px', margin: '0 auto', color: '#fff', fontFamily: "'Inter', sans-serif" }
-                },
-
-
-                    // ✨ UPGRADED SECTION: Deep Dive Detailed Breakdown (Added below cards for Web Dev)
-                    React.createElement('div', {
-                        style: { marginTop: '60px', borderTop: '1px solid rgba(255, 255, 255, 0.1)', paddingTop: '40px' }
-                    },
-                        React.createElement('h3', {
-                            style: { fontSize: '1.8rem', fontWeight: '700', marginBottom: '30px', textAlign: 'center', color: '#00f2fe' }
-                        }, 'Comprehensive Plan Breakdown & Strategy'),
-
-                        React.createElement('div', {
-                            style: { display: 'flex', flexDirection: 'column', gap: '30px' }
-                        },
-                            // Detail Box 1: Basic Web Dev Plan
-                            React.createElement('div', {
-                                style: { background: 'rgba(255, 255, 255, 0.01)', padding: '25px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.05)' }
-                            },
-                                React.createElement('h4', { style: { fontSize: '1.2rem', color: '#fff', marginBottom: '10px', fontWeight: '600' } }, '01 / Basic Architecture — Core Strategic Breakdown'),
-                                React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.7)', lineHeight: '1.6', fontSize: '0.95rem' } },
-                                    'The Basic Plan is engineered specifically for startups, portfolios, and informational sites looking to launch a fast frontend presentation layer. We avoid bloated drag-and-drop templates, coding the semantic layout using vanilla HTML/CSS/JS configurations. By writing clean layouts from the ground up, we minimize script weight and runtime layout shifts, ensuring crisp initial loading alignment across all mobile and modern desktop nodes. Your site deploys immediately onto global cloud hosting nodes with production-ready asset caching pipelines to maintain absolute baseline stability.'
-                                )
-                            ),
-
-                            // Detail Box 2: Standard Full-Stack Plan
-                            React.createElement('div', {
-                                style: { background: 'rgba(0, 242, 254, 0.02)', padding: '25px', borderRadius: '12px', border: '1px solid rgba(0, 242, 254, 0.15)' }
-                            },
-                                React.createElement('h4', { style: { fontSize: '1.2rem', color: '#00f2fe', marginBottom: '10px', fontWeight: '600' } }, '02 / Standard Plan — Dynamic Full-Stack Integration'),
-                                React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.7)', lineHeight: '1.6', fontSize: '0.95rem' } },
-                                    'Designed for scaling digital platforms and modern businesses, the Standard Plan targets interactive UI components using declarative framework logic. We wire this frontend interface directly to structured database architectures (such as MongoDB Atlas dynamic clusters) and clean backend routing nodes. This enables persistent user state synchronization, form captures, and dynamic data delivery on demand. All routes undergo structured API security checks, maintaining ultra-smooth rendering speeds and dynamic flexibility without hitting performance boundaries.'
-                                )
-                            ),
-
-                            // Detail Box 3: Premium Scaling System
-                            React.createElement('div', {
-                                style: { background: 'rgba(255, 255, 255, 0.01)', padding: '25px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.05)' }
-                            },
-                                React.createElement('h4', { style: { fontSize: '1.2rem', color: '#fff', marginBottom: '10px', fontWeight: '600' } }, '03 / Premium Plan — High Scale Enterprise Engine'),
-                                React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.7)', lineHeight: '1.6', fontSize: '0.95rem' } },
-                                    'The Premium Plan produces a serverless ecosystem optimized for massive computational pipelines and intense user loads. We manage your full-stack deployment setups through continuous integration routines mapped directly onto edge platforms like Vercel or Render. Security structures implement multi-layered route filters and strong schema isolated fields to completely block scripting attacks. This comprehensive stack is monitored by custom log monitors and advanced analytics handlers, forcing immediate bot indexing and providing the infrastructure needed for large-scale application scaling.'
-                                )
-                            )
-                        )
+                    React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                        React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.14)', border: '1px solid rgba(0, 242, 254, 0.35)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                        'Zero template bloat ensuring high speed and neat performance optimization.'
+                    ),
+                    React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                        React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.14)', border: '1px solid rgba(0, 242, 254, 0.35)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                        'Baseline setup & flawless deployment structure on modern cloud hosting pipelines.'
                     )
+                )
+            ),
+            React.createElement('button', {
+                className: 'card-btn',
+                onMouseEnter: (e) => {
+                    e.currentTarget.style.background = 'rgba(0, 242, 254, 0.14)';
+                    e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.45)';
+                },
+                onMouseLeave: (e) => {
+                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)';
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.16)';
+                },
+                style: {
+                    marginTop: '38px',
+                    width: '100%',
+                    padding: '15px 20px',
+                    borderRadius: '14px',
+                    cursor: 'pointer',
+                    fontWeight: '700',
+                    fontSize: '0.95rem',
+                    letterSpacing: '0.3px',
+                    background: 'rgba(255, 255, 255, 0.06)',
+                    color: '#ffffff',
+                    border: '1px solid rgba(255, 255, 255, 0.16)',
+                    transition: 'all 0.25s ease'
+                },
+                onClick: toContactForm('Basic Plan', '50K PKR')
+            }, 'Select Basic Plan →')
+        ),
+
+        // 📦 2nd Card: Standard Plan (Flagship Hyper-Cyan Centerpiece)
+        React.createElement('div', {
+            onMouseEnter: (e) => {
+                e.currentTarget.style.transform = 'translateY(-10px)';
+                e.currentTarget.style.boxShadow = '0 32px 75px rgba(0, 242, 254, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 25px 60px rgba(0, 242, 254, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22)';
+            },
+            style: {
+                flex: '1 1 320px',
+                maxWidth: '380px',
+                background: 'radial-gradient(circle at top right, rgba(0, 242, 254, 0.22), transparent 52%), linear-gradient(170deg, rgba(12, 30, 52, 0.94) 0%, rgba(8, 13, 24, 0.98) 100%)',
+                backdropFilter: 'blur(24px)',
+                WebkitBackdropFilter: 'blur(24px)',
+                border: '1.5px solid rgba(0, 242, 254, 0.78)',
+                borderRadius: '24px',
+                padding: '44px 30px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                boxShadow: '0 25px 60px rgba(0, 242, 254, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22)',
+                position: 'relative',
+                transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+            }
+        },
+            // Glowing Popular Pill Badge
+            React.createElement('div', {
+                style: {
+                    position: 'absolute',
+                    top: '-15px',
+                    right: '24px',
+                    background: 'linear-gradient(90deg, #00f2fe 0%, #4facfe 100%)',
+                    color: '#030712',
+                    fontSize: '0.73rem',
+                    fontWeight: '900',
+                    letterSpacing: '1.3px',
+                    padding: '6px 16px',
+                    borderRadius: '30px',
+                    textTransform: 'uppercase',
+                    boxShadow: '0 8px 25px rgba(0, 242, 254, 0.5)'
+                }
+            }, '★ Best Value'),
+
+            React.createElement('div', null,
+                React.createElement('div', {
+                    style: {
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        padding: '5px 12px',
+                        borderRadius: '20px',
+                        background: 'rgba(0, 242, 254, 0.14)',
+                        border: '1px solid rgba(0, 242, 254, 0.4)',
+                        fontSize: '0.7rem',
+                        fontWeight: '800',
+                        letterSpacing: '1.5px',
+                        textTransform: 'uppercase',
+                        color: '#00f2fe',
+                        marginBottom: '16px'
+                    }
+                }, '⚡ Full-Stack Scale'),
+                React.createElement('h3', {
+                    style: {
+                        fontSize: '1.55rem',
+                        color: '#ffffff',
+                        margin: '0 0 6px 0',
+                        fontWeight: '800',
+                        letterSpacing: '-0.4px'
+                    }
+                }, 'Standard Plan'),
+                React.createElement('p', {
+                    style: {
+                        fontSize: '0.85rem',
+                        color: 'rgba(186, 230, 253, 0.75)',
+                        margin: '0 0 22px 0'
+                    }
+                }, 'Declarative UI, MongoDB Atlas & secure API routing'),
+
+                // Price Block (100% Solid Visible + Cyan Aura)
+                React.createElement('div', {
+                    style: {
+                        display: 'flex',
+                        alignItems: 'baseline',
+                        gap: '8px',
+                        marginBottom: '26px',
+                        position: 'relative',
+                        zIndex: 2
+                    }
+                },
+                    React.createElement('span', {
+                        style: {
+                            fontSize: '3.15rem',
+                            fontWeight: '900',
+                            color: '#ffffff',
+                            textShadow: '0 0 24px rgba(0, 242, 254, 0.45)',
+                            letterSpacing: '-1.5px',
+                            lineHeight: '1',
+                            display: 'inline-block'
+                        }
+                    }, '100K'),
+                    React.createElement('span', {
+                        style: {
+                            color: 'rgba(255, 255, 255, 0.62)',
+                            fontSize: '0.88rem',
+                            fontWeight: '600',
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.5px'
+                        }
+                    }, 'PKR / total')
                 ),
 
-                // ✨ ENTERPRISE LAYER: Deep Dive Breakdown Sections for Web Development Plans
                 React.createElement('div', {
-                    style: { marginTop: '80px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '60px' }
+                    style: {
+                        width: '100%',
+                        height: '1px',
+                        background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.55), rgba(79, 172, 254, 0.05))',
+                        marginBottom: '26px'
+                    }
+                }),
+
+                // Features List
+                React.createElement('ul', {
+                    style: {
+                        listStyle: 'none',
+                        padding: '0',
+                        margin: '0',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '16px'
+                    }
                 },
-                    React.createElement('h2', {
-                        style: { fontSize: '2.2rem', fontWeight: '800', marginBottom: '50px', textAlign: 'center', background: 'linear-gradient(135deg, #fff, #00f2fe)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }
-                    }, 'Deep Dive Technical Architecture'),
-
-                    React.createElement('div', {
-                        style: { display: 'flex', flexDirection: 'column', gap: '80px' }
-                    },
-
-                        // 🎯 SECTION 1: BASIC WEB DEVELOPMENT PLAN EXTENDED
-                        React.createElement('div', {
-                            style: { display: 'flex', flexWrap: 'wrap', gap: '40px', alignItems: 'center' }
-                        },
-                            React.createElement('div', { style: { flex: '1 1 450px' } },
-                                React.createElement('div', { style: { color: '#00f2fe', fontWeight: '700', textTransform: 'uppercase', fontSize: '0.85rem', letterSpacing: '2px', marginBottom: '10px' } }, 'Phase 01 / Frontend Core'),
-                                React.createElement('h3', { style: { fontSize: '1.7rem', fontWeight: '700', color: '#fff', marginBottom: '20px' } }, 'Basic Plan: Vanilla Architecture & Mobile Responsiveness'),
-                                React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.65)', lineHeight: '1.7', fontSize: '0.98rem', marginBottom: '15px' } },
-                                    'Our Basic Plan bypasses generic template engines to deliver a website built entirely from scratch using clean vanilla HTML, CSS, and lightweight JS. This eliminates hidden framework overhead and page bloat, ensuring that initial paint times stay blazing fast.'
-                                ),
-                                React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.65)', lineHeight: '1.7', fontSize: '0.98rem' } },
-                                    'We integrate strict CSS flexbox and grid scaling parameters to ensure fluid layout reflows across high-density desktop screens down to modern mobile viewports. Deployment is integrated with automated hosting pipelines for rock-solid stability.'
-                                )
-                            ),
-                            React.createElement('div', {
-                                style: { flex: '1 1 350px', maxWidth: '500px', background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)', textAlign: 'center' }
-                            },
-                                React.createElement('img', {
-                                    src: 'https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=600&q=80',
-                                    alt: 'Frontend UI Coding Showcase',
-                                    style: { width: '100%', height: 'auto', borderRadius: '12px', opacity: '0.85', display: 'block' }
-                                }),
-                                React.createElement('div', { style: { fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', marginTop: '10px' } }, 'Fig 1.1: Custom UI node profiling for absolute frontend fluid rendering.')
-                            )
-                        ),
-
-                        // ⚡ SECTION 2: STANDARD WEB DEVELOPMENT PLAN EXTENDED
-                        React.createElement('div', {
-                            style: { display: 'flex', flexWrap: 'wrap-reverse', gap: '40px', alignItems: 'center', background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.02), transparent)', padding: '30px', borderRadius: '24px', borderLeft: '3px solid #00f2fe' }
-                        },
-                            React.createElement('div', {
-                                style: { flex: '1 1 350px', maxWidth: '500px', background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)', textAlign: 'center' }
-                            },
-                                React.createElement('img', {
-                                    src: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80',
-                                    alt: 'Database and API Cluster Management',
-                                    style: { width: '100%', height: 'auto', borderRadius: '12px', opacity: '0.85', display: 'block' }
-                                }),
-                                React.createElement('div', { style: { fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', marginTop: '10px' } }, 'Fig 2.1: Live cluster routing and synchronous database schema mapping.')
-                            ),
-                            React.createElement('div', { style: { flex: '1 1 450px' } },
-                                React.createElement('div', { style: { color: '#00f2fe', fontWeight: '700', textTransform: 'uppercase', fontSize: '0.85rem', letterSpacing: '2px', marginBottom: '10px' } }, 'Phase 02 / Full-Stack Integration'),
-                                React.createElement('h3', { style: { fontSize: '1.7rem', fontWeight: '700', color: '#fff', marginBottom: '20px' } }, 'Standard Plan: Declarative UI Frameworks & Live Databases'),
-                                React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.65)', lineHeight: '1.7', fontSize: '0.98rem', marginBottom: '15px' } },
-                                    'The Standard Plan handles business scale expansion by implementing declarative modular components. This system handles complex UI rendering changes on the fly with seamless runtime transitions.'
-                                ),
-                                React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.65)', lineHeight: '1.7', fontSize: '0.98rem' } },
-                                    'We provision lightweight database storage systems (like MongoDB Atlas) to securely capture user interactions and state changes. Custom API endpoints process your internal server operations cleanly, laying out a solid path for scalable product growth.'
-                                )
-                            )
-                        ),
-
-                        // 💎 SECTION 3: PREMIUM WEB DEVELOPMENT PLAN EXTENDED
-                        React.createElement('div', {
-                            style: { display: 'flex', flexWrap: 'wrap', gap: '40px', alignItems: 'center' }
-                        },
-                            React.createElement('div', { style: { flex: '1 1 450px' } },
-                                React.createElement('div', { style: { color: '#ff0080', fontWeight: '700', textTransform: 'uppercase', fontSize: '0.85rem', letterSpacing: '2px', marginBottom: '10px' } }, 'Phase 03 / Cloud Scalability'),
-                                React.createElement('h3', { style: { fontSize: '1.7rem', fontWeight: '700', color: '#fff', marginBottom: '20px' } }, 'Premium Plan: Enterprise Cloud Architecture & Optimization'),
-                                React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.65)', lineHeight: '1.7', fontSize: '0.98rem', marginBottom: '15px' } },
-                                    'Designed for high-traffic enterprise demands, the Premium Plan delivers a serverless production environment. Your code is optimized for global edge deployments on frameworks like Vercel or Render pipelines, bringing server lag down to near-zero.'
-                                ),
-                                React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.65)', lineHeight: '1.7', fontSize: '0.98rem' } },
-                                    'Security parameters include custom route isolation firewalls and advanced schema protection models. Every core system module gets audited for strict compliance scripts, ensuring seamless integration with data tracking pipelines and search engine discovery bots.'
-                                )
-                            ),
-                            React.createElement('div', {
-                                style: { flex: '1 1 350px', maxWidth: '500px', background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)', textAlign: 'center' }
-                            },
-                                React.createElement('img', {
-                                    src: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80',
-                                    alt: 'Enterprise Server Metrics',
-                                    style: { width: '100%', height: 'auto', borderRadius: '12px', opacity: '0.85', display: 'block' }
-                                }),
-                                React.createElement('div', { style: { fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', marginTop: '10px' } }, 'Fig 3.1: Serverless application monitoring and cloud runtime optimization dashboards.')
-                            )
-                        )
-
+                    React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                        React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.22)', border: '1px solid #00f2fe', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(0, 242, 254, 0.35)' } }, '✓'),
+                        'Completely dynamic multi-page custom platform designed for scaling businesses.'
+                    ),
+                    React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                        React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.22)', border: '1px solid #00f2fe', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(0, 242, 254, 0.35)' } }, '✓'),
+                        'Seamless declarative frontend UI framework architectures for ultimate smoothness.'
+                    ),
+                    React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                        React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.22)', border: '1px solid #00f2fe', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(0, 242, 254, 0.35)' } }, '✓'),
+                        'Lightweight live database cluster configurations (MongoDB Atlas integration).'
+                    ),
+                    React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                        React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.22)', border: '1px solid #00f2fe', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(0, 242, 254, 0.35)' } }, '✓'),
+                        'Secure backend API routing handlers coupled with basic custom tracking structures.'
                     )
-                ), // <-- Iske baad aapka main return element complete ho jayega
+                )
+            ),
+            React.createElement('button', {
+                className: 'card-btn',
+                onMouseEnter: (e) => {
+                    e.currentTarget.style.filter = 'brightness(1.12)';
+                    e.currentTarget.style.boxShadow = '0 14px 35px rgba(0, 242, 254, 0.5)';
+                },
+                onMouseLeave: (e) => {
+                    e.currentTarget.style.filter = 'brightness(1)';
+                    e.currentTarget.style.boxShadow = '0 10px 25px rgba(0, 242, 254, 0.38)';
+                },
+                style: {
+                    marginTop: '38px',
+                    width: '100%',
+                    padding: '16px 20px',
+                    borderRadius: '14px',
+                    cursor: 'pointer',
+                    fontWeight: '800',
+                    fontSize: '0.96rem',
+                    letterSpacing: '0.3px',
+                    background: 'linear-gradient(90deg, #00f2fe 0%, #4facfe 100%)',
+                    color: '#030712',
+                    border: 'none',
+                    boxShadow: '0 10px 25px rgba(0, 242, 254, 0.38)',
+                    transition: 'all 0.25s ease'
+                },
+                onClick: toContactForm('Standard Plan', '100K PKR')
+            }, 'Select Standard Plan →')
+        ),
 
+        // 📦 3rd Card: Premium Plan (Executive Crimson-Violet Luxe)
+        React.createElement('div', {
+            onMouseEnter: (e) => {
+                e.currentTarget.style.transform = 'translateY(-8px)';
+                e.currentTarget.style.borderColor = 'rgba(255, 0, 128, 0.75)';
+                e.currentTarget.style.boxShadow = '0 28px 65px rgba(255, 0, 128, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.borderColor = 'rgba(255, 0, 128, 0.4)';
+                e.currentTarget.style.boxShadow = '0 20px 50px rgba(255, 0, 128, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14)';
+            },
+            style: {
+                flex: '1 1 320px',
+                maxWidth: '380px',
+                background: 'radial-gradient(circle at top right, rgba(255, 0, 128, 0.16), transparent 48%), linear-gradient(170deg, rgba(26, 14, 34, 0.92) 0%, rgba(10, 10, 18, 0.98) 100%)',
+                backdropFilter: 'blur(20px)',
+                WebkitBackdropFilter: 'blur(20px)',
+                border: '1px solid rgba(255, 0, 128, 0.4)',
+                borderRadius: '24px',
+                padding: '42px 30px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                boxShadow: '0 20px 50px rgba(255, 0, 128, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+                position: 'relative',
+                overflow: 'hidden',
+                transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+            }
+        },
+            // Top Magenta Light Beam
+            React.createElement('div', {
+                style: {
+                    position: 'absolute',
+                    top: 0,
+                    left: '12%',
+                    right: '12%',
+                    height: '2px',
+                    background: 'linear-gradient(90deg, transparent, rgba(255, 0, 128, 0.85), transparent)'
+                }
+            }),
+            React.createElement('div', null,
+                React.createElement('div', {
+                    style: {
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        padding: '5px 12px',
+                        borderRadius: '20px',
+                        background: 'rgba(255, 0, 128, 0.12)',
+                        border: '1px solid rgba(255, 0, 128, 0.35)',
+                        fontSize: '0.7rem',
+                        fontWeight: '800',
+                        letterSpacing: '1.5px',
+                        textTransform: 'uppercase',
+                        color: '#ff66b3',
+                        marginBottom: '16px'
+                    }
+                }, '◆ Enterprise Cloud'),
+                React.createElement('h3', {
+                    style: {
+                        fontSize: '1.5rem',
+                        color: '#ffffff',
+                        margin: '0 0 6px 0',
+                        fontWeight: '800',
+                        letterSpacing: '-0.4px'
+                    }
+                }, 'Premium Plan'),
+                React.createElement('p', {
+                    style: {
+                        fontSize: '0.85rem',
+                        color: 'rgba(255, 192, 224, 0.65)',
+                        margin: '0 0 22px 0'
+                    }
+                }, 'Edge serverless pipelines, firewalls & high-load scale'),
+
+                // Price Block (100% Solid Visible + Magenta Aura)
+                React.createElement('div', {
+                    style: {
+                        display: 'flex',
+                        alignItems: 'baseline',
+                        gap: '8px',
+                        marginBottom: '26px',
+                        position: 'relative',
+                        zIndex: 2
+                    }
+                },
+                    React.createElement('span', {
+                        style: {
+                            fontSize: '3rem',
+                            fontWeight: '900',
+                            color: '#ffffff',
+                            textShadow: '0 0 24px rgba(255, 0, 128, 0.45)',
+                            letterSpacing: '-1.5px',
+                            lineHeight: '1',
+                            display: 'inline-block'
+                        }
+                    }, '200K'),
+                    React.createElement('span', {
+                        style: {
+                            color: 'rgba(255, 255, 255, 0.55)',
+                            fontSize: '0.88rem',
+                            fontWeight: '600',
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.5px'
+                        }
+                    }, 'PKR / total')
+                ),
+
+                React.createElement('div', {
+                    style: {
+                        width: '100%',
+                        height: '1px',
+                        background: 'linear-gradient(90deg, rgba(255, 0, 128, 0.45), rgba(255, 0, 128, 0.03))',
+                        marginBottom: '26px'
+                    }
+                }),
+
+                // Features List
+                React.createElement('ul', {
+                    style: {
+                        listStyle: 'none',
+                        padding: '0',
+                        margin: '0',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '16px'
+                    }
+                },
+                    React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                        React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.18)', border: '1px solid rgba(255, 0, 128, 0.5)', color: '#ff66b3', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(255, 0, 128, 0.25)' } }, '✓'),
+                        'Elite, enterprise full-stack suites modeled around highly scalable platforms.'
+                    ),
+                    React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                        React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.18)', border: '1px solid rgba(255, 0, 128, 0.5)', color: '#ff66b3', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(255, 0, 128, 0.25)' } }, '✓'),
+                        'Complex cloud system setups (Render/Vercel pipelines) with extreme runtime configurations.'
+                    ),
+                    React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                        React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.18)', border: '1px solid rgba(255, 0, 128, 0.5)', color: '#ff66b3', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(255, 0, 128, 0.25)' } }, '✓'),
+                        'Multi-layered data route firewalls combined with custom database structures.'
+                    ),
+                    React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                        React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.18)', border: '1px solid rgba(255, 0, 128, 0.5)', color: '#ff66b3', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(255, 0, 128, 0.25)' } }, '✓'),
+                        'Advanced core script optimization and intricate programmatic search indexing tracking.'
+                    )
+                )
+            ),
+            React.createElement('button', {
+                className: 'card-btn',
+                onMouseEnter: (e) => {
+                    e.currentTarget.style.background = 'linear-gradient(135deg, rgba(255, 0, 128, 0.42) 0%, rgba(121, 40, 202, 0.45) 100%)';
+                    e.currentTarget.style.borderColor = '#ff4da6';
+                    e.currentTarget.style.boxShadow = '0 12px 30px rgba(255, 0, 128, 0.35)';
+                },
+                onMouseLeave: (e) => {
+                    e.currentTarget.style.background = 'linear-gradient(135deg, rgba(255, 0, 128, 0.24) 0%, rgba(121, 40, 202, 0.28) 100%)';
+                    e.currentTarget.style.borderColor = 'rgba(255, 0, 128, 0.6)';
+                    e.currentTarget.style.boxShadow = '0 8px 22px rgba(255, 0, 128, 0.18)';
+                },
+                style: {
+                    marginTop: '38px',
+                    width: '100%',
+                    padding: '15px 20px',
+                    borderRadius: '14px',
+                    cursor: 'pointer',
+                    fontWeight: '700',
+                    fontSize: '0.95rem',
+                    letterSpacing: '0.3px',
+                    background: 'linear-gradient(135deg, rgba(255, 0, 128, 0.24) 0%, rgba(121, 40, 202, 0.28) 100%)',
+                    color: '#ffffff',
+                    border: '1px solid rgba(255, 0, 128, 0.6)',
+                    boxShadow: '0 8px 22px rgba(255, 0, 128, 0.18)',
+                    transition: 'all 0.25s ease'
+                },
+                onClick: toContactForm('Premium Plan', '200K PKR')
+            }, 'Select Premium Plan →')
+        )
+    ),
+
+    // =========================================================================
+    // 2. COMPREHENSIVE PLAN BREAKDOWN & STRATEGY (GLASS PANELS)
+    // =========================================================================
+    React.createElement('div', {
+        style: {
+            marginTop: '70px',
+            borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+            paddingTop: '55px'
+        }
+    },
+        React.createElement('div', {
+            style: {
+                textAlign: 'center',
+                marginBottom: '40px'
+            }
+        },
+            React.createElement('span', {
+                style: {
+                    display: 'inline-block',
+                    fontSize: '0.75rem',
+                    fontWeight: '800',
+                    letterSpacing: '2px',
+                    textTransform: 'uppercase',
+                    color: '#00f2fe',
+                    marginBottom: '10px'
+                }
+            }, 'Architecture Blueprint'),
+            React.createElement('h3', {
+                style: {
+                    fontSize: '2rem',
+                    fontWeight: '800',
+                    margin: 0,
+                    color: '#ffffff',
+                    letterSpacing: '-0.5px'
+                }
+            }, 'Comprehensive Plan Breakdown & Strategy')
+        ),
+
+        React.createElement('div', {
+            style: {
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '26px'
+            }
+        },
+            // Detail Box 1: Basic Web Dev Plan
+            React.createElement('div', {
+                onMouseEnter: (e) => {
+                    e.currentTarget.style.transform = 'translateX(6px)';
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.25)';
+                },
+                onMouseLeave: (e) => {
+                    e.currentTarget.style.transform = 'translateX(0)';
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.09)';
+                },
+                style: {
+                    background: 'radial-gradient(circle at top left, rgba(255, 255, 255, 0.05), transparent 45%), linear-gradient(160deg, rgba(22, 27, 38, 0.85) 0%, rgba(10, 13, 20, 0.95) 100%)',
+                    backdropFilter: 'blur(18px)',
+                    WebkitBackdropFilter: 'blur(18px)',
+                    padding: '30px 30px 30px 34px',
+                    borderRadius: '20px',
+                    border: '1px solid rgba(255, 255, 255, 0.09)',
+                    boxShadow: '0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+                    position: 'relative',
+                    overflow: 'hidden',
+                    transition: 'all 0.3s cubic-bezier(0.22, 1, 0.36, 1)'
+                }
+            },
+                React.createElement('div', {
+                    style: {
+                        position: 'absolute',
+                        top: '18%',
+                        bottom: '18%',
+                        left: 0,
+                        width: '3px',
+                        borderRadius: '0 4px 4px 0',
+                        background: 'linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.1))'
+                    }
+                }),
+                React.createElement('div', {
+                    style: {
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '12px',
+                        marginBottom: '14px'
+                    }
+                },
+                    React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '14px' } },
+                        React.createElement('span', {
+                            style: {
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                minWidth: '36px',
+                                height: '36px',
+                                borderRadius: '10px',
+                                background: 'rgba(255, 255, 255, 0.07)',
+                                border: '1px solid rgba(255, 255, 255, 0.16)',
+                                color: '#ffffff',
+                                fontSize: '0.85rem',
+                                fontWeight: '800'
+                            }
+                        }, '01'),
+                        React.createElement('h4', { style: { fontSize: '1.22rem', color: '#ffffff', margin: 0, fontWeight: '700' } }, 'Basic Architecture — Core Strategic Breakdown')
+                    ),
+                    React.createElement('span', {
+                        style: {
+                            fontSize: '0.7rem',
+                            fontWeight: '700',
+                            letterSpacing: '1.3px',
+                            textTransform: 'uppercase',
+                            color: 'rgba(255, 255, 255, 0.55)',
+                            background: 'rgba(255, 255, 255, 0.04)',
+                            border: '1px solid rgba(255, 255, 255, 0.08)',
+                            padding: '4px 12px',
+                            borderRadius: '20px'
+                        }
+                    }, 'Static Edge')
+                ),
+                React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.74)', lineHeight: '1.7', fontSize: '0.95rem', margin: 0 } },
+                    'The Basic Plan is engineered specifically for startups, portfolios, and informational sites looking to launch a fast frontend presentation layer. We avoid bloated drag-and-drop templates, coding the semantic layout using vanilla HTML/CSS/JS configurations. By writing clean layouts from the ground up, we minimize script weight and runtime layout shifts, ensuring crisp initial loading alignment across all mobile and modern desktop nodes. Your site deploys immediately onto global cloud hosting nodes with production-ready asset caching pipelines to maintain absolute baseline stability.'
+                )
+            ),
+
+            // Detail Box 2: Standard Full-Stack Plan
+            React.createElement('div', {
+                onMouseEnter: (e) => {
+                    e.currentTarget.style.transform = 'translateX(6px)';
+                    e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.65)';
+                },
+                onMouseLeave: (e) => {
+                    e.currentTarget.style.transform = 'translateX(0)';
+                    e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.35)';
+                },
+                style: {
+                    background: 'radial-gradient(circle at top left, rgba(0, 242, 254, 0.12), transparent 48%), linear-gradient(160deg, rgba(14, 28, 50, 0.9) 0%, rgba(8, 13, 24, 0.96) 100%)',
+                    backdropFilter: 'blur(20px)',
+                    WebkitBackdropFilter: 'blur(20px)',
+                    padding: '30px 30px 30px 34px',
+                    borderRadius: '20px',
+                    border: '1px solid rgba(0, 242, 254, 0.35)',
+                    boxShadow: '0 14px 36px rgba(0, 242, 254, 0.09), inset 0 1px 0 rgba(0, 242, 254, 0.22)',
+                    position: 'relative',
+                    overflow: 'hidden',
+                    transition: 'all 0.3s cubic-bezier(0.22, 1, 0.36, 1)'
+                }
+            },
+                React.createElement('div', {
+                    style: {
+                        position: 'absolute',
+                        top: '15%',
+                        bottom: '15%',
+                        left: 0,
+                        width: '3.5px',
+                        borderRadius: '0 4px 4px 0',
+                        background: 'linear-gradient(180deg, #00f2fe, #4facfe)',
+                        boxShadow: '0 0 14px rgba(0, 242, 254, 0.65)'
+                    }
+                }),
+                React.createElement('div', {
+                    style: {
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '12px',
+                        marginBottom: '14px'
+                    }
+                },
+                    React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '14px' } },
+                        React.createElement('span', {
+                            style: {
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                minWidth: '36px',
+                                height: '36px',
+                                borderRadius: '10px',
+                                background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.25), rgba(79, 172, 254, 0.15))',
+                                border: '1px solid #00f2fe',
+                                color: '#00f2fe',
+                                fontSize: '0.85rem',
+                                fontWeight: '900',
+                                boxShadow: '0 0 14px rgba(0, 242, 254, 0.28)'
+                            }
+                        }, '02'),
+                        React.createElement('h4', { style: { fontSize: '1.22rem', color: '#00f2fe', margin: 0, fontWeight: '800' } }, 'Standard Plan — Dynamic Full-Stack Integration')
+                    ),
+                    React.createElement('span', {
+                        style: {
+                            fontSize: '0.7rem',
+                            fontWeight: '800',
+                            letterSpacing: '1.3px',
+                            textTransform: 'uppercase',
+                            color: '#00f2fe',
+                            background: 'rgba(0, 242, 254, 0.12)',
+                            border: '1px solid rgba(0, 242, 254, 0.32)',
+                            padding: '4px 12px',
+                            borderRadius: '20px'
+                        }
+                    }, '⚡ MongoDB + API')
+                ),
+                React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.82)', lineHeight: '1.7', fontSize: '0.95rem', margin: 0 } },
+                    'Designed for scaling digital platforms and modern businesses, the Standard Plan targets interactive UI components using declarative framework logic. We wire this frontend interface directly to structured database architectures (such as MongoDB Atlas dynamic clusters) and clean backend routing nodes. This enables persistent user state synchronization, form captures, and dynamic data delivery on demand. All routes undergo structured API security checks, maintaining ultra-smooth rendering speeds and dynamic flexibility without hitting performance boundaries.'
+                )
+            ),
+
+            // Detail Box 3: Premium Scaling System
+            React.createElement('div', {
+                onMouseEnter: (e) => {
+                    e.currentTarget.style.transform = 'translateX(6px)';
+                    e.currentTarget.style.borderColor = 'rgba(255, 0, 128, 0.6)';
+                },
+                onMouseLeave: (e) => {
+                    e.currentTarget.style.transform = 'translateX(0)';
+                    e.currentTarget.style.borderColor = 'rgba(255, 0, 128, 0.3)';
+                },
+                style: {
+                    background: 'radial-gradient(circle at top left, rgba(255, 0, 128, 0.11), transparent 48%), linear-gradient(160deg, rgba(26, 14, 34, 0.9) 0%, rgba(10, 10, 18, 0.96) 100%)',
+                    backdropFilter: 'blur(20px)',
+                    WebkitBackdropFilter: 'blur(20px)',
+                    padding: '30px 30px 30px 34px',
+                    borderRadius: '20px',
+                    border: '1px solid rgba(255, 0, 128, 0.3)',
+                    boxShadow: '0 14px 36px rgba(255, 0, 128, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+                    position: 'relative',
+                    overflow: 'hidden',
+                    transition: 'all 0.3s cubic-bezier(0.22, 1, 0.36, 1)'
+                }
+            },
+                React.createElement('div', {
+                    style: {
+                        position: 'absolute',
+                        top: '15%',
+                        bottom: '15%',
+                        left: 0,
+                        width: '3.5px',
+                        borderRadius: '0 4px 4px 0',
+                        background: 'linear-gradient(180deg, #ff4da6, #7928ca)',
+                        boxShadow: '0 0 14px rgba(255, 0, 128, 0.55)'
+                    }
+                }),
+                React.createElement('div', {
+                    style: {
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '12px',
+                        marginBottom: '14px'
+                    }
+                },
+                    React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '14px' } },
+                        React.createElement('span', {
+                            style: {
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                minWidth: '36px',
+                                height: '36px',
+                                borderRadius: '10px',
+                                background: 'linear-gradient(135deg, rgba(255, 0, 128, 0.22), rgba(121, 40, 202, 0.22))',
+                                border: '1px solid rgba(255, 0, 128, 0.55)',
+                                color: '#ff66b3',
+                                fontSize: '0.85rem',
+                                fontWeight: '900',
+                                boxShadow: '0 0 14px rgba(255, 0, 128, 0.22)'
+                            }
+                        }, '03'),
+                        React.createElement('h4', { style: { fontSize: '1.22rem', color: '#ff80bf', margin: 0, fontWeight: '800' } }, 'Premium Plan — High Scale Enterprise Engine')
+                    ),
+                    React.createElement('span', {
+                        style: {
+                            fontSize: '0.7rem',
+                            fontWeight: '800',
+                            letterSpacing: '1.3px',
+                            textTransform: 'uppercase',
+                            color: '#ff66b3',
+                            background: 'rgba(255, 0, 128, 0.12)',
+                            border: '1px solid rgba(255, 0, 128, 0.32)',
+                            padding: '4px 12px',
+                            borderRadius: '20px'
+                        }
+                    }, '◆ Vercel / Render Edge')
+                ),
+                React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.8)', lineHeight: '1.7', fontSize: '0.95rem', margin: 0 } },
+                    'The Premium Plan produces a serverless ecosystem optimized for massive computational pipelines and intense user loads. We manage your full-stack deployment setups through continuous integration routines mapped directly onto edge platforms like Vercel or Render. Security structures implement multi-layered route filters and strong schema isolated fields to completely block scripting attacks. This comprehensive stack is monitored by custom log monitors and advanced analytics handlers, forcing immediate bot indexing and providing the infrastructure needed for large-scale application scaling.'
+                )
             )
+        )
+    ),
+
+    // =========================================================================
+    // 3. DEEP DIVE TECHNICAL ARCHITECTURE (VISUAL SHOWCASE PANELS)
+    // =========================================================================
+    React.createElement('div', {
+        style: {
+            marginTop: '80px',
+            borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+            paddingTop: '65px'
+        }
+    },
+        React.createElement('div', {
+            style: {
+                textAlign: 'center',
+                marginBottom: '55px'
+            }
+        },
+            React.createElement('span', {
+                style: {
+                    display: 'inline-block',
+                    fontSize: '0.75rem',
+                    fontWeight: '800',
+                    letterSpacing: '2px',
+                    textTransform: 'uppercase',
+                    color: '#ff4da6',
+                    marginBottom: '10px'
+                }
+            }, 'Engineering Standards'),
+            React.createElement('h2', {
+                style: {
+                    fontSize: '2.2rem',
+                    fontWeight: '900',
+                    margin: 0,
+                    color: '#ffffff',
+                    letterSpacing: '-0.6px'
+                }
+            }, 'Deep Dive Technical Architecture')
+        ),
+
+        React.createElement('div', {
+            style: {
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '55px'
+            }
+        },
+
+            // 🎯 SECTION 1: BASIC WEB DEVELOPMENT PLAN EXTENDED
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '40px',
+                    alignItems: 'center',
+                    background: 'linear-gradient(160deg, rgba(255, 255, 255, 0.03) 0%, rgba(10, 13, 20, 0.85) 100%)',
+                    backdropFilter: 'blur(16px)',
+                    WebkitBackdropFilter: 'blur(16px)',
+                    padding: '36px',
+                    borderRadius: '26px',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    boxShadow: '0 20px 50px rgba(0, 0, 0, 0.4)'
+                }
+            },
+                React.createElement('div', { style: { flex: '1 1 420px' } },
+                    React.createElement('div', {
+                        style: {
+                            display: 'inline-block',
+                            padding: '5px 12px',
+                            borderRadius: '20px',
+                            background: 'rgba(0, 242, 254, 0.1)',
+                            border: '1px solid rgba(0, 242, 254, 0.25)',
+                            color: '#00f2fe',
+                            fontWeight: '800',
+                            textTransform: 'uppercase',
+                            fontSize: '0.72rem',
+                            letterSpacing: '1.6px',
+                            marginBottom: '14px'
+                        }
+                    }, 'Phase 01 / Frontend Core'),
+                    React.createElement('h3', { style: { fontSize: '1.65rem', fontWeight: '800', color: '#ffffff', margin: '0 0 18px 0', letterSpacing: '-0.4px' } }, 'Basic Plan: Vanilla Architecture & Mobile Responsiveness'),
+                    React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.72)', lineHeight: '1.75', fontSize: '0.96rem', margin: '0 0 15px 0' } },
+                        'Our Basic Plan bypasses generic template engines to deliver a website built entirely from scratch using clean vanilla HTML, CSS, and lightweight JS. This eliminates hidden framework overhead and page bloat, ensuring that initial paint times stay blazing fast.'
+                    ),
+                    React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.72)', lineHeight: '1.75', fontSize: '0.96rem', margin: 0 } },
+                        'We integrate strict CSS flexbox and grid scaling parameters to ensure fluid layout reflows across high-density desktop screens down to modern mobile viewports. Deployment is integrated with automated hosting pipelines for rock-solid stability.'
+                    )
+                ),
+                React.createElement('div', {
+                    style: {
+                        flex: '1 1 340px',
+                        maxWidth: '500px',
+                        background: 'rgba(0, 0, 0, 0.45)',
+                        padding: '14px',
+                        borderRadius: '18px',
+                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        boxShadow: '0 15px 35px rgba(0, 0, 0, 0.5)',
+                        textAlign: 'center'
+                    }
+                },
+                    React.createElement('img', {
+                        src: 'https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=600&q=80',
+                        alt: 'Frontend UI Coding Showcase',
+                        style: { width: '100%', height: 'auto', borderRadius: '12px', opacity: '0.92', display: 'block' }
+                    }),
+                    React.createElement('div', { style: { fontSize: '0.78rem', color: 'rgba(255, 255, 255, 0.48)', marginTop: '12px', fontStyle: 'italic' } }, 'Fig 1.1: Custom UI node profiling for absolute frontend fluid rendering.')
+                )
+            ),
+
+            // ⚡ SECTION 2: STANDARD WEB DEVELOPMENT PLAN EXTENDED
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    flexWrap: 'wrap-reverse',
+                    gap: '40px',
+                    alignItems: 'center',
+                    background: 'radial-gradient(circle at top left, rgba(0, 242, 254, 0.09), transparent 55%), linear-gradient(160deg, rgba(12, 28, 48, 0.9) 0%, rgba(8, 13, 24, 0.96) 100%)',
+                    backdropFilter: 'blur(20px)',
+                    WebkitBackdropFilter: 'blur(20px)',
+                    padding: '38px',
+                    borderRadius: '26px',
+                    border: '1px solid rgba(0, 242, 254, 0.35)',
+                    boxShadow: '0 22px 55px rgba(0, 242, 254, 0.12)'
+                }
+            },
+                React.createElement('div', {
+                    style: {
+                        flex: '1 1 340px',
+                        maxWidth: '500px',
+                        background: 'rgba(0, 0, 0, 0.45)',
+                        padding: '14px',
+                        borderRadius: '18px',
+                        border: '1px solid rgba(0, 242, 254, 0.25)',
+                        boxShadow: '0 15px 35px rgba(0, 0, 0, 0.5)',
+                        textAlign: 'center'
+                    }
+                },
+                    React.createElement('img', {
+                        src: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80',
+                        alt: 'Database and API Cluster Management',
+                        style: { width: '100%', height: 'auto', borderRadius: '12px', opacity: '0.92', display: 'block' }
+                    }),
+                    React.createElement('div', { style: { fontSize: '0.78rem', color: 'rgba(186, 230, 253, 0.6)', marginTop: '12px', fontStyle: 'italic' } }, 'Fig 2.1: Live cluster routing and synchronous database schema mapping.')
+                ),
+                React.createElement('div', { style: { flex: '1 1 420px' } },
+                    React.createElement('div', {
+                        style: {
+                            display: 'inline-block',
+                            padding: '5px 12px',
+                            borderRadius: '20px',
+                            background: 'rgba(0, 242, 254, 0.14)',
+                            border: '1px solid rgba(0, 242, 254, 0.4)',
+                            color: '#00f2fe',
+                            fontWeight: '800',
+                            textTransform: 'uppercase',
+                            fontSize: '0.72rem',
+                            letterSpacing: '1.6px',
+                            marginBottom: '14px'
+                        }
+                    }, 'Phase 02 / Full-Stack Integration'),
+                    React.createElement('h3', { style: { fontSize: '1.65rem', fontWeight: '800', color: '#ffffff', margin: '0 0 18px 0', letterSpacing: '-0.4px' } }, 'Standard Plan: Declarative UI Frameworks & Live Databases'),
+                    React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.78)', lineHeight: '1.75', fontSize: '0.96rem', margin: '0 0 15px 0' } },
+                        'The Standard Plan handles business scale expansion by implementing declarative modular components. This system handles complex UI rendering changes on the fly with seamless runtime transitions.'
+                    ),
+                    React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.78)', lineHeight: '1.75', fontSize: '0.96rem', margin: 0 } },
+                        'We provision lightweight database storage systems (like MongoDB Atlas) to securely capture user interactions and state changes. Custom API endpoints process your internal server operations cleanly, laying out a solid path for scalable product growth.'
+                    )
+                )
+            ),
+
+            // 💎 SECTION 3: PREMIUM WEB DEVELOPMENT PLAN EXTENDED
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '40px',
+                    alignItems: 'center',
+                    background: 'radial-gradient(circle at top right, rgba(255, 0, 128, 0.11), transparent 55%), linear-gradient(160deg, rgba(26, 14, 34, 0.9) 0%, rgba(10, 10, 18, 0.96) 100%)',
+                    backdropFilter: 'blur(20px)',
+                    WebkitBackdropFilter: 'blur(20px)',
+                    padding: '38px',
+                    borderRadius: '26px',
+                    border: '1px solid rgba(255, 0, 128, 0.32)',
+                    boxShadow: '0 22px 55px rgba(255, 0, 128, 0.1)'
+                }
+            },
+                React.createElement('div', { style: { flex: '1 1 420px' } },
+                    React.createElement('div', {
+                        style: {
+                            display: 'inline-block',
+                            padding: '5px 12px',
+                            borderRadius: '20px',
+                            background: 'rgba(255, 0, 128, 0.14)',
+                            border: '1px solid rgba(255, 0, 128, 0.4)',
+                            color: '#ff66b3',
+                            fontWeight: '800',
+                            textTransform: 'uppercase',
+                            fontSize: '0.72rem',
+                            letterSpacing: '1.6px',
+                            marginBottom: '14px'
+                        }
+                    }, 'Phase 03 / Cloud Scalability'),
+                    React.createElement('h3', { style: { fontSize: '1.65rem', fontWeight: '800', color: '#ffffff', margin: '0 0 18px 0', letterSpacing: '-0.4px' } }, 'Premium Plan: Enterprise Cloud Architecture & Optimization'),
+                    React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.76)', lineHeight: '1.75', fontSize: '0.96rem', margin: '0 0 15px 0' } },
+                        'Designed for high-traffic enterprise demands, the Premium Plan delivers a serverless production environment. Your code is optimized for global edge deployments on frameworks like Vercel or Render pipelines, bringing server lag down to near-zero.'
+                    ),
+                    React.createElement('p', { style: { color: 'rgba(255, 255, 255, 0.76)', lineHeight: '1.75', fontSize: '0.96rem', margin: 0 } },
+                        'Security parameters include custom route isolation firewalls and advanced schema protection models. Every core system module gets audited for strict compliance scripts, ensuring seamless integration with data tracking pipelines and search engine discovery bots.'
+                    )
+                ),
+                React.createElement('div', {
+                    style: {
+                        flex: '1 1 340px',
+                        maxWidth: '500px',
+                        background: 'rgba(0, 0, 0, 0.45)',
+                        padding: '14px',
+                        borderRadius: '18px',
+                        border: '1px solid rgba(255, 0, 128, 0.25)',
+                        boxShadow: '0 15px 35px rgba(0, 0, 0, 0.5)',
+                        textAlign: 'center'
+                    }
+                },
+                    React.createElement('img', {
+                        src: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80',
+                        alt: 'Enterprise Server Metrics',
+                        style: { width: '100%', height: 'auto', borderRadius: '12px', opacity: '0.92', display: 'block' }
+                    }),
+                    React.createElement('div', { style: { fontSize: '0.78rem', color: 'rgba(255, 192, 224, 0.58)', marginTop: '12px', fontStyle: 'italic' } }, 'Fig 3.1: Serverless application monitoring and cloud runtime optimization dashboards.')
+                )
+            )
+
+        )
+    )
+)
         );
     } else if (currentPage === 'portfolio-plans') {
         // ✨ Modern Grid Pricing Table for Portfolio & Showcase Plans
@@ -3659,89 +4511,548 @@ const QuickKitApp = () => {
             }, 'Choose the perfect portfolio package to showcase your work.'),
 
             React.createElement('div', {
-                style: { display: 'flex', flexWrap: 'wrap', gap: '30px', justifyContent: 'center', alignItems: 'stretch' }
+    style: {
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: '32px',
+        justifyContent: 'center',
+        alignItems: 'stretch',
+        padding: '35px 0',
+        position: 'relative'
+    }
+},
+
+    // 📦 1st Card: Basic Portfolio Plan (Obsidian Titanium Glass)
+    React.createElement('div', {
+        onMouseEnter: (e) => {
+            e.currentTarget.style.transform = 'translateY(-8px)';
+            e.currentTarget.style.borderColor = 'rgba(157, 78, 221, 0.42)';
+            e.currentTarget.style.boxShadow = '0 28px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(157, 78, 221, 0.1)';
+        },
+        onMouseLeave: (e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            e.currentTarget.style.boxShadow = '0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12)';
+        },
+        style: {
+            flex: '1 1 320px',
+            maxWidth: '380px',
+            background: 'radial-gradient(circle at top right, rgba(157, 78, 221, 0.09), transparent 45%), linear-gradient(170deg, rgba(22, 24, 38, 0.88) 0%, rgba(10, 12, 20, 0.96) 100%)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            borderRadius: '24px',
+            padding: '42px 30px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            boxShadow: '0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+            position: 'relative',
+            overflow: 'hidden',
+            transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+    },
+        // Top Light Beam
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: 0,
+                left: '12%',
+                right: '12%',
+                height: '2px',
+                background: 'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent)'
+            }
+        }),
+        React.createElement('div', null,
+            // Tier Pill
+            React.createElement('div', {
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '5px 12px',
+                    borderRadius: '20px',
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    fontSize: '0.7rem',
+                    fontWeight: '700',
+                    letterSpacing: '1.5px',
+                    textTransform: 'uppercase',
+                    color: 'rgba(255, 255, 255, 0.65)',
+                    marginBottom: '16px'
+                }
+            }, '● Personal Launch'),
+            React.createElement('h3', {
+                style: {
+                    fontSize: '1.5rem',
+                    color: '#ffffff',
+                    margin: '0 0 6px 0',
+                    fontWeight: '800',
+                    letterSpacing: '-0.4px'
+                }
+            }, 'Basic Portfolio Plan'),
+            React.createElement('p', {
+                style: {
+                    fontSize: '0.85rem',
+                    color: 'rgba(255, 255, 255, 0.48)',
+                    margin: '0 0 22px 0'
+                }
+            }, 'Sleek single-page presence for freelancers & creators'),
+
+            // Price Block
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '8px',
+                    marginBottom: '26px'
+                }
             },
-
-                // 📦 1st Card: Basic Portfolio Plan
-                React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }
-                },
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 10px 0' } }, 'Basic Portfolio Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '15K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(255,255,255,0.1)', marginBottom: '25px' } }),
-
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#9d4edd', fontWeight: 'bold' } }, '✓'), 'Single-page interactive portfolio with smooth scroll sections.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#9d4edd', fontWeight: 'bold' } }, '✓'), 'Clean project showcase gallery with hover reveal effects.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#9d4edd', fontWeight: 'bold' } }, '✓'), 'Basic contact section with social media integration.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#9d4edd', fontWeight: 'bold' } }, '✓'), 'Mobile-responsive layout deployed on fast cloud hosting.')
-                        )
-                    ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' },
-                        onClick: toContactForm('Basic Portfolio Plan', '15K PKR')
-                    }, 'Select Basic Plan')
-                ),
-
-                // 📦 2nd Card: Standard Portfolio Plan (Highlighted Center)
-                React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(157, 78, 221, 0.04)', border: '1px solid #9d4edd', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 10px 30px rgba(157, 78, 221, 0.08)', position: 'relative' }
-                },
-                    React.createElement('div', { style: { position: 'absolute', top: '-15px', right: '25px', background: '#9d4edd', color: '#fff', fontSize: '0.8rem', fontWeight: '700', padding: '4px 12px', borderRadius: '20px', textTransform: 'uppercase' } }, 'Best Value'),
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: '#9d4edd', margin: '0 0 10px 0', fontWeight: '700' } }, 'Standard Portfolio Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '25K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(157, 78, 221, 0.2)', marginBottom: '25px' } }),
-
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#9d4edd', fontWeight: 'bold' } }, '✓'), 'Multi-page portfolio with custom page transitions and animations.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#9d4edd', fontWeight: 'bold' } }, '✓'), 'Case-study style project pages with detailed breakdowns.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#9d4edd', fontWeight: 'bold' } }, '✓'), 'Integrated contact form with automated lead notifications.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#9d4edd', fontWeight: 'bold' } }, '✓'), 'Basic SEO setup for improved discoverability.')
-                        )
-                    ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '700', background: '#9d4edd', color: '#fff', border: 'none' },
-                        onClick: toContactForm('Standard Portfolio Plan', '25K PKR')
-                    }, 'Select Standard Plan')
-                ),
-
-                // 📦 3rd Card: Premium Portfolio Plan
-                React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }
-                },
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 10px 0' } }, 'Premium Portfolio Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '40K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(255,255,255,0.1)', marginBottom: '25px' } }),
-
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Fully custom agency-grade portfolio with CMS-driven project uploads.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Advanced micro-interactions, parallax scrolling, and video showcases.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Advanced technical SEO and structured data for search ranking.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Dedicated analytics dashboard and priority support.')
-                        )
-                    ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' },
-                        onClick: toContactForm('Premium Portfolio Plan', '40K PKR')
-                    }, 'Select Premium Plan')
-                )
-
+                React.createElement('span', {
+                    style: {
+                        fontSize: '3rem',
+                        fontWeight: '900',
+                        color: '#ffffff',
+                        letterSpacing: '-1.5px',
+                        lineHeight: '1'
+                    }
+                }, '15K'),
+                React.createElement('span', {
+                    style: {
+                        color: 'rgba(255, 255, 255, 0.45)',
+                        fontSize: '0.88rem',
+                        fontWeight: '600',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px'
+                    }
+                }, 'PKR / total')
             ),
+
+            // Gradient Divider
+            React.createElement('div', {
+                style: {
+                    width: '100%',
+                    height: '1px',
+                    background: 'linear-gradient(90deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02))',
+                    marginBottom: '26px'
+                }
+            }),
+
+            // Features List
+            React.createElement('ul', {
+                style: {
+                    listStyle: 'none',
+                    padding: '0',
+                    margin: '0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px'
+                }
+            },
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(157, 78, 221, 0.16)', border: '1px solid rgba(157, 78, 221, 0.42)', color: '#c77dff', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Single-page interactive portfolio with smooth scroll sections.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(157, 78, 221, 0.16)', border: '1px solid rgba(157, 78, 221, 0.42)', color: '#c77dff', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Clean project showcase gallery with hover reveal effects.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(157, 78, 221, 0.16)', border: '1px solid rgba(157, 78, 221, 0.42)', color: '#c77dff', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Basic contact section with social media integration.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(157, 78, 221, 0.16)', border: '1px solid rgba(157, 78, 221, 0.42)', color: '#c77dff', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Mobile-responsive layout deployed on fast cloud hosting.'
+                )
+            )
+        ),
+        React.createElement('button', {
+            className: 'card-btn',
+            onMouseEnter: (e) => {
+                e.currentTarget.style.background = 'rgba(157, 78, 221, 0.18)';
+                e.currentTarget.style.borderColor = 'rgba(199, 125, 255, 0.5)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.16)';
+            },
+            style: {
+                marginTop: '38px',
+                width: '100%',
+                padding: '15px 20px',
+                borderRadius: '14px',
+                cursor: 'pointer',
+                fontWeight: '700',
+                fontSize: '0.95rem',
+                letterSpacing: '0.3px',
+                background: 'rgba(255, 255, 255, 0.06)',
+                color: '#ffffff',
+                border: '1px solid rgba(255, 255, 255, 0.16)',
+                transition: 'all 0.25s ease'
+            },
+            onClick: toContactForm('Basic Portfolio Plan', '15K PKR')
+        }, 'Select Basic Plan →')
+    ),
+
+    // 📦 2nd Card: Standard Portfolio Plan (Flagship Royal Amethyst Centerpiece)
+    React.createElement('div', {
+        onMouseEnter: (e) => {
+            e.currentTarget.style.transform = 'translateY(-10px)';
+            e.currentTarget.style.boxShadow = '0 32px 75px rgba(157, 78, 221, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.3)';
+        },
+        onMouseLeave: (e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = '0 25px 60px rgba(157, 78, 221, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22)';
+        },
+        style: {
+            flex: '1 1 320px',
+            maxWidth: '380px',
+            background: 'radial-gradient(circle at top right, rgba(157, 78, 221, 0.24), transparent 52%), linear-gradient(170deg, rgba(30, 16, 48, 0.94) 0%, rgba(11, 9, 22, 0.98) 100%)',
+            backdropFilter: 'blur(24px)',
+            WebkitBackdropFilter: 'blur(24px)',
+            border: '1.5px solid rgba(157, 78, 221, 0.8)',
+            borderRadius: '24px',
+            padding: '44px 30px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            boxShadow: '0 25px 60px rgba(157, 78, 221, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22)',
+            position: 'relative',
+            transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+    },
+        // Glowing Popular Pill Badge
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: '-15px',
+                right: '24px',
+                background: 'linear-gradient(90deg, #9d4edd 0%, #c77dff 100%)',
+                color: '#ffffff',
+                fontSize: '0.73rem',
+                fontWeight: '900',
+                letterSpacing: '1.3px',
+                padding: '6px 16px',
+                borderRadius: '30px',
+                textTransform: 'uppercase',
+                boxShadow: '0 8px 25px rgba(157, 78, 221, 0.55)'
+            }
+        }, '★ Best Value'),
+
+        React.createElement('div', null,
+            // Tier Pill
+            React.createElement('div', {
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '5px 12px',
+                    borderRadius: '20px',
+                    background: 'rgba(157, 78, 221, 0.16)',
+                    border: '1px solid rgba(199, 125, 255, 0.45)',
+                    fontSize: '0.7rem',
+                    fontWeight: '800',
+                    letterSpacing: '1.5px',
+                    textTransform: 'uppercase',
+                    color: '#e0aaff',
+                    marginBottom: '16px'
+                }
+            }, '⚡ Most Popular'),
+            React.createElement('h3', {
+                style: {
+                    fontSize: '1.55rem',
+                    color: '#ffffff',
+                    margin: '0 0 6px 0',
+                    fontWeight: '800',
+                    letterSpacing: '-0.4px'
+                }
+            }, 'Standard Portfolio Plan'),
+            React.createElement('p', {
+                style: {
+                    fontSize: '0.85rem',
+                    color: 'rgba(224, 170, 255, 0.72)',
+                    margin: '0 0 22px 0'
+                }
+            }, 'Multi-page case studies & lead-converting showcase'),
+
+            // Price Block
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '8px',
+                    marginBottom: '26px'
+                }
+            },
+                React.createElement('span', {
+                    style: {
+                        fontSize: '3.15rem',
+                        fontWeight: '900',
+                        background: 'linear-gradient(90deg, #ffffff 20%, #e0aaff 100%)',
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent',
+                        letterSpacing: '-1.5px',
+                        lineHeight: '1'
+                    }
+                }, '25K'),
+                React.createElement('span', {
+                    style: {
+                        color: 'rgba(255, 255, 255, 0.58)',
+                        fontSize: '0.88rem',
+                        fontWeight: '600',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px'
+                    }
+                }, 'PKR / total')
+            ),
+
+            // Gradient Divider
+            React.createElement('div', {
+                style: {
+                    width: '100%',
+                    height: '1px',
+                    background: 'linear-gradient(90deg, rgba(199, 125, 255, 0.55), rgba(157, 78, 221, 0.05))',
+                    marginBottom: '26px'
+                }
+            }),
+
+            // Features List
+            React.createElement('ul', {
+                style: {
+                    listStyle: 'none',
+                    padding: '0',
+                    margin: '0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px'
+                }
+            },
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(157, 78, 221, 0.25)', border: '1px solid #c77dff', color: '#e0aaff', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(157, 78, 221, 0.4)' } }, '✓'),
+                    'Multi-page portfolio with custom page transitions and animations.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(157, 78, 221, 0.25)', border: '1px solid #c77dff', color: '#e0aaff', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(157, 78, 221, 0.4)' } }, '✓'),
+                    'Case-study style project pages with detailed breakdowns.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(157, 78, 221, 0.25)', border: '1px solid #c77dff', color: '#e0aaff', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(157, 78, 221, 0.4)' } }, '✓'),
+                    'Integrated contact form with automated lead notifications.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(157, 78, 221, 0.25)', border: '1px solid #c77dff', color: '#e0aaff', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(157, 78, 221, 0.4)' } }, '✓'),
+                    'Basic SEO setup for improved discoverability.'
+                )
+            )
+        ),
+        React.createElement('button', {
+            className: 'card-btn',
+            onMouseEnter: (e) => {
+                e.currentTarget.style.filter = 'brightness(1.12)';
+                e.currentTarget.style.boxShadow = '0 14px 35px rgba(157, 78, 221, 0.55)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.filter = 'brightness(1)';
+                e.currentTarget.style.boxShadow = '0 10px 25px rgba(157, 78, 221, 0.4)';
+            },
+            style: {
+                marginTop: '38px',
+                width: '100%',
+                padding: '16px 20px',
+                borderRadius: '14px',
+                cursor: 'pointer',
+                fontWeight: '800',
+                fontSize: '0.96rem',
+                letterSpacing: '0.3px',
+                background: 'linear-gradient(90deg, #7b2cbf 0%, #9d4edd 50%, #c77dff 100%)',
+                color: '#ffffff',
+                border: 'none',
+                boxShadow: '0 10px 25px rgba(157, 78, 221, 0.4)',
+                transition: 'all 0.25s ease'
+            },
+            onClick: toContactForm('Standard Portfolio Plan', '25K PKR')
+        }, 'Select Standard Plan →')
+    ),
+
+    // 📦 3rd Card: Premium Portfolio Plan (Executive Electric-Cyan Luxe)
+    React.createElement('div', {
+        onMouseEnter: (e) => {
+            e.currentTarget.style.transform = 'translateY(-8px)';
+            e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.72)';
+            e.currentTarget.style.boxShadow = '0 28px 65px rgba(0, 242, 254, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2)';
+        },
+        onMouseLeave: (e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.38)';
+            e.currentTarget.style.boxShadow = '0 20px 50px rgba(0, 242, 254, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.14)';
+        },
+        style: {
+            flex: '1 1 320px',
+            maxWidth: '380px',
+            background: 'radial-gradient(circle at top right, rgba(0, 242, 254, 0.16), transparent 48%), linear-gradient(170deg, rgba(12, 26, 38, 0.92) 0%, rgba(8, 12, 20, 0.98) 100%)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
+            border: '1px solid rgba(0, 242, 254, 0.38)',
+            borderRadius: '24px',
+            padding: '42px 30px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            boxShadow: '0 20px 50px rgba(0, 242, 254, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+            position: 'relative',
+            overflow: 'hidden',
+            transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+    },
+        // Top Cyan Light Beam
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: 0,
+                left: '12%',
+                right: '12%',
+                height: '2px',
+                background: 'linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.85), transparent)'
+            }
+        }),
+        React.createElement('div', null,
+            // Tier Pill
+            React.createElement('div', {
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '5px 12px',
+                    borderRadius: '20px',
+                    background: 'rgba(0, 242, 254, 0.12)',
+                    border: '1px solid rgba(0, 242, 254, 0.35)',
+                    fontSize: '0.7rem',
+                    fontWeight: '800',
+                    letterSpacing: '1.5px',
+                    textTransform: 'uppercase',
+                    color: '#00f2fe',
+                    marginBottom: '16px'
+                }
+            }, '◆ Agency Flagship'),
+            React.createElement('h3', {
+                style: {
+                    fontSize: '1.5rem',
+                    color: '#ffffff',
+                    margin: '0 0 6px 0',
+                    fontWeight: '800',
+                    letterSpacing: '-0.4px'
+                }
+            }, 'Premium Portfolio Plan'),
+            React.createElement('p', {
+                style: {
+                    fontSize: '0.85rem',
+                    color: 'rgba(165, 243, 252, 0.65)',
+                    margin: '0 0 22px 0'
+                }
+            }, 'CMS-driven studio experience, parallax & technical SEO'),
+
+            // Price Block
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '8px',
+                    marginBottom: '26px'
+                }
+            },
+                React.createElement('span', {
+                    style: {
+                        fontSize: '3rem',
+                        fontWeight: '900',
+                        background: 'linear-gradient(90deg, #ffffff 25%, #00f2fe 100%)',
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent',
+                        letterSpacing: '-1.5px',
+                        lineHeight: '1'
+                    }
+                }, '40K'),
+                React.createElement('span', {
+                    style: {
+                        color: 'rgba(255, 255, 255, 0.5)',
+                        fontSize: '0.88rem',
+                        fontWeight: '600',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px'
+                    }
+                }, 'PKR / total')
+            ),
+
+            // Gradient Divider
+            React.createElement('div', {
+                style: {
+                    width: '100%',
+                    height: '1px',
+                    background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.45), rgba(0, 242, 254, 0.03))',
+                    marginBottom: '26px'
+                }
+            }),
+
+            // Features List
+            React.createElement('ul', {
+                style: {
+                    listStyle: 'none',
+                    padding: '0',
+                    margin: '0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px'
+                }
+            },
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.16)', border: '1px solid rgba(0, 242, 254, 0.48)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(0, 242, 254, 0.25)' } }, '✓'),
+                    'Fully custom agency-grade portfolio with CMS-driven project uploads.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.16)', border: '1px solid rgba(0, 242, 254, 0.48)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(0, 242, 254, 0.25)' } }, '✓'),
+                    'Advanced micro-interactions, parallax scrolling, and video showcases.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.16)', border: '1px solid rgba(0, 242, 254, 0.48)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(0, 242, 254, 0.25)' } }, '✓'),
+                    'Advanced technical SEO and structured data for search ranking.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.16)', border: '1px solid rgba(0, 242, 254, 0.48)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(0, 242, 254, 0.25)' } }, '✓'),
+                    'Dedicated analytics dashboard and priority support.'
+                )
+            )
+        ),
+        React.createElement('button', {
+            className: 'card-btn',
+            onMouseEnter: (e) => {
+                e.currentTarget.style.background = 'linear-gradient(135deg, rgba(0, 242, 254, 0.36) 0%, rgba(79, 172, 254, 0.38) 100%)';
+                e.currentTarget.style.borderColor = '#00f2fe';
+                e.currentTarget.style.boxShadow = '0 12px 30px rgba(0, 242, 254, 0.35)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.background = 'linear-gradient(135deg, rgba(0, 242, 254, 0.2) 0%, rgba(79, 172, 254, 0.22) 100%)';
+                e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.55)';
+                e.currentTarget.style.boxShadow = '0 8px 22px rgba(0, 242, 254, 0.16)';
+            },
+            style: {
+                marginTop: '38px',
+                width: '100%',
+                padding: '15px 20px',
+                borderRadius: '14px',
+                cursor: 'pointer',
+                fontWeight: '700',
+                fontSize: '0.95rem',
+                letterSpacing: '0.3px',
+                background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.2) 0%, rgba(79, 172, 254, 0.22) 100%)',
+                color: '#ffffff',
+                border: '1px solid rgba(0, 242, 254, 0.55)',
+                boxShadow: '0 8px 22px rgba(0, 242, 254, 0.16)',
+                transition: 'all 0.25s ease'
+            },
+            onClick: toContactForm('Premium Portfolio Plan', '40K PKR')
+        }, 'Select Premium Plan →')
+    )
+),
 
             // 🌟 PREMIUM FEATURED SHOWCASE SECTION (5 IMAGE + SIDE TEXT CARDS)
             React.createElement('div', { style: { marginTop: '80px' } },
@@ -4114,89 +5425,555 @@ const QuickKitApp = () => {
 
             // Grid Container
             React.createElement('div', {
-                style: { display: 'flex', flexWrap: 'wrap', gap: '30px', justifyContent: 'center', alignItems: 'stretch' }
+    style: {
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: '32px',
+        justifyContent: 'center',
+        alignItems: 'stretch',
+        padding: '35px 0',
+        position: 'relative'
+    }
+},
+
+    // 📦 1st Card: Basic WordPress Plan (Obsidian Titanium Glass)
+    React.createElement('div', {
+        onMouseEnter: (e) => {
+            e.currentTarget.style.transform = 'translateY(-8px)';
+            e.currentTarget.style.borderColor = 'rgba(255, 0, 128, 0.38)';
+            e.currentTarget.style.boxShadow = '0 28px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 0, 128, 0.08)';
+        },
+        onMouseLeave: (e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            e.currentTarget.style.boxShadow = '0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12)';
+        },
+        style: {
+            flex: '1 1 320px',
+            maxWidth: '380px',
+            background: 'radial-gradient(circle at top right, rgba(255, 0, 128, 0.08), transparent 45%), linear-gradient(170deg, rgba(24, 22, 36, 0.88) 0%, rgba(10, 12, 20, 0.96) 100%)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            borderRadius: '24px',
+            padding: '42px 30px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            boxShadow: '0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+            position: 'relative',
+            overflow: 'hidden',
+            transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+    },
+        // Top Light Beam
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: 0,
+                left: '12%',
+                right: '12%',
+                height: '2px',
+                background: 'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent)'
+            }
+        }),
+        React.createElement('div', null,
+            // Tier Pill
+            React.createElement('div', {
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '5px 12px',
+                    borderRadius: '20px',
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    fontSize: '0.7rem',
+                    fontWeight: '700',
+                    letterSpacing: '1.5px',
+                    textTransform: 'uppercase',
+                    color: 'rgba(255, 255, 255, 0.65)',
+                    marginBottom: '16px'
+                }
+            }, '● Business Launch'),
+            React.createElement('h3', {
+                style: {
+                    fontSize: '1.5rem',
+                    color: '#ffffff',
+                    margin: '0 0 6px 0',
+                    fontWeight: '800',
+                    letterSpacing: '-0.4px'
+                }
+            }, 'Basic WordPress Plan'),
+            React.createElement('p', {
+                style: {
+                    fontSize: '0.85rem',
+                    color: 'rgba(255, 255, 255, 0.48)',
+                    margin: '0 0 22px 0'
+                }
+            }, 'Fast, hardened corporate site with clean layout'),
+
+            // Price Block (100% Solid Visible)
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '8px',
+                    marginBottom: '26px',
+                    position: 'relative',
+                    zIndex: 2
+                }
             },
+                React.createElement('span', {
+                    style: {
+                        fontSize: '3rem',
+                        fontWeight: '900',
+                        color: '#ffffff',
+                        letterSpacing: '-1.5px',
+                        lineHeight: '1',
+                        display: 'inline-block'
+                    }
+                }, '35K'),
+                React.createElement('span', {
+                    style: {
+                        color: 'rgba(255, 255, 255, 0.52)',
+                        fontSize: '0.88rem',
+                        fontWeight: '600',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px'
+                    }
+                }, 'PKR / total')
+            ),
 
-                // 📦 1st Card: Basic WordPress Plan
-                React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }
-                },
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 10px 0' } }, 'Basic WordPress Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '35K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(255,255,255,0.1)', marginBottom: '25px' } }),
+            // Gradient Divider
+            React.createElement('div', {
+                style: {
+                    width: '100%',
+                    height: '1px',
+                    background: 'linear-gradient(90deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02))',
+                    marginBottom: '26px'
+                }
+            }),
 
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Bespoke corporate layout mapping with clean, professional theme structuring.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Essential core theme configuration tuned for fast, reliable page loading.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Primary security plugin tuning to block common WordPress vulnerabilities.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Mobile-responsive layout rendering across all screen sizes.')
-                        )
-                    ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' },
-                        onClick: toContactForm('Basic WordPress Plan', '35K PKR')
-                    }, 'Select Basic Plan')
+            // Features List
+            React.createElement('ul', {
+                style: {
+                    listStyle: 'none',
+                    padding: '0',
+                    margin: '0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px'
+                }
+            },
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.14)', border: '1px solid rgba(255, 0, 128, 0.35)', color: '#ff4da6', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Bespoke corporate layout mapping with clean, professional theme structuring.'
                 ),
-
-                // 📦 2nd Card: Standard WordPress Plan (Highlighted Center)
-                React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(255, 0, 128, 0.03)', border: '1px solid #ff0080', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 10px 30px rgba(255, 0, 128, 0.05)', position: 'relative' }
-                },
-                    React.createElement('div', { style: { position: 'absolute', top: '-15px', right: '25px', background: '#ff0080', color: '#fff', fontSize: '0.8rem', fontWeight: '700', padding: '4px 12px', borderRadius: '20px', textTransform: 'uppercase' } }, 'Best Value'),
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: '#ff0080', margin: '0 0 10px 0', fontWeight: '700' } }, 'Standard WordPress Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '75K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(255,0,128,0.2)', marginBottom: '25px' } }),
-
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Complete commercial business portal with multi-page dynamic structuring.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Advanced structural speed-cache controls for optimized load performance.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Multi-tier CRM contact routing integrated with lead capture forms.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Custom plugin integrations tailored to your business workflow.')
-                        )
-                    ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '700', background: '#ff0080', color: '#fff', border: 'none' },
-                        onClick: toContactForm('Standard WordPress Plan', '75K PKR')
-                    }, 'Select Standard Plan')
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.14)', border: '1px solid rgba(255, 0, 128, 0.35)', color: '#ff4da6', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Essential core theme configuration tuned for fast, reliable page loading.'
                 ),
-
-                // 📦 3rd Card: Premium WordPress Plan
-                React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }
-                },
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 10px 0' } }, 'Premium WordPress Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '150K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(255,255,255,0.1)', marginBottom: '25px' } }),
-
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Enterprise WooCommerce integration for full-scale e-commerce operations.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Headless content delivery tuning for maximum flexibility and speed.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Bespoke block modifier optimization with custom Gutenberg components.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Priority dedicated support with ongoing maintenance and updates.')
-                        )
-                    ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' },
-                        onClick: toContactForm('Premium WordPress Plan', '150K PKR')
-                    }, 'Select Premium Plan')
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.14)', border: '1px solid rgba(255, 0, 128, 0.35)', color: '#ff4da6', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Primary security plugin tuning to block common WordPress vulnerabilities.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.14)', border: '1px solid rgba(255, 0, 128, 0.35)', color: '#ff4da6', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Mobile-responsive layout rendering across all screen sizes.'
                 )
+            )
+        ),
+        React.createElement('button', {
+            className: 'card-btn',
+            onMouseEnter: (e) => {
+                e.currentTarget.style.background = 'rgba(255, 0, 128, 0.14)';
+                e.currentTarget.style.borderColor = 'rgba(255, 0, 128, 0.45)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.16)';
+            },
+            style: {
+                marginTop: '38px',
+                width: '100%',
+                padding: '15px 20px',
+                borderRadius: '14px',
+                cursor: 'pointer',
+                fontWeight: '700',
+                fontSize: '0.95rem',
+                letterSpacing: '0.3px',
+                background: 'rgba(255, 255, 255, 0.06)',
+                color: '#ffffff',
+                border: '1px solid rgba(255, 255, 255, 0.16)',
+                transition: 'all 0.25s ease'
+            },
+            onClick: toContactForm('Basic WordPress Plan', '35K PKR')
+        }, 'Select Basic Plan →')
+    ),
 
-            ), // <-- Grid Container Ends Here
+    // 📦 2nd Card: Standard WordPress Plan (Flagship Hyper-Magenta Centerpiece)
+    React.createElement('div', {
+        onMouseEnter: (e) => {
+            e.currentTarget.style.transform = 'translateY(-10px)';
+            e.currentTarget.style.boxShadow = '0 32px 75px rgba(255, 0, 128, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3)';
+        },
+        onMouseLeave: (e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = '0 25px 60px rgba(255, 0, 128, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22)';
+        },
+        style: {
+            flex: '1 1 320px',
+            maxWidth: '380px',
+            background: 'radial-gradient(circle at top right, rgba(255, 0, 128, 0.22), transparent 52%), linear-gradient(170deg, rgba(36, 14, 34, 0.94) 0%, rgba(12, 8, 18, 0.98) 100%)',
+            backdropFilter: 'blur(24px)',
+            WebkitBackdropFilter: 'blur(24px)',
+            border: '1.5px solid rgba(255, 0, 128, 0.78)',
+            borderRadius: '24px',
+            padding: '44px 30px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            boxShadow: '0 25px 60px rgba(255, 0, 128, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22)',
+            position: 'relative',
+            transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+    },
+        // Glowing Popular Pill Badge
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: '-15px',
+                right: '24px',
+                background: 'linear-gradient(90deg, #ff0080 0%, #ff4da6 100%)',
+                color: '#ffffff',
+                fontSize: '0.73rem',
+                fontWeight: '900',
+                letterSpacing: '1.3px',
+                padding: '6px 16px',
+                borderRadius: '30px',
+                textTransform: 'uppercase',
+                boxShadow: '0 8px 25px rgba(255, 0, 128, 0.5)'
+            }
+        }, '★ Best Value'),
+
+        React.createElement('div', null,
+            // Tier Pill
+            React.createElement('div', {
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '5px 12px',
+                    borderRadius: '20px',
+                    background: 'rgba(255, 0, 128, 0.14)',
+                    border: '1px solid rgba(255, 0, 128, 0.42)',
+                    fontSize: '0.7rem',
+                    fontWeight: '800',
+                    letterSpacing: '1.5px',
+                    textTransform: 'uppercase',
+                    color: '#ff66b3',
+                    marginBottom: '16px'
+                }
+            }, '⚡ Commercial Growth'),
+            React.createElement('h3', {
+                style: {
+                    fontSize: '1.55rem',
+                    color: '#ffffff',
+                    margin: '0 0 6px 0',
+                    fontWeight: '800',
+                    letterSpacing: '-0.4px'
+                }
+            }, 'Standard WordPress Plan'),
+            React.createElement('p', {
+                style: {
+                    fontSize: '0.85rem',
+                    color: 'rgba(255, 192, 224, 0.75)',
+                    margin: '0 0 22px 0'
+                }
+            }, 'Dynamic multi-page portal with CRM lead routing'),
+
+            // Price Block (100% Solid Visible + Subtle Magenta Aura)
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '8px',
+                    marginBottom: '26px',
+                    position: 'relative',
+                    zIndex: 2
+                }
+            },
+                React.createElement('span', {
+                    style: {
+                        fontSize: '3.15rem',
+                        fontWeight: '900',
+                        color: '#ffffff',
+                        textShadow: '0 0 24px rgba(255, 0, 128, 0.5)',
+                        letterSpacing: '-1.5px',
+                        lineHeight: '1',
+                        display: 'inline-block'
+                    }
+                }, '75K'),
+                React.createElement('span', {
+                    style: {
+                        color: 'rgba(255, 255, 255, 0.62)',
+                        fontSize: '0.88rem',
+                        fontWeight: '600',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px'
+                    }
+                }, 'PKR / total')
+            ),
+
+            // Gradient Divider
+            React.createElement('div', {
+                style: {
+                    width: '100%',
+                    height: '1px',
+                    background: 'linear-gradient(90deg, rgba(255, 0, 128, 0.55), rgba(255, 0, 128, 0.05))',
+                    marginBottom: '26px'
+                }
+            }),
+
+            // Features List
+            React.createElement('ul', {
+                style: {
+                    listStyle: 'none',
+                    padding: '0',
+                    margin: '0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px'
+                }
+            },
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.22)', border: '1px solid #ff4da6', color: '#ff80bf', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(255, 0, 128, 0.35)' } }, '✓'),
+                    'Complete commercial business portal with multi-page dynamic structuring.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.22)', border: '1px solid #ff4da6', color: '#ff80bf', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(255, 0, 128, 0.35)' } }, '✓'),
+                    'Advanced structural speed-cache controls for optimized load performance.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.22)', border: '1px solid #ff4da6', color: '#ff80bf', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(255, 0, 128, 0.35)' } }, '✓'),
+                    'Multi-tier CRM contact routing integrated with lead capture forms.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.22)', border: '1px solid #ff4da6', color: '#ff80bf', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(255, 0, 128, 0.35)' } }, '✓'),
+                    'Custom plugin integrations tailored to your business workflow.'
+                )
+            )
+        ),
+        React.createElement('button', {
+            className: 'card-btn',
+            onMouseEnter: (e) => {
+                e.currentTarget.style.filter = 'brightness(1.12)';
+                e.currentTarget.style.boxShadow = '0 14px 35px rgba(255, 0, 128, 0.5)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.filter = 'brightness(1)';
+                e.currentTarget.style.boxShadow = '0 10px 25px rgba(255, 0, 128, 0.38)';
+            },
+            style: {
+                marginTop: '38px',
+                width: '100%',
+                padding: '16px 20px',
+                borderRadius: '14px',
+                cursor: 'pointer',
+                fontWeight: '800',
+                fontSize: '0.96rem',
+                letterSpacing: '0.3px',
+                background: 'linear-gradient(90deg, #ff0080 0%, #ff4da6 100%)',
+                color: '#ffffff',
+                border: 'none',
+                boxShadow: '0 10px 25px rgba(255, 0, 128, 0.38)',
+                transition: 'all 0.25s ease'
+            },
+            onClick: toContactForm('Standard WordPress Plan', '75K PKR')
+        }, 'Select Standard Plan →')
+    ),
+
+    // 📦 3rd Card: Premium WordPress Plan (Executive Electric-Cyan & Violet Luxe)
+    React.createElement('div', {
+        onMouseEnter: (e) => {
+            e.currentTarget.style.transform = 'translateY(-8px)';
+            e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.72)';
+            e.currentTarget.style.boxShadow = '0 28px 65px rgba(0, 242, 254, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2)';
+        },
+        onMouseLeave: (e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.38)';
+            e.currentTarget.style.boxShadow = '0 20px 50px rgba(0, 242, 254, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.14)';
+        },
+        style: {
+            flex: '1 1 320px',
+            maxWidth: '380px',
+            background: 'radial-gradient(circle at top right, rgba(0, 242, 254, 0.15), transparent 48%), linear-gradient(170deg, rgba(12, 26, 38, 0.92) 0%, rgba(8, 12, 20, 0.98) 100%)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
+            border: '1px solid rgba(0, 242, 254, 0.38)',
+            borderRadius: '24px',
+            padding: '42px 30px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            boxShadow: '0 20px 50px rgba(0, 242, 254, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+            position: 'relative',
+            overflow: 'hidden',
+            transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+    },
+        // Top Cyan Light Beam
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: 0,
+                left: '12%',
+                right: '12%',
+                height: '2px',
+                background: 'linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.85), transparent)'
+            }
+        }),
+        React.createElement('div', null,
+            // Tier Pill
+            React.createElement('div', {
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '5px 12px',
+                    borderRadius: '20px',
+                    background: 'rgba(0, 242, 254, 0.12)',
+                    border: '1px solid rgba(0, 242, 254, 0.35)',
+                    fontSize: '0.7rem',
+                    fontWeight: '800',
+                    letterSpacing: '1.5px',
+                    textTransform: 'uppercase',
+                    color: '#00f2fe',
+                    marginBottom: '16px'
+                }
+            }, '◆ Enterprise Commerce'),
+            React.createElement('h3', {
+                style: {
+                    fontSize: '1.5rem',
+                    color: '#ffffff',
+                    margin: '0 0 6px 0',
+                    fontWeight: '800',
+                    letterSpacing: '-0.4px'
+                }
+            }, 'Premium WordPress Plan'),
+            React.createElement('p', {
+                style: {
+                    fontSize: '0.85rem',
+                    color: 'rgba(165, 243, 252, 0.65)',
+                    margin: '0 0 22px 0'
+                }
+            }, 'Full WooCommerce, headless delivery & custom Gutenberg'),
+
+            // Price Block (100% Solid Visible + Subtle Cyan Aura)
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '8px',
+                    marginBottom: '26px',
+                    position: 'relative',
+                    zIndex: 2
+                }
+            },
+                React.createElement('span', {
+                    style: {
+                        fontSize: '3rem',
+                        fontWeight: '900',
+                        color: '#ffffff',
+                        textShadow: '0 0 24px rgba(0, 242, 254, 0.45)',
+                        letterSpacing: '-1.5px',
+                        lineHeight: '1',
+                        display: 'inline-block'
+                    }
+                }, '150K'),
+                React.createElement('span', {
+                    style: {
+                        color: 'rgba(255, 255, 255, 0.55)',
+                        fontSize: '0.88rem',
+                        fontWeight: '600',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px'
+                    }
+                }, 'PKR / total')
+            ),
+
+            // Gradient Divider
+            React.createElement('div', {
+                style: {
+                    width: '100%',
+                    height: '1px',
+                    background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.45), rgba(0, 242, 254, 0.03))',
+                    marginBottom: '26px'
+                }
+            }),
+
+            // Features List
+            React.createElement('ul', {
+                style: {
+                    listStyle: 'none',
+                    padding: '0',
+                    margin: '0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px'
+                }
+            },
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.16)', border: '1px solid rgba(0, 242, 254, 0.48)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(0, 242, 254, 0.25)' } }, '✓'),
+                    'Enterprise WooCommerce integration for full-scale e-commerce operations.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.16)', border: '1px solid rgba(0, 242, 254, 0.48)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(0, 242, 254, 0.25)' } }, '✓'),
+                    'Headless content delivery tuning for maximum flexibility and speed.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.16)', border: '1px solid rgba(0, 242, 254, 0.48)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(0, 242, 254, 0.25)' } }, '✓'),
+                    'Bespoke block modifier optimization with custom Gutenberg components.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.16)', border: '1px solid rgba(0, 242, 254, 0.48)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(0, 242, 254, 0.25)' } }, '✓'),
+                    'Priority dedicated support with ongoing maintenance and updates.'
+                )
+            )
+        ),
+        React.createElement('button', {
+            className: 'card-btn',
+            onMouseEnter: (e) => {
+                e.currentTarget.style.background = 'linear-gradient(135deg, rgba(0, 242, 254, 0.36) 0%, rgba(79, 172, 254, 0.38) 100%)';
+                e.currentTarget.style.borderColor = '#00f2fe';
+                e.currentTarget.style.boxShadow = '0 12px 30px rgba(0, 242, 254, 0.35)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.background = 'linear-gradient(135deg, rgba(0, 242, 254, 0.2) 0%, rgba(79, 172, 254, 0.22) 100%)';
+                e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.55)';
+                e.currentTarget.style.boxShadow = '0 8px 22px rgba(0, 242, 254, 0.16)';
+            },
+            style: {
+                marginTop: '38px',
+                width: '100%',
+                padding: '15px 20px',
+                borderRadius: '14px',
+                cursor: 'pointer',
+                fontWeight: '700',
+                fontSize: '0.95rem',
+                letterSpacing: '0.3px',
+                background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.2) 0%, rgba(79, 172, 254, 0.22) 100%)',
+                color: '#ffffff',
+                border: '1px solid rgba(0, 242, 254, 0.55)',
+                boxShadow: '0 8px 22px rgba(0, 242, 254, 0.16)',
+                transition: 'all 0.25s ease'
+            },
+            onClick: toContactForm('Premium WordPress Plan', '150K PKR')
+        }, 'Select Premium Plan →')
+    )
+), // <-- Grid Container Ends Here
 
             // ✨ UPGRADED SECTION: Comprehensive Plan Breakdown & Strategy
             React.createElement('div', {
@@ -4414,92 +6191,555 @@ const QuickKitApp = () => {
 
             // Grid Container
             React.createElement('div', {
-                style: { display: 'flex', flexWrap: 'wrap', gap: '30px', justifyContent: 'center', alignItems: 'stretch' }
+    style: {
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: '32px',
+        justifyContent: 'center',
+        alignItems: 'stretch',
+        padding: '35px 0',
+        position: 'relative'
+    }
+},
+
+    // 📦 1st Card: Basic SEO Plan (Obsidian Titanium Glass)
+    React.createElement('div', {
+        onMouseEnter: (e) => {
+            e.currentTarget.style.transform = 'translateY(-8px)';
+            e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.38)';
+            e.currentTarget.style.boxShadow = '0 28px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(0, 242, 254, 0.08)';
+        },
+        onMouseLeave: (e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            e.currentTarget.style.boxShadow = '0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12)';
+        },
+        style: {
+            flex: '1 1 320px',
+            maxWidth: '380px',
+            background: 'radial-gradient(circle at top right, rgba(0, 242, 254, 0.07), transparent 45%), linear-gradient(170deg, rgba(22, 27, 38, 0.88) 0%, rgba(10, 13, 20, 0.96) 100%)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            borderRadius: '24px',
+            padding: '42px 30px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            boxShadow: '0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+            position: 'relative',
+            overflow: 'hidden',
+            transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+    },
+        // Top Light Beam
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: 0,
+                left: '12%',
+                right: '12%',
+                height: '2px',
+                background: 'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent)'
+            }
+        }),
+        React.createElement('div', null,
+            // Tier Pill
+            React.createElement('div', {
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '5px 12px',
+                    borderRadius: '20px',
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    fontSize: '0.7rem',
+                    fontWeight: '700',
+                    letterSpacing: '1.5px',
+                    textTransform: 'uppercase',
+                    color: 'rgba(255, 255, 255, 0.65)',
+                    marginBottom: '16px'
+                }
+            }, '● Search Foundation'),
+            React.createElement('h3', {
+                style: {
+                    fontSize: '1.5rem',
+                    color: '#ffffff',
+                    margin: '0 0 6px 0',
+                    fontWeight: '800',
+                    letterSpacing: '-0.4px'
+                }
+            }, 'Basic SEO Plan'),
+            React.createElement('p', {
+                style: {
+                    fontSize: '0.85rem',
+                    color: 'rgba(255, 255, 255, 0.48)',
+                    margin: '0 0 22px 0'
+                }
+            }, 'On-page indexing & Search Console launch setup'),
+
+            // Price Block (100% Solid High-Contrast Visible)
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '8px',
+                    marginBottom: '26px',
+                    position: 'relative',
+                    zIndex: 2
+                }
             },
+                React.createElement('span', {
+                    style: {
+                        fontSize: '3rem',
+                        fontWeight: '900',
+                        color: '#ffffff',
+                        letterSpacing: '-1.5px',
+                        lineHeight: '1',
+                        display: 'inline-block'
+                    }
+                }, '15K'),
+                React.createElement('span', {
+                    style: {
+                        color: 'rgba(255, 255, 255, 0.52)',
+                        fontSize: '0.88rem',
+                        fontWeight: '600',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px'
+                    }
+                }, 'PKR / total')
+            ),
 
-                // 📦 1st Card: Basic SEO Plan
-                React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }
-                },
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 10px 0' } }, 'Basic SEO Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '15K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(255,255,255,0.1)', marginBottom: '25px' } }),
+            // Gradient Divider
+            React.createElement('div', {
+                style: {
+                    width: '100%',
+                    height: '1px',
+                    background: 'linear-gradient(90deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02))',
+                    marginBottom: '26px'
+                }
+            }),
 
-                        // Features List
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Comprehensive On-Page SEO optimization for primary landing routes.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Targeted niche keyword research to index core business search phrases.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Precise Meta Title & Meta Description tag structuring for ranking smoothness.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Google Search Console setup and verification mapping.')
-                        )
-                    ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' },
-                        onClick: toContactForm('Basic SEO Plan', '15K PKR')
-                    }, 'Select Basic Plan')
+            // Features List
+            React.createElement('ul', {
+                style: {
+                    listStyle: 'none',
+                    padding: '0',
+                    margin: '0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px'
+                }
+            },
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.14)', border: '1px solid rgba(0, 242, 254, 0.35)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Comprehensive On-Page SEO optimization for primary landing routes.'
                 ),
-
-                // 📦 2nd Card: Standard SEO Plan (Highlighted Center)
-                React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(0, 242, 254, 0.03)', border: '1px solid #00f2fe', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 10px 30px rgba(0, 242, 254, 0.05)', position: 'relative' }
-                },
-                    React.createElement('div', { style: { position: 'absolute', top: '-15px', right: '25px', background: '#00f2fe', color: '#000', fontSize: '0.8rem', fontWeight: '700', padding: '4px 12px', borderRadius: '20px', textTransform: 'uppercase' } }, 'Best Value'),
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: '#00f2fe', margin: '0 0 10px 0', fontWeight: '700' } }, 'Standard SEO Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '30K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(0, 242, 254, 0.2)', marginBottom: '25px' } }),
-
-                        // Features List
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Full On-Page optimization + high-intent Off-Page growth networks.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Strategic high-authority backlink profiling and outreach building.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Competitor ranking audits coupled with advanced keyword expansion plans.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '✓'), 'Transparent monthly processing reports tracking performance & search positions.')
-                        )
-                    ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '700', background: '#00f2fe', color: '#000', border: 'none' },
-                        onClick: toContactForm('Standard SEO Plan', '30K PKR')
-                    }, 'Select Standard Plan')
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.14)', border: '1px solid rgba(0, 242, 254, 0.35)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Targeted niche keyword research to index core business search phrases.'
                 ),
-
-                // 📦 3rd Card: Premium SEO Plan
-                React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }
-                },
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 10px 0' } }, 'Premium SEO Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '50K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(255,255,255,0.1)', marginBottom: '25px' } }),
-
-                        // Features List
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Advanced Core Web Vitals audit and script-level runtime speed optimization.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Intricate Technical SEO configuration (Sitemap, Schema markup, Robots architecture).'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Deep-dive programmatic competitor gap analysis and keyword conquesting.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Elite dedicated technical support + precision automated rank indexing setup.')
-                        )
-                    ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' },
-                        onClick: toContactForm('Premium SEO Plan', '50K PKR')
-                    }, 'Select Premium Plan')
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.14)', border: '1px solid rgba(0, 242, 254, 0.35)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Precise Meta Title & Meta Description tag structuring for ranking smoothness.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.14)', border: '1px solid rgba(0, 242, 254, 0.35)', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Google Search Console setup and verification mapping.'
                 )
+            )
+        ),
+        React.createElement('button', {
+            className: 'card-btn',
+            onMouseEnter: (e) => {
+                e.currentTarget.style.background = 'rgba(0, 242, 254, 0.14)';
+                e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.45)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.16)';
+            },
+            style: {
+                marginTop: '38px',
+                width: '100%',
+                padding: '15px 20px',
+                borderRadius: '14px',
+                cursor: 'pointer',
+                fontWeight: '700',
+                fontSize: '0.95rem',
+                letterSpacing: '0.3px',
+                background: 'rgba(255, 255, 255, 0.06)',
+                color: '#ffffff',
+                border: '1px solid rgba(255, 255, 255, 0.16)',
+                transition: 'all 0.25s ease'
+            },
+            onClick: toContactForm('Basic SEO Plan', '15K PKR')
+        }, 'Select Basic Plan →')
+    ),
 
-            ), // <-- Grid Container Ends Here
+    // 📦 2nd Card: Standard SEO Plan (Flagship Hyper-Cyan Centerpiece)
+    React.createElement('div', {
+        onMouseEnter: (e) => {
+            e.currentTarget.style.transform = 'translateY(-10px)';
+            e.currentTarget.style.boxShadow = '0 32px 75px rgba(0, 242, 254, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3)';
+        },
+        onMouseLeave: (e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = '0 25px 60px rgba(0, 242, 254, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22)';
+        },
+        style: {
+            flex: '1 1 320px',
+            maxWidth: '380px',
+            background: 'radial-gradient(circle at top right, rgba(0, 242, 254, 0.22), transparent 52%), linear-gradient(170deg, rgba(12, 30, 52, 0.94) 0%, rgba(8, 13, 24, 0.98) 100%)',
+            backdropFilter: 'blur(24px)',
+            WebkitBackdropFilter: 'blur(24px)',
+            border: '1.5px solid rgba(0, 242, 254, 0.78)',
+            borderRadius: '24px',
+            padding: '44px 30px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            boxShadow: '0 25px 60px rgba(0, 242, 254, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22)',
+            position: 'relative',
+            transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+    },
+        // Glowing Popular Pill Badge
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: '-15px',
+                right: '24px',
+                background: 'linear-gradient(90deg, #00f2fe 0%, #4facfe 100%)',
+                color: '#030712',
+                fontSize: '0.73rem',
+                fontWeight: '900',
+                letterSpacing: '1.3px',
+                padding: '6px 16px',
+                borderRadius: '30px',
+                textTransform: 'uppercase',
+                boxShadow: '0 8px 25px rgba(0, 242, 254, 0.5)'
+            }
+        }, '★ Best Value'),
+
+        React.createElement('div', null,
+            // Tier Pill
+            React.createElement('div', {
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '5px 12px',
+                    borderRadius: '20px',
+                    background: 'rgba(0, 242, 254, 0.14)',
+                    border: '1px solid rgba(0, 242, 254, 0.4)',
+                    fontSize: '0.7rem',
+                    fontWeight: '800',
+                    letterSpacing: '1.5px',
+                    textTransform: 'uppercase',
+                    color: '#00f2fe',
+                    marginBottom: '16px'
+                }
+            }, '⚡ Growth Engine'),
+            React.createElement('h3', {
+                style: {
+                    fontSize: '1.55rem',
+                    color: '#ffffff',
+                    margin: '0 0 6px 0',
+                    fontWeight: '800',
+                    letterSpacing: '-0.4px'
+                }
+            }, 'Standard SEO Plan'),
+            React.createElement('p', {
+                style: {
+                    fontSize: '0.85rem',
+                    color: 'rgba(186, 230, 253, 0.75)',
+                    margin: '0 0 22px 0'
+                }
+            }, 'Authority backlinks & competitive search dominance'),
+
+            // Price Block (100% Solid Visible + Subtle Cyan Aura)
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '8px',
+                    marginBottom: '26px',
+                    position: 'relative',
+                    zIndex: 2
+                }
+            },
+                React.createElement('span', {
+                    style: {
+                        fontSize: '3.15rem',
+                        fontWeight: '900',
+                        color: '#ffffff',
+                        textShadow: '0 0 24px rgba(0, 242, 254, 0.45)',
+                        letterSpacing: '-1.5px',
+                        lineHeight: '1',
+                        display: 'inline-block'
+                    }
+                }, '30K'),
+                React.createElement('span', {
+                    style: {
+                        color: 'rgba(255, 255, 255, 0.62)',
+                        fontSize: '0.88rem',
+                        fontWeight: '600',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px'
+                    }
+                }, 'PKR / total')
+            ),
+
+            // Gradient Divider
+            React.createElement('div', {
+                style: {
+                    width: '100%',
+                    height: '1px',
+                    background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.55), rgba(79, 172, 254, 0.05))',
+                    marginBottom: '26px'
+                }
+            }),
+
+            // Features List
+            React.createElement('ul', {
+                style: {
+                    listStyle: 'none',
+                    padding: '0',
+                    margin: '0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px'
+                }
+            },
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.22)', border: '1px solid #00f2fe', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(0, 242, 254, 0.35)' } }, '✓'),
+                    'Full On-Page optimization + high-intent Off-Page growth networks.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.22)', border: '1px solid #00f2fe', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(0, 242, 254, 0.35)' } }, '✓'),
+                    'Strategic high-authority backlink profiling and outreach building.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.22)', border: '1px solid #00f2fe', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(0, 242, 254, 0.35)' } }, '✓'),
+                    'Competitor ranking audits coupled with advanced keyword expansion plans.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.22)', border: '1px solid #00f2fe', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(0, 242, 254, 0.35)' } }, '✓'),
+                    'Transparent monthly processing reports tracking performance & search positions.'
+                )
+            )
+        ),
+        React.createElement('button', {
+            className: 'card-btn',
+            onMouseEnter: (e) => {
+                e.currentTarget.style.filter = 'brightness(1.12)';
+                e.currentTarget.style.boxShadow = '0 14px 35px rgba(0, 242, 254, 0.5)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.filter = 'brightness(1)';
+                e.currentTarget.style.boxShadow = '0 10px 25px rgba(0, 242, 254, 0.38)';
+            },
+            style: {
+                marginTop: '38px',
+                width: '100%',
+                padding: '16px 20px',
+                borderRadius: '14px',
+                cursor: 'pointer',
+                fontWeight: '800',
+                fontSize: '0.96rem',
+                letterSpacing: '0.3px',
+                background: 'linear-gradient(90deg, #00f2fe 0%, #4facfe 100%)',
+                color: '#030712',
+                border: 'none',
+                boxShadow: '0 10px 25px rgba(0, 242, 254, 0.38)',
+                transition: 'all 0.25s ease'
+            },
+            onClick: toContactForm('Standard SEO Plan', '30K PKR')
+        }, 'Select Standard Plan →')
+    ),
+
+    // 📦 3rd Card: Premium SEO Plan (Executive Crimson-Violet Luxe)
+    React.createElement('div', {
+        onMouseEnter: (e) => {
+            e.currentTarget.style.transform = 'translateY(-8px)';
+            e.currentTarget.style.borderColor = 'rgba(255, 0, 128, 0.75)';
+            e.currentTarget.style.boxShadow = '0 28px 65px rgba(255, 0, 128, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2)';
+        },
+        onMouseLeave: (e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.borderColor = 'rgba(255, 0, 128, 0.4)';
+            e.currentTarget.style.boxShadow = '0 20px 50px rgba(255, 0, 128, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14)';
+        },
+        style: {
+            flex: '1 1 320px',
+            maxWidth: '380px',
+            background: 'radial-gradient(circle at top right, rgba(255, 0, 128, 0.16), transparent 48%), linear-gradient(170deg, rgba(26, 14, 34, 0.92) 0%, rgba(10, 10, 18, 0.98) 100%)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
+            border: '1px solid rgba(255, 0, 128, 0.4)',
+            borderRadius: '24px',
+            padding: '42px 30px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            boxShadow: '0 20px 50px rgba(255, 0, 128, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+            position: 'relative',
+            overflow: 'hidden',
+            transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+    },
+        // Top Magenta Light Beam
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: 0,
+                left: '12%',
+                right: '12%',
+                height: '2px',
+                background: 'linear-gradient(90deg, transparent, rgba(255, 0, 128, 0.85), transparent)'
+            }
+        }),
+        React.createElement('div', null,
+            // Tier Pill
+            React.createElement('div', {
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '5px 12px',
+                    borderRadius: '20px',
+                    background: 'rgba(255, 0, 128, 0.12)',
+                    border: '1px solid rgba(255, 0, 128, 0.35)',
+                    fontSize: '0.7rem',
+                    fontWeight: '800',
+                    letterSpacing: '1.5px',
+                    textTransform: 'uppercase',
+                    color: '#ff66b3',
+                    marginBottom: '16px'
+                }
+            }, '◆ Technical Mastery'),
+            React.createElement('h3', {
+                style: {
+                    fontSize: '1.5rem',
+                    color: '#ffffff',
+                    margin: '0 0 6px 0',
+                    fontWeight: '800',
+                    letterSpacing: '-0.4px'
+                }
+            }, 'Premium SEO Plan'),
+            React.createElement('p', {
+                style: {
+                    fontSize: '0.85rem',
+                    color: 'rgba(255, 192, 224, 0.65)',
+                    margin: '0 0 22px 0'
+                }
+            }, 'Core Web Vitals speed, Schema & competitor conquest'),
+
+            // Price Block (100% Solid Visible + Subtle Magenta Glow)
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '8px',
+                    marginBottom: '26px',
+                    position: 'relative',
+                    zIndex: 2
+                }
+            },
+                React.createElement('span', {
+                    style: {
+                        fontSize: '3rem',
+                        fontWeight: '900',
+                        color: '#ffffff',
+                        textShadow: '0 0 24px rgba(255, 0, 128, 0.45)',
+                        letterSpacing: '-1.5px',
+                        lineHeight: '1',
+                        display: 'inline-block'
+                    }
+                }, '50K'),
+                React.createElement('span', {
+                    style: {
+                        color: 'rgba(255, 255, 255, 0.55)',
+                        fontSize: '0.88rem',
+                        fontWeight: '600',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px'
+                    }
+                }, 'PKR / total')
+            ),
+
+            // Gradient Divider
+            React.createElement('div', {
+                style: {
+                    width: '100%',
+                    height: '1px',
+                    background: 'linear-gradient(90deg, rgba(255, 0, 128, 0.45), rgba(255, 0, 128, 0.03))',
+                    marginBottom: '26px'
+                }
+            }),
+
+            // Features List
+            React.createElement('ul', {
+                style: {
+                    listStyle: 'none',
+                    padding: '0',
+                    margin: '0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px'
+                }
+            },
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.18)', border: '1px solid rgba(255, 0, 128, 0.5)', color: '#ff66b3', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(255, 0, 128, 0.25)' } }, '✓'),
+                    'Advanced Core Web Vitals audit and script-level runtime speed optimization.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.18)', border: '1px solid rgba(255, 0, 128, 0.5)', color: '#ff66b3', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(255, 0, 128, 0.25)' } }, '✓'),
+                    'Intricate Technical SEO configuration (Sitemap, Schema markup, Robots architecture).'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.18)', border: '1px solid rgba(255, 0, 128, 0.5)', color: '#ff66b3', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(255, 0, 128, 0.25)' } }, '✓'),
+                    'Deep-dive programmatic competitor gap analysis and keyword conquesting.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.18)', border: '1px solid rgba(255, 0, 128, 0.5)', color: '#ff66b3', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(255, 0, 128, 0.25)' } }, '✓'),
+                    'Elite dedicated technical support + precision automated rank indexing setup.'
+                )
+            )
+        ),
+        React.createElement('button', {
+            className: 'card-btn',
+            onMouseEnter: (e) => {
+                e.currentTarget.style.background = 'linear-gradient(135deg, rgba(255, 0, 128, 0.42) 0%, rgba(121, 40, 202, 0.45) 100%)';
+                e.currentTarget.style.borderColor = '#ff4da6';
+                e.currentTarget.style.boxShadow = '0 12px 30px rgba(255, 0, 128, 0.35)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.background = 'linear-gradient(135deg, rgba(255, 0, 128, 0.24) 0%, rgba(121, 40, 202, 0.28) 100%)';
+                e.currentTarget.style.borderColor = 'rgba(255, 0, 128, 0.6)';
+                e.currentTarget.style.boxShadow = '0 8px 22px rgba(255, 0, 128, 0.18)';
+            },
+            style: {
+                marginTop: '38px',
+                width: '100%',
+                padding: '15px 20px',
+                borderRadius: '14px',
+                cursor: 'pointer',
+                fontWeight: '700',
+                fontSize: '0.95rem',
+                letterSpacing: '0.3px',
+                background: 'linear-gradient(135deg, rgba(255, 0, 128, 0.24) 0%, rgba(121, 40, 202, 0.28) 100%)',
+                color: '#ffffff',
+                border: '1px solid rgba(255, 0, 128, 0.6)',
+                boxShadow: '0 8px 22px rgba(255, 0, 128, 0.18)',
+                transition: 'all 0.25s ease'
+            },
+            onClick: toContactForm('Premium SEO Plan', '50K PKR')
+        }, 'Select Premium Plan →')
+    )
+), // <-- Grid Container Ends Here
 
             // ✨ UPGRADED SECTION: Comprehensive Plan Breakdown & Strategy
             React.createElement('div', {
@@ -4716,93 +6956,556 @@ const QuickKitApp = () => {
             }, 'Monetize your website traffic with the right ads package.'),
 
             // Grid Container
+ React.createElement('div', {
+    style: {
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: '32px',
+        justifyContent: 'center',
+        alignItems: 'stretch',
+        padding: '35px 0',
+        position: 'relative'
+    }
+},
+
+    // 📦 1st Card: Basic Ads Plan (Obsidian Titanium Glass)
+    React.createElement('div', {
+        onMouseEnter: (e) => {
+            e.currentTarget.style.transform = 'translateY(-8px)';
+            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.28)';
+            e.currentTarget.style.boxShadow = '0 28px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(79, 172, 254, 0.08)';
+        },
+        onMouseLeave: (e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            e.currentTarget.style.boxShadow = '0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12)';
+        },
+        style: {
+            flex: '1 1 320px',
+            maxWidth: '380px',
+            background: 'radial-gradient(circle at top right, rgba(79, 172, 254, 0.07), transparent 45%), linear-gradient(170deg, rgba(22, 27, 38, 0.88) 0%, rgba(10, 13, 20, 0.96) 100%)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            borderRadius: '24px',
+            padding: '42px 30px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            boxShadow: '0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+            position: 'relative',
+            overflow: 'hidden',
+            transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+    },
+        // Top Light Beam
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: 0,
+                left: '12%',
+                right: '12%',
+                height: '2px',
+                background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)'
+            }
+        }),
+        React.createElement('div', null,
+            // Tier Pill
             React.createElement('div', {
-                style: { display: 'flex', flexWrap: 'wrap', gap: '30px', justifyContent: 'center', alignItems: 'stretch' }
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '5px 12px',
+                    borderRadius: '20px',
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    fontSize: '0.7rem',
+                    fontWeight: '700',
+                    letterSpacing: '1.5px',
+                    textTransform: 'uppercase',
+                    color: 'rgba(255, 255, 255, 0.65)',
+                    marginBottom: '16px'
+                }
+            }, '● Starter Tier'),
+            React.createElement('h3', {
+                style: {
+                    fontSize: '1.5rem',
+                    color: '#ffffff',
+                    margin: '0 0 6px 0',
+                    fontWeight: '800',
+                    letterSpacing: '-0.4px'
+                }
+            }, 'Basic Ads Plan'),
+            React.createElement('p', {
+                style: {
+                    fontSize: '0.85rem',
+                    color: 'rgba(255, 255, 255, 0.48)',
+                    margin: '0 0 22px 0'
+                }
+            }, 'Clean AdSense foundation for new & growing sites'),
+
+            // Price Block (100% Solid High-Contrast Visible)
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '8px',
+                    marginBottom: '26px',
+                    position: 'relative',
+                    zIndex: 2
+                }
             },
+                React.createElement('span', {
+                    style: {
+                        fontSize: '3rem',
+                        fontWeight: '900',
+                        color: '#ffffff',
+                        letterSpacing: '-1.5px',
+                        lineHeight: '1',
+                        display: 'inline-block'
+                    }
+                }, '10K'),
+                React.createElement('span', {
+                    style: {
+                        color: 'rgba(255, 255, 255, 0.52)',
+                        fontSize: '0.88rem',
+                        fontWeight: '600',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px'
+                    }
+                }, 'PKR / total')
+            ),
 
-                // 📦 1st Card: Basic Ads Plan
-                React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }
-                },
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 10px 0' } }, 'Basic Ads Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '10K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(255,255,255,0.1)', marginBottom: '25px' } }),
+            // Gradient Divider
+            React.createElement('div', {
+                style: {
+                    width: '100%',
+                    height: '1px',
+                    background: 'linear-gradient(90deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02))',
+                    marginBottom: '26px'
+                }
+            }),
 
-                        // Features List
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#4facfe', fontWeight: 'bold' } }, '✓'), 'Standard Google AdSense integration with clean template layout injection.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#4facfe', fontWeight: 'bold' } }, '✓'), 'Baseline ad placement setups avoiding UI layout shift issues.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#4facfe', fontWeight: 'bold' } }, '✓'), 'Essential setup for native banner scripts and core text ad nodes.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#4facfe', fontWeight: 'bold' } }, '✓'), 'Safe site policy validation checks to minimize ad serving restrictions.')
-                        )
-                    ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' },
-                        onClick: toContactForm('Basic Ads Plan', '10K PKR')
-                    }, 'Select Basic Plan')
+            // Features List
+            React.createElement('ul', {
+                style: {
+                    listStyle: 'none',
+                    padding: '0',
+                    margin: '0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px'
+                }
+            },
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(79, 172, 254, 0.14)', border: '1px solid rgba(79, 172, 254, 0.35)', color: '#4facfe', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Standard Google AdSense integration with clean template layout injection.'
                 ),
-
-                // 📦 2nd Card: Standard Ads Plan (Highlighted monetization Center)
-                React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(79, 172, 254, 0.03)', border: '1px solid #4facfe', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 10px 30px rgba(79, 172, 254, 0.05)', position: 'relative' }
-                },
-                    // Popular Badge
-                    React.createElement('div', { style: { position: 'absolute', top: '-15px', right: '25px', background: '#4facfe', color: '#000', fontSize: '0.8rem', fontWeight: '700', padding: '4px 12px', borderRadius: '20px', textTransform: 'uppercase' } }, 'Best Value'),
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: '#4facfe', margin: '0 0 10px 0', fontWeight: '700' } }, 'Standard Ads Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '20K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(79, 172, 254, 0.2)', marginBottom: '25px' } }),
-
-                        // Features List
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#4facfe', fontWeight: 'bold' } }, '✓'), 'Multi-network integration mixing Google AdSense with Adsterra networks.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#4facfe', fontWeight: 'bold' } }, '✓'), 'Precision script setup for anti-block handling and premium popunder networks.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#4facfe', fontWeight: 'bold' } }, '✓'), 'Optimized high-CTR placement maps for maximum programmatic revenue yield.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)' } }, React.createElement('span', { style: { color: '#4facfe', fontWeight: 'bold' } }, '✓'), 'Asynchronous script tag tuning to ensure smooth page load metrics.')
-                        )
-                    ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '700', background: '#4facfe', color: '#000', border: 'none' },
-                        onClick: toContactForm('Standard Ads Plan', '20K PKR')
-                    }, 'Select Standard Plan')
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(79, 172, 254, 0.14)', border: '1px solid rgba(79, 172, 254, 0.35)', color: '#4facfe', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Baseline ad placement setups avoiding UI layout shift issues.'
                 ),
-
-                // 📦 3rd Card: Premium Ads Plan
-                React.createElement('div', {
-                    style: { flex: '1 1 320px', maxWidth: '380px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '35px 25px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }
-                },
-                    React.createElement('div', null,
-                        React.createElement('h3', { style: { fontSize: '1.3rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 10px 0' } }, 'Premium Ads Plan'),
-                        React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '25px' } },
-                            React.createElement('span', { style: { fontSize: '2.2rem', fontWeight: '800', color: '#fff' } }, '35K'),
-                            React.createElement('span', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1rem' } }, 'PKR / total')
-                        ),
-                        React.createElement('div', { style: { width: '100%', height: '1px', background: 'rgba(255,255,255,0.1)', marginBottom: '25px' } }),
-
-                        // Features List
-                        React.createElement('ul', { style: { listStyle: 'none', padding: '0', margin: '0', display: 'flex', flexDirection: 'column', gap: '16px' } },
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Full-scale global monetization architecture utilizing advanced Monetag networks.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Live programmatic A/B testing configurations across multi-tier ad tags.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Intricate CPM tier management systems paired with smart link fallback triggers.'),
-                            React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)' } }, React.createElement('span', { style: { color: '#ff0080', fontWeight: 'bold' } }, '✓'), 'Maximum revenue generation loops combined with comprehensive script testing.')
-                        )
-                    ),
-                    React.createElement('button', {
-                        className: 'card-btn',
-                        style: { marginTop: '35px', width: '100%', padding: '14px', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' },
-                        onClick: toContactForm('Premium Ads Plan', '35K PKR')
-                    }, 'Select Premium Plan')
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(79, 172, 254, 0.14)', border: '1px solid rgba(79, 172, 254, 0.35)', color: '#4facfe', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Essential setup for native banner scripts and core text ad nodes.'
                 ),
-            ), // <-- Ye aapke existing Grid Container ka closing bracket hai
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.85)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(79, 172, 254, 0.14)', border: '1px solid rgba(79, 172, 254, 0.35)', color: '#4facfe', fontSize: '0.75rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' } }, '✓'),
+                    'Safe site policy validation checks to minimize ad serving restrictions.'
+                )
+            )
+        ),
+        React.createElement('button', {
+            className: 'card-btn',
+            onMouseEnter: (e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.14)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.35)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.16)';
+            },
+            style: {
+                marginTop: '38px',
+                width: '100%',
+                padding: '15px 20px',
+                borderRadius: '14px',
+                cursor: 'pointer',
+                fontWeight: '700',
+                fontSize: '0.95rem',
+                letterSpacing: '0.3px',
+                background: 'rgba(255, 255, 255, 0.06)',
+                color: '#ffffff',
+                border: '1px solid rgba(255, 255, 255, 0.16)',
+                transition: 'all 0.25s ease'
+            },
+            onClick: toContactForm('Basic Ads Plan', '10K PKR')
+        }, 'Select Basic Plan →')
+    ),
+
+    // 📦 2nd Card: Standard Ads Plan (Flagship Hyper-Cyan Centerpiece)
+    React.createElement('div', {
+        onMouseEnter: (e) => {
+            e.currentTarget.style.transform = 'translateY(-10px)';
+            e.currentTarget.style.boxShadow = '0 32px 75px rgba(79, 172, 254, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3)';
+        },
+        onMouseLeave: (e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = '0 25px 60px rgba(79, 172, 254, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22)';
+        },
+        style: {
+            flex: '1 1 320px',
+            maxWidth: '380px',
+            background: 'radial-gradient(circle at top right, rgba(0, 242, 254, 0.2), transparent 50%), linear-gradient(170deg, rgba(16, 32, 58, 0.94) 0%, rgba(8, 13, 24, 0.98) 100%)',
+            backdropFilter: 'blur(24px)',
+            WebkitBackdropFilter: 'blur(24px)',
+            border: '1.5px solid rgba(79, 172, 254, 0.75)',
+            borderRadius: '24px',
+            padding: '44px 30px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            boxShadow: '0 25px 60px rgba(79, 172, 254, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22)',
+            position: 'relative',
+            transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+    },
+        // Glowing Popular Pill Badge
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: '-15px',
+                right: '24px',
+                background: 'linear-gradient(90deg, #4facfe 0%, #00f2fe 100%)',
+                color: '#030712',
+                fontSize: '0.73rem',
+                fontWeight: '900',
+                letterSpacing: '1.3px',
+                padding: '6px 16px',
+                borderRadius: '30px',
+                textTransform: 'uppercase',
+                boxShadow: '0 8px 25px rgba(0, 242, 254, 0.5)'
+            }
+        }, '★ Best Value'),
+
+        React.createElement('div', null,
+            // Tier Pill
+            React.createElement('div', {
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '5px 12px',
+                    borderRadius: '20px',
+                    background: 'rgba(0, 242, 254, 0.12)',
+                    border: '1px solid rgba(0, 242, 254, 0.35)',
+                    fontSize: '0.7rem',
+                    fontWeight: '800',
+                    letterSpacing: '1.5px',
+                    textTransform: 'uppercase',
+                    color: '#00f2fe',
+                    marginBottom: '16px'
+                }
+            }, '⚡ Most Popular'),
+            React.createElement('h3', {
+                style: {
+                    fontSize: '1.55rem',
+                    color: '#ffffff',
+                    margin: '0 0 6px 0',
+                    fontWeight: '800',
+                    letterSpacing: '-0.4px'
+                }
+            }, 'Standard Ads Plan'),
+            React.createElement('p', {
+                style: {
+                    fontSize: '0.85rem',
+                    color: 'rgba(186, 230, 253, 0.72)',
+                    margin: '0 0 22px 0'
+                }
+            }, 'Hybrid AdSense + Adsterra high-yield revenue stack'),
+
+            // Price Block (100% Solid Visible + Subtle Cyan Aura)
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '8px',
+                    marginBottom: '26px',
+                    position: 'relative',
+                    zIndex: 2
+                }
+            },
+                React.createElement('span', {
+                    style: {
+                        fontSize: '3.15rem',
+                        fontWeight: '900',
+                        color: '#ffffff',
+                        textShadow: '0 0 24px rgba(0, 242, 254, 0.45)',
+                        letterSpacing: '-1.5px',
+                        lineHeight: '1',
+                        display: 'inline-block'
+                    }
+                }, '20K'),
+                React.createElement('span', {
+                    style: {
+                        color: 'rgba(255, 255, 255, 0.62)',
+                        fontSize: '0.88rem',
+                        fontWeight: '600',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px'
+                    }
+                }, 'PKR / total')
+            ),
+
+            // Gradient Divider
+            React.createElement('div', {
+                style: {
+                    width: '100%',
+                    height: '1px',
+                    background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.55), rgba(79, 172, 254, 0.05))',
+                    marginBottom: '26px'
+                }
+            }),
+
+            // Features List
+            React.createElement('ul', {
+                style: {
+                    listStyle: 'none',
+                    padding: '0',
+                    margin: '0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px'
+                }
+            },
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.22)', border: '1px solid #00f2fe', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(0, 242, 254, 0.35)' } }, '✓'),
+                    'Multi-network integration mixing Google AdSense with Adsterra networks.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.22)', border: '1px solid #00f2fe', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(0, 242, 254, 0.35)' } }, '✓'),
+                    'Precision script setup for anti-block handling and premium popunder networks.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.22)', border: '1px solid #00f2fe', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(0, 242, 254, 0.35)' } }, '✓'),
+                    'Optimized high-CTR placement maps for maximum programmatic revenue yield.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.94rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.94)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(0, 242, 254, 0.22)', border: '1px solid #00f2fe', color: '#00f2fe', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 12px rgba(0, 242, 254, 0.35)' } }, '✓'),
+                    'Asynchronous script tag tuning to ensure smooth page load metrics.'
+                )
+            )
+        ),
+        React.createElement('button', {
+            className: 'card-btn',
+            onMouseEnter: (e) => {
+                e.currentTarget.style.filter = 'brightness(1.12)';
+                e.currentTarget.style.boxShadow = '0 14px 35px rgba(0, 242, 254, 0.5)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.filter = 'brightness(1)';
+                e.currentTarget.style.boxShadow = '0 10px 25px rgba(79, 172, 254, 0.38)';
+            },
+            style: {
+                marginTop: '38px',
+                width: '100%',
+                padding: '16px 20px',
+                borderRadius: '14px',
+                cursor: 'pointer',
+                fontWeight: '800',
+                fontSize: '0.96rem',
+                letterSpacing: '0.3px',
+                background: 'linear-gradient(90deg, #4facfe 0%, #00f2fe 100%)',
+                color: '#030712',
+                border: 'none',
+                boxShadow: '0 10px 25px rgba(79, 172, 254, 0.38)',
+                transition: 'all 0.25s ease'
+            },
+            onClick: toContactForm('Standard Ads Plan', '20K PKR')
+        }, 'Select Standard Plan →')
+    ),
+
+    // 📦 3rd Card: Premium Ads Plan (Executive Crimson-Violet Luxe)
+    React.createElement('div', {
+        onMouseEnter: (e) => {
+            e.currentTarget.style.transform = 'translateY(-8px)';
+            e.currentTarget.style.borderColor = 'rgba(255, 0, 128, 0.75)';
+            e.currentTarget.style.boxShadow = '0 28px 65px rgba(255, 0, 128, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2)';
+        },
+        onMouseLeave: (e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.borderColor = 'rgba(255, 0, 128, 0.4)';
+            e.currentTarget.style.boxShadow = '0 20px 50px rgba(255, 0, 128, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14)';
+        },
+        style: {
+            flex: '1 1 320px',
+            maxWidth: '380px',
+            background: 'radial-gradient(circle at top right, rgba(255, 0, 128, 0.16), transparent 48%), linear-gradient(170deg, rgba(26, 14, 34, 0.92) 0%, rgba(10, 10, 18, 0.98) 100%)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
+            border: '1px solid rgba(255, 0, 128, 0.4)',
+            borderRadius: '24px',
+            padding: '42px 30px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            boxShadow: '0 20px 50px rgba(255, 0, 128, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+            position: 'relative',
+            overflow: 'hidden',
+            transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+    },
+        // Top Magenta Light Beam
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                top: 0,
+                left: '12%',
+                right: '12%',
+                height: '2px',
+                background: 'linear-gradient(90deg, transparent, rgba(255, 0, 128, 0.85), transparent)'
+            }
+        }),
+        React.createElement('div', null,
+            // Tier Pill
+            React.createElement('div', {
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '5px 12px',
+                    borderRadius: '20px',
+                    background: 'rgba(255, 0, 128, 0.12)',
+                    border: '1px solid rgba(255, 0, 128, 0.35)',
+                    fontSize: '0.7rem',
+                    fontWeight: '800',
+                    letterSpacing: '1.5px',
+                    textTransform: 'uppercase',
+                    color: '#ff66b3',
+                    marginBottom: '16px'
+                }
+            }, '◆ Enterprise Scale'),
+            React.createElement('h3', {
+                style: {
+                    fontSize: '1.5rem',
+                    color: '#ffffff',
+                    margin: '0 0 6px 0',
+                    fontWeight: '800',
+                    letterSpacing: '-0.4px'
+                }
+            }, 'Premium Ads Plan'),
+            React.createElement('p', {
+                style: {
+                    fontSize: '0.85rem',
+                    color: 'rgba(255, 192, 224, 0.65)',
+                    margin: '0 0 22px 0'
+                }
+            }, 'Full programmatic Monetag stack & CPM optimization'),
+
+            // Price Block (100% Solid Visible + Subtle Magenta Aura)
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '8px',
+                    marginBottom: '26px',
+                    position: 'relative',
+                    zIndex: 2
+                }
+            },
+                React.createElement('span', {
+                    style: {
+                        fontSize: '3rem',
+                        fontWeight: '900',
+                        color: '#ffffff',
+                        textShadow: '0 0 24px rgba(255, 0, 128, 0.45)',
+                        letterSpacing: '-1.5px',
+                        lineHeight: '1',
+                        display: 'inline-block'
+                    }
+                }, '35K'),
+                React.createElement('span', {
+                    style: {
+                        color: 'rgba(255, 255, 255, 0.55)',
+                        fontSize: '0.88rem',
+                        fontWeight: '600',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px'
+                    }
+                }, 'PKR / total')
+            ),
+
+            // Gradient Divider
+            React.createElement('div', {
+                style: {
+                    width: '100%',
+                    height: '1px',
+                    background: 'linear-gradient(90deg, rgba(255, 0, 128, 0.45), rgba(255, 0, 128, 0.03))',
+                    marginBottom: '26px'
+                }
+            }),
+
+            // Features List
+            React.createElement('ul', {
+                style: {
+                    listStyle: 'none',
+                    padding: '0',
+                    margin: '0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px'
+                }
+            },
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.18)', border: '1px solid rgba(255, 0, 128, 0.5)', color: '#ff66b3', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(255, 0, 128, 0.25)' } }, '✓'),
+                    'Full-scale global monetization architecture utilizing advanced Monetag networks.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.18)', border: '1px solid rgba(255, 0, 128, 0.5)', color: '#ff66b3', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(255, 0, 128, 0.25)' } }, '✓'),
+                    'Live programmatic A/B testing configurations across multi-tier ad tags.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.18)', border: '1px solid rgba(255, 0, 128, 0.5)', color: '#ff66b3', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(255, 0, 128, 0.25)' } }, '✓'),
+                    'Intricate CPM tier management systems paired with smart link fallback triggers.'
+                ),
+                React.createElement('li', { style: { display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.93rem', lineHeight: '1.55', color: 'rgba(255,255,255,0.9)' } },
+                    React.createElement('span', { style: { minWidth: '21px', height: '21px', borderRadius: '6px', background: 'rgba(255, 0, 128, 0.18)', border: '1px solid rgba(255, 0, 128, 0.5)', color: '#ff66b3', fontSize: '0.75rem', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px', boxShadow: '0 0 10px rgba(255, 0, 128, 0.25)' } }, '✓'),
+                    'Maximum revenue generation loops combined with comprehensive script testing.'
+                )
+            )
+        ),
+        React.createElement('button', {
+            className: 'card-btn',
+            onMouseEnter: (e) => {
+                e.currentTarget.style.background = 'linear-gradient(135deg, rgba(255, 0, 128, 0.42) 0%, rgba(121, 40, 202, 0.45) 100%)';
+                e.currentTarget.style.borderColor = '#ff4da6';
+                e.currentTarget.style.boxShadow = '0 12px 30px rgba(255, 0, 128, 0.35)';
+            },
+            onMouseLeave: (e) => {
+                e.currentTarget.style.background = 'linear-gradient(135deg, rgba(255, 0, 128, 0.24) 0%, rgba(121, 40, 202, 0.28) 100%)';
+                e.currentTarget.style.borderColor = 'rgba(255, 0, 128, 0.6)';
+                e.currentTarget.style.boxShadow = '0 8px 22px rgba(255, 0, 128, 0.18)';
+            },
+            style: {
+                marginTop: '38px',
+                width: '100%',
+                padding: '15px 20px',
+                borderRadius: '14px',
+                cursor: 'pointer',
+                fontWeight: '700',
+                fontSize: '0.95rem',
+                letterSpacing: '0.3px',
+                background: 'linear-gradient(135deg, rgba(255, 0, 128, 0.24) 0%, rgba(121, 40, 202, 0.28) 100%)',
+                color: '#ffffff',
+                border: '1px solid rgba(255, 0, 128, 0.6)',
+                boxShadow: '0 8px 22px rgba(255, 0, 128, 0.18)',
+                transition: 'all 0.25s ease'
+            },
+            onClick: toContactForm('Premium Ads Plan', '35K PKR')
+        }, 'Select Premium Plan →')
+    )
+), // <-- Ye aapke existing Grid Container ka closing bracket hai
 
             // ✨ UPGRADED SECTION: Deep Dive Detailed Breakdown (Added below cards)
             React.createElement('div', {
