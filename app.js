@@ -8817,19 +8817,701 @@ const QuickKitApp = () => {
                 }, '← Cancel & Go Back')
             )
         );
-    } else if (currentPage === 'admin-panel') {
-        // ADMIN PANEL UI
-        mainElement = React.createElement('main', {
-            className: 'services-page',
-            style: { padding: '40px 20px', minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }
-        },
-            React.createElement('div', { style: { fontSize: '4rem', marginBottom: '10px' } }, '👑'),
-            React.createElement('h2', {
-                style: { background: 'linear-gradient(45deg, #00f2fe, #ff0080)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontSize: '2.5rem' }
-            }, 'Welcome to Admin Dashboard'),
-            React.createElement('p', { style: { color: 'rgba(255,255,255,0.7)', fontSize: '1.2rem', marginTop: '10px' } }, 'Aap yahan se website ka data manage kar sakte hain.')
-        );
+    }else if (currentPage === 'admin-panel') {
+        // 👑 ULTRA-WIDE EXECUTIVE ADMIN DASHBOARD (Left Nav + Center Stats + Right Live Details)
+        const jobCount = Array.isArray(jobs) ? jobs.length : 0;
+        const siteCount = Array.isArray(websites) ? websites.length : 0;
+        const bannerCount = Array.isArray(banners) ? banners.length : 0;
+        const empCount = Array.isArray(employees) ? employees.length : 0;
 
+        // Left Sidebar Navigation Modules (Click -> Direct Page)
+        const sidebarModules = [
+            {
+                title: 'Job Upload',
+                desc: 'Post & manage career openings',
+                icon: '💼',
+                badge: `${jobCount} Jobs`,
+                color: '#00f2fe',
+                action: toJobUploadForm
+            },
+            {
+                title: 'Website For Sale',
+                desc: 'Add & price ready-made sites',
+                icon: '🌐',
+                badge: `${siteCount} Sites`,
+                color: '#ff0080',
+                action: toWebsiteUploadForm
+            },
+            {
+                title: 'Deals & Banner Manager',
+                desc: 'Homepage banners & offers',
+                icon: '🎯',
+                badge: `${bannerCount} Banners`,
+                color: '#a855f7',
+                action: toUploadPage
+            },
+            {
+                title: 'Employees List',
+                desc: 'Team records, CNIC & roles',
+                icon: '👥',
+                badge: empCount > 0 ? `${empCount} Staff` : 'Manage',
+                color: '#00e676',
+                action: toEmployeeList
+            },
+            {
+                title: 'Update Password',
+                desc: 'Change admin login credentials',
+                icon: '🔐',
+                badge: 'Security',
+                color: '#ffbd2e',
+                action: toUpdatePassword
+            },
+            {
+                title: 'Live Storefront',
+                desc: 'Preview public websites page',
+                icon: '🚀',
+                badge: 'Live',
+                color: '#38bdf8',
+                action: toWebsitesForSale
+            }
+        ];
+
+        // Center Stage Main Stats
+        const centerStats = [
+            {
+                label: 'Active Job Openings',
+                value: jobCount,
+                tag: 'Careers Pipeline',
+                icon: '💼',
+                color: '#00f2fe',
+                barWidth: Math.min(100, Math.max(22, jobCount * 15)) + '%',
+                action: toAvailableJobs
+            },
+            {
+                label: 'Websites For Sale',
+                value: siteCount,
+                tag: 'Marketplace Inventory',
+                icon: '🌐',
+                color: '#ff0080',
+                barWidth: Math.min(100, Math.max(25, siteCount * 15)) + '%',
+                action: toWebsitesForSale
+            },
+            {
+                label: 'Live Deals & Banners',
+                value: bannerCount,
+                tag: 'Active Promotions',
+                icon: '🎯',
+                color: '#a855f7',
+                barWidth: Math.min(100, Math.max(20, bannerCount * 20)) + '%',
+                action: toUploadPage
+            },
+            {
+                label: 'Team & Staff Records',
+                value: empCount > 0 ? empCount : 'Active',
+                tag: 'HR Directory',
+                icon: '👥',
+                color: '#00e676',
+                barWidth: empCount > 0 ? Math.min(100, Math.max(30, empCount * 12)) + '%' : '78%',
+                action: toEmployeeList
+            }
+        ];
+
+        const adminDashboardCSS = `
+            .apex-admin-shell {
+                width: 100%;
+                max-width: 1460px;
+                margin: 0 auto;
+                padding: 24px 24px 70px;
+                box-sizing: border-box;
+                color: #ffffff;
+                font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            }
+            /* Top Sleek Floating Header */
+            .apex-admin-topbar {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                padding: 18px 26px;
+                margin-bottom: 24px;
+                border-radius: 20px;
+                background: linear-gradient(90deg, rgba(16, 19, 32, 0.92), rgba(24, 28, 46, 0.85));
+                border: 1px solid rgba(255, 255, 255, 0.09);
+                box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+                backdrop-filter: blur(20px);
+                position: relative;
+                overflow: hidden;
+            }
+            .apex-admin-topbar::before {
+                content: '';
+                position: absolute;
+                top: 0; left: 0; right: 0;
+                height: 2px;
+                background: linear-gradient(90deg, #00f2fe, #a855f7, #ff0080);
+            }
+            /* 3-Column Wide Workspace Grid */
+            .apex-admin-workspace {
+                display: grid;
+                grid-template-columns: 295px 1fr 315px;
+                gap: 22px;
+                align-items: start;
+            }
+            .apex-panel-box {
+                background: rgba(13, 15, 25, 0.86);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 22px;
+                padding: 22px;
+                box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+                backdrop-filter: blur(22px);
+            }
+            /* Left Sidebar Module Items */
+            .apex-nav-item {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 13px 14px;
+                border-radius: 15px;
+                background: rgba(255, 255, 255, 0.025);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                cursor: pointer;
+                transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+                margin-bottom: 10px;
+            }
+            .apex-nav-item:last-child {
+                margin-bottom: 0;
+            }
+            .apex-nav-item:hover {
+                transform: translateX(5px);
+                background: rgba(255, 255, 255, 0.06);
+                border-color: var(--item-color);
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+            }
+            /* Center Stats Grid */
+            .apex-center-stats-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px;
+                margin-bottom: 22px;
+            }
+            .apex-stat-card {
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(12, 14, 24, 0.9));
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 20px;
+                padding: 22px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+            }
+            .apex-stat-card:hover {
+                transform: translateY(-4px);
+                border-color: var(--stat-color);
+                box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+            }
+            /* Center Quick Launch Grid */
+            .apex-quick-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+            .apex-quick-tile {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 15px 18px;
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.07);
+                cursor: pointer;
+                transition: all 0.25s ease;
+            }
+            .apex-quick-tile:hover {
+                background: rgba(0, 242, 254, 0.08);
+                border-color: rgba(0, 242, 254, 0.45);
+                transform: translateY(-2px);
+            }
+            .apex-topbar-btn {
+                transition: all 0.25s ease;
+            }
+            .apex-topbar-btn:hover {
+                transform: translateY(-2px);
+            }
+            /* Responsive Breakpoints */
+            @media (max-width: 1180px) {
+                .apex-admin-workspace {
+                    grid-template-columns: 280px 1fr;
+                }
+                .apex-right-column {
+                    grid-column: 1 / -1;
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                    gap: 18px;
+                }
+            }
+            @media (max-width: 820px) {
+                .apex-admin-shell {
+                    padding: 16px 14px 50px;
+                }
+                .apex-admin-workspace {
+                    grid-template-columns: 1fr;
+                }
+                .apex-center-stats-grid,
+                .apex-quick-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        `;
+
+        mainElement = React.createElement('main', { className: 'apex-admin-shell' },
+            React.createElement('style', null, adminDashboardCSS),
+
+            // 1️⃣ TOP SLEEK ADMIN HEADER (Clean, Sharp & Minimal)
+            React.createElement('div', { className: 'apex-admin-topbar' },
+                React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '14px' } },
+                    React.createElement('div', {
+                        style: {
+                            width: '46px',
+                            height: '46px',
+                            borderRadius: '14px',
+                            background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(255, 0, 128, 0.2))',
+                            border: '1px solid rgba(255, 255, 255, 0.16)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontSize: '1.45rem'
+                        }
+                    }, '👑'),
+                    React.createElement('div', null,
+                        React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' } },
+                            React.createElement('h2', {
+                                style: {
+                                    margin: 0,
+                                    fontSize: 'clamp(1.25rem, 2.5vw, 1.65rem)',
+                                    fontWeight: '800',
+                                    background: 'linear-gradient(90deg, #ffffff, #00f2fe)',
+                                    WebkitBackgroundClip: 'text',
+                                    WebkitTextFillColor: 'transparent'
+                                }
+                            }, 'Apex Code • Admin Panel'),
+                            React.createElement('span', {
+                                style: {
+                                    fontSize: '0.7rem',
+                                    fontWeight: '700',
+                                    color: '#00e676',
+                                    background: 'rgba(0, 230, 118, 0.12)',
+                                    border: '1px solid rgba(0, 230, 118, 0.35)',
+                                    padding: '3px 10px',
+                                    borderRadius: '20px'
+                                }
+                            }, '● ONLINE')
+                        ),
+                        React.createElement('p', {
+                            style: { margin: '3px 0 0', fontSize: '0.83rem', color: 'rgba(255, 255, 255, 0.6)' }
+                        }, 'Executive Control Center — Side menu se kisi bhi section par direct jayein')
+                    )
+                ),
+
+                React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } },
+                    React.createElement('button', {
+                        className: 'apex-topbar-btn',
+                        onClick: toHome,
+                        style: {
+                            padding: '9px 16px',
+                            borderRadius: '12px',
+                            background: 'rgba(255, 255, 255, 0.06)',
+                            border: '1px solid rgba(255, 255, 255, 0.14)',
+                            color: '#fff',
+                            fontSize: '0.83rem',
+                            fontWeight: '600',
+                            cursor: 'pointer'
+                        }
+                    }, '🏠 Visit Website'),
+                    React.createElement('button', {
+                        className: 'apex-topbar-btn',
+                        onClick: handleLogout,
+                        style: {
+                            padding: '9px 16px',
+                            borderRadius: '12px',
+                            background: 'rgba(255, 0, 85, 0.16)',
+                            border: '1px solid rgba(255, 0, 85, 0.4)',
+                            color: '#ff5c93',
+                            fontSize: '0.83rem',
+                            fontWeight: '700',
+                            cursor: 'pointer'
+                        }
+                    }, '🚪 Logout')
+                )
+            ),
+
+            // 2️⃣ 3-COLUMN WIDE WORKSPACE (Left Side Details/Nav + Center Stats + Right Live Summary)
+            React.createElement('div', { className: 'apex-admin-workspace' },
+
+                // ⬅️ LEFT SIDEBAR: ALL ADMIN CONTROLS & DETAILS
+                React.createElement('aside', { className: 'apex-panel-box' },
+                    React.createElement('div', {
+                        style: {
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            marginBottom: '16px',
+                            paddingBottom: '12px',
+                            borderBottom: '1px solid rgba(255, 255, 255, 0.07)'
+                        }
+                    },
+                        React.createElement('span', {
+                            style: {
+                                fontSize: '0.75rem',
+                                fontWeight: '800',
+                                letterSpacing: '1.3px',
+                                color: '#00f2fe',
+                                textTransform: 'uppercase'
+                            }
+                        }, '⚡ Admin Modules'),
+                        React.createElement('span', {
+                            style: { fontSize: '0.72rem', color: 'rgba(255,255,255,0.45)' }
+                        }, 'Direct Access')
+                    ),
+
+                    ...sidebarModules.map((mod, idx) =>
+                        React.createElement('div', {
+                            key: idx,
+                            className: 'apex-nav-item',
+                            onClick: mod.action,
+                            style: { '--item-color': mod.color }
+                        },
+                            React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 } },
+                                React.createElement('div', {
+                                    style: {
+                                        width: '38px',
+                                        height: '38px',
+                                        borderRadius: '11px',
+                                        background: `${mod.color}18`,
+                                        border: `1px solid ${mod.color}40`,
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        fontSize: '1.15rem',
+                                        flexShrink: 0
+                                    }
+                                }, mod.icon),
+                                React.createElement('div', { style: { minWidth: 0 } },
+                                    React.createElement('div', {
+                                        style: {
+                                            fontSize: '0.92rem',
+                                            fontWeight: '700',
+                                            color: '#fff',
+                                            whiteSpace: 'nowrap',
+                                            overflow: 'hidden',
+                                            textOverflow: 'ellipsis'
+                                        }
+                                    }, mod.title),
+                                    React.createElement('div', {
+                                        style: {
+                                            fontSize: '0.74rem',
+                                            color: 'rgba(255,255,255,0.52)',
+                                            whiteSpace: 'nowrap',
+                                            overflow: 'hidden',
+                                            textOverflow: 'ellipsis'
+                                        }
+                                    }, mod.desc)
+                                )
+                            ),
+                            React.createElement('span', {
+                                style: {
+                                    fontSize: '0.7rem',
+                                    fontWeight: '700',
+                                    color: mod.color,
+                                    background: 'rgba(255,255,255,0.05)',
+                                    padding: '4px 8px',
+                                    borderRadius: '8px',
+                                    flexShrink: 0
+                                }
+                            }, `${mod.badge} →`)
+                        )
+                    )
+                ),
+
+                // 🎯 CENTER STAGE: ALL STATS, METRICS & QUICK LAUNCHPAD
+                React.createElement('section', { style: { minWidth: 0 } },
+                    // Center Top Banner Strip
+                    React.createElement('div', {
+                        className: 'apex-panel-box',
+                        style: { marginBottom: '20px' }
+                    },
+                        React.createElement('div', {
+                            style: {
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                                marginBottom: '18px',
+                                flexWrap: 'wrap',
+                                gap: '8px'
+                            }
+                        },
+                            React.createElement('div', null,
+                                React.createElement('h3', {
+                                    style: { margin: 0, fontSize: '1.15rem', fontWeight: '800', color: '#fff' }
+                                }, '📊 Live Platform Statistics'),
+                                React.createElement('p', {
+                                    style: { margin: '3px 0 0', fontSize: '0.82rem', color: 'rgba(255,255,255,0.55)' }
+                                }, 'Real-time overview of your agency assets, jobs, and active campaigns')
+                            ),
+                            React.createElement('span', {
+                                style: {
+                                    fontSize: '0.75rem',
+                                    color: '#00f2fe',
+                                    background: 'rgba(0, 242, 254, 0.1)',
+                                    border: '1px solid rgba(0, 242, 254, 0.25)',
+                                    padding: '5px 12px',
+                                    borderRadius: '20px',
+                                    fontWeight: '700'
+                                }
+                            }, 'Live Synced')
+                        ),
+
+                        // 4 Big Center Stats Cards
+                        React.createElement('div', { className: 'apex-center-stats-grid' },
+                            ...centerStats.map((stat, idx) =>
+                                React.createElement('div', {
+                                    key: idx,
+                                    className: 'apex-stat-card',
+                                    onClick: stat.action,
+                                    style: { '--stat-color': stat.color }
+                                },
+                                    React.createElement('div', {
+                                        style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }
+                                    },
+                                        React.createElement('span', {
+                                            style: {
+                                                fontSize: '0.74rem',
+                                                fontWeight: '700',
+                                                textTransform: 'uppercase',
+                                                letterSpacing: '0.8px',
+                                                color: stat.color
+                                            }
+                                        }, stat.tag),
+                                        React.createElement('span', { style: { fontSize: '1.45rem' } }, stat.icon)
+                                    ),
+                                    React.createElement('div', {
+                                        style: {
+                                            fontSize: '2.25rem',
+                                            fontWeight: '900',
+                                            color: '#ffffff',
+                                            lineHeight: '1.1',
+                                            marginBottom: '6px'
+                                        }
+                                    }, stat.value),
+                                    React.createElement('div', {
+                                        style: {
+                                            fontSize: '0.88rem',
+                                            color: 'rgba(255,255,255,0.7)',
+                                            fontWeight: '600',
+                                            marginBottom: '14px'
+                                        }
+                                    }, stat.label),
+                                    // Progress Bar
+                                    React.createElement('div', {
+                                        style: {
+                                            width: '100%',
+                                            height: '6px',
+                                            borderRadius: '10px',
+                                            background: 'rgba(255, 255, 255, 0.08)',
+                                            overflow: 'hidden'
+                                        }
+                                    },
+                                        React.createElement('div', {
+                                            style: {
+                                                width: stat.barWidth,
+                                                height: '100%',
+                                                borderRadius: '10px',
+                                                background: stat.color,
+                                                boxShadow: `0 0 12px ${stat.color}`
+                                            }
+                                        })
+                                    )
+                                )
+                            )
+                        ),
+
+                        // Center Quick Action Launchpad
+                        React.createElement('div', {
+                            style: {
+                                paddingTop: '18px',
+                                borderTop: '1px solid rgba(255, 255, 255, 0.08)'
+                            }
+                        },
+                            React.createElement('div', {
+                                style: {
+                                    fontSize: '0.78rem',
+                                    fontWeight: '800',
+                                    letterSpacing: '1px',
+                                    textTransform: 'uppercase',
+                                    color: 'rgba(255,255,255,0.55)',
+                                    marginBottom: '12px'
+                                }
+                            }, 'Quick Action Launchpad'),
+
+                            React.createElement('div', { className: 'apex-quick-grid' },
+                                React.createElement('div', { className: 'apex-quick-tile', onClick: toJobUploadForm },
+                                    React.createElement('span', { style: { fontSize: '0.9rem', fontWeight: '700' } }, '💼 + Upload New Job'),
+                                    React.createElement('span', { style: { color: '#00f2fe', fontWeight: '800' } }, '→')
+                                ),
+                                React.createElement('div', { className: 'apex-quick-tile', onClick: toWebsiteUploadForm },
+                                    React.createElement('span', { style: { fontSize: '0.9rem', fontWeight: '700' } }, '🌐 + Add Website Sale'),
+                                    React.createElement('span', { style: { color: '#ff0080', fontWeight: '800' } }, '→')
+                                ),
+                                React.createElement('div', { className: 'apex-quick-tile', onClick: toUploadPage },
+                                    React.createElement('span', { style: { fontSize: '0.9rem', fontWeight: '700' } }, '🎯 Deals & Banner Manager'),
+                                    React.createElement('span', { style: { color: '#a855f7', fontWeight: '800' } }, '→')
+                                ),
+                                React.createElement('div', { className: 'apex-quick-tile', onClick: toEmployeeList },
+                                    React.createElement('span', { style: { fontSize: '0.9rem', fontWeight: '700' } }, '👥 Employees List'),
+                                    React.createElement('span', { style: { color: '#00e676', fontWeight: '800' } }, '→')
+                                )
+                            )
+                        )
+                    )
+                ),
+
+                // ➡️ RIGHT SIDE PANEL: LIVE DETAILS & RECENT ITEMS
+                React.createElement('aside', { className: 'apex-right-column' },
+
+                    // Box 1: Latest Websites For Sale
+                    React.createElement('div', {
+                        className: 'apex-panel-box',
+                        style: { marginBottom: '20px' }
+                    },
+                        React.createElement('div', {
+                            style: {
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                                marginBottom: '14px'
+                            }
+                        },
+                            React.createElement('span', {
+                                style: { fontSize: '0.82rem', fontWeight: '800', color: '#ff0080', textTransform: 'uppercase', letterSpacing: '0.8px' }
+                            }, '🌐 Websites Inventory'),
+                            React.createElement('span', {
+                                onClick: toWebsiteUploadForm,
+                                style: { fontSize: '0.78rem', color: '#00f2fe', fontWeight: '700', cursor: 'pointer' }
+                            }, '+ Add New')
+                        ),
+                        websites && websites.length > 0
+                            ? websites.slice(0, 3).map((site, i) =>
+                                React.createElement('div', {
+                                    key: site.id || i,
+                                    onClick: toWebsitesForSale,
+                                    style: {
+                                        padding: '10px 12px',
+                                        borderRadius: '12px',
+                                        background: 'rgba(255,255,255,0.03)',
+                                        border: '1px solid rgba(255,255,255,0.06)',
+                                        marginBottom: '8px',
+                                        display: 'flex',
+                                        justifyContent: 'space-between',
+                                        alignItems: 'center',
+                                        cursor: 'pointer'
+                                    }
+                                },
+                                    React.createElement('span', {
+                                        style: { fontSize: '0.84rem', fontWeight: '600', color: '#fff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '165px' }
+                                    }, site.name || 'Website Asset'),
+                                    React.createElement('span', {
+                                        style: { fontSize: '0.76rem', fontWeight: '700', color: '#00f2fe' }
+                                    }, site.price || 'Listed')
+                                )
+                            )
+                            : React.createElement('p', {
+                                style: { fontSize: '0.82rem', color: 'rgba(255,255,255,0.5)', margin: 0, lineHeight: '1.5' }
+                            }, 'Abhi koi website sale par nahi lagi. "+ Add New" par click karke list karein.')
+                    ),
+
+                    // Box 2: Active Jobs Summary
+                    React.createElement('div', {
+                        className: 'apex-panel-box',
+                        style: { marginBottom: '20px' }
+                    },
+                        React.createElement('div', {
+                            style: {
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                                marginBottom: '14px'
+                            }
+                        },
+                            React.createElement('span', {
+                                style: { fontSize: '0.82rem', fontWeight: '800', color: '#00f2fe', textTransform: 'uppercase', letterSpacing: '0.8px' }
+                            }, '💼 Active Jobs'),
+                            React.createElement('span', {
+                                onClick: toJobUploadForm,
+                                style: { fontSize: '0.78rem', color: '#00e676', fontWeight: '700', cursor: 'pointer' }
+                            }, '+ Post Job')
+                        ),
+                        jobs && jobs.length > 0
+                            ? jobs.slice(0, 3).map((job, i) =>
+                                React.createElement('div', {
+                                    key: job.id || i,
+                                    onClick: toAvailableJobs,
+                                    style: {
+                                        padding: '10px 12px',
+                                        borderRadius: '12px',
+                                        background: 'rgba(255,255,255,0.03)',
+                                        border: '1px solid rgba(255,255,255,0.06)',
+                                        marginBottom: '8px',
+                                        display: 'flex',
+                                        justifyContent: 'space-between',
+                                        alignItems: 'center',
+                                        cursor: 'pointer'
+                                    }
+                                },
+                                    React.createElement('span', {
+                                        style: { fontSize: '0.84rem', fontWeight: '600', color: '#fff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '165px' }
+                                    }, job.title || 'Open Role'),
+                                    React.createElement('span', {
+                                        style: { fontSize: '0.75rem', fontWeight: '700', color: '#00e676' }
+                                    }, job.salary || 'Active')
+                                )
+                            )
+                            : React.createElement('p', {
+                                style: { fontSize: '0.82rem', color: 'rgba(255,255,255,0.5)', margin: 0, lineHeight: '1.5' }
+                            }, 'Koi active job post nahi hai. "+ Post Job" par click karke nayi job lagayein.')
+                    ),
+
+                    // Box 3: Admin Security & Quick Password Control
+                    React.createElement('div', {
+                        className: 'apex-panel-box',
+                        style: {
+                            background: 'linear-gradient(145deg, rgba(255, 189, 46, 0.08), rgba(13, 15, 25, 0.92))',
+                            border: '1px solid rgba(255, 189, 46, 0.25)'
+                        }
+                    },
+                        React.createElement('div', {
+                            style: { fontSize: '0.82rem', fontWeight: '800', color: '#ffbd2e', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '8px' }
+                        }, '🔐 Security & Access'),
+                        React.createElement('p', {
+                            style: { fontSize: '0.82rem', color: 'rgba(255,255,255,0.68)', margin: '0 0 14px', lineHeight: '1.5' }
+                        }, 'Admin panel session verified hai. Password update karne ke liye neeche click karein.'),
+                        React.createElement('button', {
+                            onClick: toUpdatePassword,
+                            style: {
+                                width: '100%',
+                                padding: '10px 14px',
+                                borderRadius: '12px',
+                                background: 'rgba(255, 189, 46, 0.16)',
+                                border: '1px solid rgba(255, 189, 46, 0.45)',
+                                color: '#ffbd2e',
+                                fontSize: '0.84rem',
+                                fontWeight: '700',
+                                cursor: 'pointer'
+                            }
+                        }, 'Update Admin Password →')
+                    )
+                )
+            )
+        );
     } else if (currentPage === 'update-password') { //
 
         // 🔒 FIX: Input style ko yahan locally define kiya taake white screen crash na ho
