@@ -8735,86 +8735,394 @@ const QuickKitApp = () => {
         },
             // Premium Glassmorphism Card
             React.createElement('div', {
+                className: 'apex-luxury-login-card',
                 style: {
+                    position: 'relative',
                     width: '100%',
                     maxWidth: '420px',
-                    background: 'rgba(20, 20, 30, 0.75)',
-                    padding: '40px 30px',
-                    borderRadius: '24px',
+                    margin: '0 auto',
+                    padding: '44px 34px 34px',
+                    borderRadius: '26px',
+                    background: 'radial-gradient(circle at top right, rgba(0, 242, 254, 0.08), transparent 45%), radial-gradient(circle at bottom left, rgba(255, 0, 128, 0.07), transparent 45%), linear-gradient(160deg, rgba(18, 21, 34, 0.94) 0%, rgba(9, 11, 18, 0.98) 100%)',
                     border: '1px solid rgba(255, 255, 255, 0.1)',
-                    boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.1)',
-                    backdropFilter: 'blur(20px)',
+                    boxShadow: '0 32px 70px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.04) inset, 0 1px 0 rgba(255, 255, 255, 0.2) inset',
+                    backdropFilter: 'blur(28px)',
+                    WebkitBackdropFilter: 'blur(28px)',
                     boxSizing: 'border-box',
-                    textAlign: 'center'
+                    textAlign: 'center',
+                    overflow: 'hidden',
+                    fontFamily: "'Inter', system-ui, -apple-system, sans-serif"
                 }
             },
-                // Admin Icon & Title
-                React.createElement('div', { style: { fontSize: '3.5rem', marginBottom: '10px', textShadow: '0 0 20px rgba(0, 242, 254, 0.3)' } }, '🔐'),
-                React.createElement('h2', {
-                    style: {
-                        background: 'linear-gradient(45deg, #00f2fe, #ff0080)',
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                        fontSize: '2rem',
-                        marginBottom: '8px',
-                        fontWeight: '700'
+                // Razor-Sharp CSS for Precision Alignment, Vector Eye Toggle & Luxury Micro-Interactions
+                React.createElement('style', null, `
+                    .apex-field-wrap {
+                        position: relative;
+                        width: 100%;
+                        margin-bottom: 16px;
                     }
-                }, 'Admin Portal'),
-                React.createElement('p', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '0.9rem', marginBottom: '25px' } }, 'Authorized Personnel Only'),
+                    .apex-field-icon {
+                        position: absolute;
+                        left: 16px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        color: rgba(255, 255, 255, 0.42);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        pointer-events: none;
+                        transition: color 0.25s ease;
+                    }
+                    .apex-lux-input {
+                        width: 100%;
+                        height: 52px;
+                        padding: 0 48px 0 46px;
+                        border-radius: 14px;
+                        background: rgba(255, 255, 255, 0.035);
+                        border: 1px solid rgba(255, 255, 255, 0.1);
+                        color: #ffffff;
+                        font-size: 0.94rem;
+                        font-weight: 500;
+                        letter-spacing: 0.2px;
+                        outline: none;
+                        box-sizing: border-box;
+                        transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+                    }
+                    .apex-lux-input::placeholder {
+                        color: rgba(255, 255, 255, 0.38);
+                        font-weight: 400;
+                    }
+                    .apex-lux-input:hover {
+                        background: rgba(255, 255, 255, 0.05);
+                        border-color: rgba(255, 255, 255, 0.2);
+                    }
+                    .apex-lux-input:focus {
+                        background: rgba(0, 242, 254, 0.045);
+                        border-color: rgba(0, 242, 254, 0.75);
+                        box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.12), 0 10px 24px rgba(0, 0, 0, 0.35);
+                    }
+                    .apex-field-wrap:focus-within .apex-field-icon {
+                        color: #00f2fe;
+                    }
+                    /* Clean Monochrome Eye Button - Perfectly Centered Inside Right Edge */
+                    .apex-clean-eye-btn {
+                        position: absolute;
+                        right: 12px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        width: 32px;
+                        height: 32px;
+                        padding: 0;
+                        margin: 0;
+                        border: none;
+                        border-radius: 8px;
+                        background: transparent;
+                        color: rgba(255, 255, 255, 0.55);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        transition: all 0.2s ease;
+                    }
+                    .apex-clean-eye-btn:hover {
+                        background: rgba(255, 255, 255, 0.08);
+                        color: #ffffff;
+                    }
+                    .apex-clean-eye-btn:active {
+                        transform: translateY(-50%) scale(0.92);
+                    }
+                    /* Signature High-Contrast Primary CTA */
+                    .apex-lux-submit {
+                        width: 100%;
+                        height: 52px;
+                        margin-top: 8px;
+                        border: none;
+                        border-radius: 14px;
+                        background: linear-gradient(135deg, #00f2fe 0%, #4facfe 48%, #ff0080 100%);
+                        background-size: 180% auto;
+                        color: #ffffff;
+                        font-size: 0.96rem;
+                        font-weight: 700;
+                        letter-spacing: 0.4px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 8px;
+                        cursor: pointer;
+                        box-shadow: 0 12px 30px rgba(0, 242, 254, 0.22), 0 6px 18px rgba(255, 0, 128, 0.2);
+                        transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+                    }
+                    .apex-lux-submit:hover {
+                        background-position: right center;
+                        transform: translateY(-2px);
+                        box-shadow: 0 16px 36px rgba(0, 242, 254, 0.32), 0 8px 24px rgba(255, 0, 128, 0.28);
+                    }
+                    .apex-lux-submit:active {
+                        transform: translateY(0);
+                    }
+                    /* Subtle Ghost Secondary Button */
+                    .apex-lux-back {
+                        width: 100%;
+                        height: 46px;
+                        margin-top: 12px;
+                        border-radius: 14px;
+                        background: rgba(255, 255, 255, 0.02);
+                        border: 1px solid rgba(255, 255, 255, 0.1);
+                        color: rgba(255, 255, 255, 0.68);
+                        font-size: 0.88rem;
+                        font-weight: 600;
+                        letter-spacing: 0.3px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 7px;
+                        cursor: pointer;
+                        transition: all 0.25s ease;
+                    }
+                    .apex-lux-back:hover {
+                        background: rgba(255, 255, 255, 0.06);
+                        border-color: rgba(255, 255, 255, 0.24);
+                        color: #ffffff;
+                    }
+                    @media (max-width: 480px) {
+                        .apex-luxury-login-card {
+                            padding: 36px 22px 28px !important;
+                            border-radius: 22px !important;
+                        }
+                    }
+                `),
 
-                // Form Elements
-                // Form Elements (Replace this part in your admin-login block)
-                React.createElement('form', { onSubmit: handleAdminLogin },
-                    React.createElement('input', { type: 'text', name: 'email', placeholder: '👤 Username / Email', required: true, style: adminInputStyle }),
-                    React.createElement('input', { type: 'password', name: 'password', placeholder: '🔑 Password', required: true, style: adminInputStyle }),
+                // Top Architectural Hairline Accent
+                React.createElement('div', {
+                    style: {
+                        position: 'absolute',
+                        top: 0,
+                        left: '15%',
+                        right: '15%',
+                        height: '2px',
+                        background: 'linear-gradient(90deg, transparent, #00f2fe, #ff0080, transparent)'
+                    }
+                }),
 
-                    React.createElement('button', {
-                        type: 'submit',
-                        className: 'card-btn',
-                        style: { width: '100%', marginTop: '20px', padding: '12px', fontSize: '16px', fontWeight: '600', background: 'linear-gradient(45deg, #00f2fe, #ff0080)', color: '#fff', border: 'none', borderRadius: '10px', cursor: 'pointer', boxShadow: '0 4px 15px rgba(255, 0, 128, 0.3)' }
-                    }, 'Secure Login 🚀')
+                // Minimal Vector Shield Emblem (Replaces Emoji with Sharp Metallic Badge)
+                React.createElement('div', {
+                    style: {
+                        width: '62px',
+                        height: '62px',
+                        margin: '0 auto 18px',
+                        borderRadius: '18px',
+                        background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02))',
+                        border: '1px solid rgba(255, 255, 255, 0.14)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        boxShadow: '0 14px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25)'
+                    }
+                },
+                    React.createElement('svg', {
+                        width: '28',
+                        height: '28',
+                        viewBox: '0 0 24 24',
+                        fill: 'none',
+                        stroke: '#00f2fe',
+                        strokeWidth: '1.9',
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round'
+                    },
+                        React.createElement('rect', { x: '3', y: '11', width: '18', height: '11', rx: '2', ry: '2' }),
+                        React.createElement('path', { d: 'M7 11V7a5 5 0 0 1 10 0v4' })
+                    )
                 ),
 
-                // Back Button to Home
-                // Ultra Premium Animated "Cancel & Go Back" Button
-                React.createElement('button', {
-                    onClick: toHome,
-                    className: 'card-btn',
-                    // HOVER ANIMATIONS LOGIC (Inline States Transitions):
-                    onMouseEnter: (e) => {
-                        e.target.style.background = 'rgba(255, 255, 255, 0.08)';
-                        e.target.style.border = '1px solid rgba(0, 242, 254, 0.6)'; // Neon Cyan Border Active
-                        e.target.style.color = '#00f2fe'; // Text turns Neon Cyan
-                        e.target.style.boxShadow = '0 0 25px rgba(0, 242, 254, 0.25), inset 0 1px 0 rgba(255,255,255,0.2)'; // Outside Glow Effect
-                        e.target.style.transform = 'translateY(-2px) scale(1.01)'; // Smooth Lift Micro-interaction
-                    },
-                    onMouseLeave: (e) => {
-                        e.target.style.background = 'linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01))';
-                        e.target.style.border = '1px solid rgba(255, 255, 255, 0.15)';
-                        e.target.style.color = 'rgba(255, 255, 255, 0.8)';
-                        e.target.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
-                        e.target.style.transform = 'translateY(0) scale(1)'; // Return to original position
-                    },
+                // Refined Eyebrow Label
+                React.createElement('div', {
                     style: {
-                        width: '100%',
-                        marginTop: '15px',
-                        padding: '14px',
-                        fontSize: '15px',
-                        fontWeight: '600',
-                        background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01))',
-                        color: 'rgba(255, 255, 255, 0.8)',
-                        border: '1px solid rgba(255, 255, 255, 0.15)',
-                        borderRadius: '12px',
-                        cursor: 'pointer',
-                        backdropFilter: 'blur(12px)',
-                        WebkitBackdropFilter: 'blur(12px)',
-                        boxSizing: 'border-box',
-                        letterSpacing: '0.5px',
-                        boxShadow: '0 4px 30px rgba(0, 0, 0, 0.1)',
-                        // Is liquid easing transition se upar wale saare properties smooth chalenge:
-                        transition: 'all 0.4s cubic-bezier(0.25, 1, 0.5, 1)'
+                        fontSize: '0.7rem',
+                        fontWeight: '700',
+                        letterSpacing: '2px',
+                        textTransform: 'uppercase',
+                        color: '#00f2fe',
+                        marginBottom: '8px',
+                        opacity: 0.9
                     }
-                }, '← Cancel & Go Back')
+                }, 'EXECUTIVE ACCESS'),
+
+                // Crisp Heading
+                React.createElement('h2', {
+                    style: {
+                        margin: '0 0 6px',
+                        fontSize: '1.95rem',
+                        fontWeight: '800',
+                        letterSpacing: '-0.5px',
+                        color: '#ffffff'
+                    }
+                }, 'Admin Portal'),
+
+                React.createElement('p', {
+                    style: {
+                        margin: '0 0 28px',
+                        fontSize: '0.88rem',
+                        color: 'rgba(255, 255, 255, 0.5)',
+                        lineHeight: '1.5'
+                    }
+                }, 'Sign in with your authorized credentials'),
+
+                // Form
+                React.createElement('form', { onSubmit: handleAdminLogin },
+                    // 1. Username / Email Field with Left Vector User Icon
+                    React.createElement('div', { className: 'apex-field-wrap' },
+                        React.createElement('span', { className: 'apex-field-icon' },
+                            React.createElement('svg', {
+                                width: '18',
+                                height: '18',
+                                viewBox: '0 0 24 24',
+                                fill: 'none',
+                                stroke: 'currentColor',
+                                strokeWidth: '2',
+                                strokeLinecap: 'round',
+                                strokeLinejoin: 'round'
+                            },
+                                React.createElement('path', { d: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2' }),
+                                React.createElement('circle', { cx: '12', cy: '7', r: '4' })
+                            )
+                        ),
+                        React.createElement('input', {
+                            type: 'text',
+                            name: 'email',
+                            placeholder: 'Username or Email',
+                            required: true,
+                            autoComplete: 'username',
+                            className: 'apex-lux-input'
+                        })
+                    ),
+
+                    // 2. Password Field with Left Key/Lock Icon + Right Standard Monochrome Eye Toggle
+                    React.createElement('div', { className: 'apex-field-wrap', style: { marginBottom: '20px' } },
+                        React.createElement('span', { className: 'apex-field-icon' },
+                            React.createElement('svg', {
+                                width: '18',
+                                height: '18',
+                                viewBox: '0 0 24 24',
+                                fill: 'none',
+                                stroke: 'currentColor',
+                                strokeWidth: '2',
+                                strokeLinecap: 'round',
+                                strokeLinejoin: 'round'
+                            },
+                                React.createElement('rect', { x: '3', y: '11', width: '18', height: '11', rx: '2', ry: '2' }),
+                                React.createElement('path', { d: 'M7 11V7a5 5 0 0 1 10 0v4' })
+                            )
+                        ),
+
+                        React.createElement('input', {
+                            id: 'admin-portal-password-field',
+                            type: 'password',
+                            name: 'password',
+                            placeholder: 'Enter Password',
+                            required: true,
+                            autoComplete: 'current-password',
+                            className: 'apex-lux-input'
+                        }),
+
+                        // Standard Clean Monochrome Eye / Eye-Off Button
+                        React.createElement('button', {
+                            type: 'button',
+                            className: 'apex-clean-eye-btn',
+                            title: 'Show / Hide Password',
+                            'aria-label': 'Toggle password visibility',
+                            onClick: (e) => {
+                                const passInput = document.getElementById('admin-portal-password-field');
+                                if (!passInput) return;
+                                const isHidden = passInput.type === 'password';
+                                passInput.type = isHidden ? 'text' : 'password';
+
+                                const eyeOpenIcon = e.currentTarget.querySelector('.eye-open-svg');
+                                const eyeClosedIcon = e.currentTarget.querySelector('.eye-closed-svg');
+                                if (eyeOpenIcon && eyeClosedIcon) {
+                                    eyeOpenIcon.style.display = isHidden ? 'none' : 'block';
+                                    eyeClosedIcon.style.display = isHidden ? 'block' : 'none';
+                                }
+                                e.currentTarget.style.color = isHidden ? '#ffffff' : 'rgba(255, 255, 255, 0.55)';
+                            }
+                        },
+                            // Eye Open Icon (Default)
+                            React.createElement('svg', {
+                                className: 'eye-open-svg',
+                                width: '19',
+                                height: '19',
+                                viewBox: '0 0 24 24',
+                                fill: 'none',
+                                stroke: 'currentColor',
+                                strokeWidth: '2',
+                                strokeLinecap: 'round',
+                                strokeLinejoin: 'round',
+                                style: { display: 'block' }
+                            },
+                                React.createElement('path', { d: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z' }),
+                                React.createElement('circle', { cx: '12', cy: '12', r: '3' })
+                            ),
+                            // Eye Slashed / Off Icon (When Password Visible)
+                            React.createElement('svg', {
+                                className: 'eye-closed-svg',
+                                width: '19',
+                                height: '19',
+                                viewBox: '0 0 24 24',
+                                fill: 'none',
+                                stroke: 'currentColor',
+                                strokeWidth: '2',
+                                strokeLinecap: 'round',
+                                strokeLinejoin: 'round',
+                                style: { display: 'none' }
+                            },
+                                React.createElement('path', { d: 'M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24' }),
+                                React.createElement('line', { x1: '1', y1: '1', x2: '23', y2: '23' })
+                            )
+                        )
+                    ),
+
+                    // Primary Sign In CTA
+                    React.createElement('button', {
+                        type: 'submit',
+                        className: 'card-btn apex-lux-submit'
+                    },
+                        React.createElement('span', null, 'Secure Login'),
+                        React.createElement('svg', {
+                            width: '18',
+                            height: '18',
+                            viewBox: '0 0 24 24',
+                            fill: 'none',
+                            stroke: 'currentColor',
+                            strokeWidth: '2.2',
+                            strokeLinecap: 'round',
+                            strokeLinejoin: 'round'
+                        },
+                            React.createElement('line', { x1: '5', y1: '12', x2: '19', y2: '12' }),
+                            React.createElement('polyline', { points: '12 5 19 12 12 19' })
+                        )
+                    )
+                ),
+
+                // Clean Ghost Back Button
+                React.createElement('button', {
+                    type: 'button',
+                    onClick: toHome,
+                    className: 'card-btn apex-lux-back'
+                },
+                    React.createElement('svg', {
+                        width: '16',
+                        height: '16',
+                        viewBox: '0 0 24 24',
+                        fill: 'none',
+                        stroke: 'currentColor',
+                        strokeWidth: '2',
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round'
+                    },
+                        React.createElement('line', { x1: '19', y1: '12', x2: '5', y2: '12' }),
+                        React.createElement('polyline', { points: '12 19 5 12 12 5' })
+                    ),
+                    React.createElement('span', null, 'Cancel & Go Back')
+                )
             )
         );
     }else if (currentPage === 'admin-panel') {
