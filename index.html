@@ -158,16 +158,10 @@
     <link rel="manifest" href="manifest.json">
 
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Bruno+Ace+SC&family=Montserrat:wght@400;700;900&family=Sansita+Swashed:wght@300..900&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sansita+Swashed:wght@300..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Sansita+Swashed:wght@300..900&display=swap"
-        rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Bruno+Ace+SC&family=Sansita+Swashed:wght@300..900&display=swap"
-        rel="stylesheet">
-
+    <
     <!-- 🤖 GOOGLE SEARCH CONSOLE — GSC se milne wala verification tag yahan paste karna -->
     <!-- <meta name="google-site-verification" content="PASTE_YOUR_CODE_HERE" /> -->
 
@@ -231,6 +225,23 @@
         <span>Install App</span>
     </button>
 
+        <script>
+        // Har image ko async decode + below-the-fold ko lazy load
+        new MutationObserver((muts) => {
+            for (const m of muts) {
+                m.addedNodes.forEach((n) => {
+                    if (n.nodeType !== 1) return;
+                    const imgs = n.tagName === 'IMG' ? [n] : n.querySelectorAll('img');
+                    imgs.forEach((img) => {
+                        img.decoding = 'async';
+                        if (!img.hasAttribute('loading') && img.getBoundingClientRect().top > window.innerHeight) {
+                            img.loading = 'lazy';
+                        }
+                    });
+                });
+            }
+        }).observe(document.documentElement, { childList: true, subtree: true });
+    </script>
     <script src="app.js" defer></script>
         <script>
         if ('serviceWorker' in navigator) {

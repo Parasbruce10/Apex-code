@@ -1,6 +1,6 @@
 /* Reset & Base Styles */
 html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
 }
 
 * {
@@ -12,12 +12,26 @@ html {
 
 .container {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: linear-gradient(180deg, rgba(13, 17, 23, 0.88), rgba(13, 17, 23, 0.95)),
-                url('https://images.unsplash.com/photo-1777021118603-3f8653bf4e63?auto=format&fit=crop&w=1920&q=80') center center / cover no-repeat fixed;
+    background: #0d1117;
+    position: relative;
+    z-index: 0;
     color: #ffffff;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+}
+
+/* Fixed background ab alag GPU layer par hai, scroll par repaint nahi hota */
+.container::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(13, 17, 23, 0.88), rgba(13, 17, 23, 0.95)),
+                url('https://images.unsplash.com/photo-1777021118603-3f8653bf4e63?auto=format&fit=crop&w=1280&q=60') center center / cover no-repeat;
+    transform: translateZ(0);
+    will-change: transform;
 }
 
 /* Modern Minimalist Header */
@@ -1585,3 +1599,49 @@ html {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
 }
     
+
+/* =======================================================
+   ⚡ PERFORMANCE OVERRIDES — smooth scroll fix
+======================================================= */
+
+/* 1. Saare backdrop-filter blur band (inline + class + JS <style> sab) */
+*, *::before, *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* 2. Eclipse glow: radial-gradient pehle se soft hai, blur(80px) faltu hai */
+.apex-eclipse-core {
+    filter: none !important;
+}
+
+/* 3. Box-shadow / filter par chalne wali infinite animations band (har frame repaint karti thin) */
+.ultra-vip-header,
+.avatar-glow-core,
+.premium-stats-bar {
+    animation: none !important;
+}
+.premium-stats-bar {
+    opacity: 1 !important;
+    transform: none !important;
+}
+.copyright-animated {
+    animation: copyrightShine 4s linear infinite !important; /* neonPulse (filter) hata diya */
+}
+
+/* 4. Slider ke peeche wale cards: blur hata kar sirf dim */
+.apex-row-card-slot.is-blurred .apex-row-card {
+    filter: brightness(0.5) !important;
+}
+
+/* 5. Fixed floating widgets apni layer par */
+.floating-contact-sidebar,
+.pwa-install-btn {
+    transform: translateZ(0);
+}
+
+/* 6. Jin ko screen se bahar hona hai unhe paint skip */
+.footer-premium {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 420px;
+}
