@@ -14279,126 +14279,389 @@ const QuickKitApp = () => {
             }, 'Estimated Salary: ' + (selectedJobForApply.salary || 'N/A')),
 
             // Form Card
-            React.createElement('form', {
-                onSubmit: handleApplySubmit,
+            React.createElement('div', {
+    style: {
+        position: 'relative',
+        width: '100%',
+        maxWidth: '680px',
+        margin: '0 auto',
+        padding: '1.5px',
+        borderRadius: 'clamp(24px, 4.5vw, 34px)',
+        background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.55) 0%, rgba(122, 40, 255, 0.28) 48%, rgba(255, 0, 128, 0.55) 100%)',
+        boxShadow: '0 40px 100px -15px rgba(0, 0, 0, 0.92), 0 0 60px rgba(0, 242, 254, 0.14), 0 0 60px rgba(255, 0, 128, 0.12)',
+        boxSizing: 'border-box'
+    }
+},
+    React.createElement('form', {
+        onSubmit: handleApplySubmit,
+        style: {
+            position: 'relative',
+            width: '100%',
+            background: 'radial-gradient(circle at 0% 0%, rgba(28, 32, 52, 0.95) 0%, rgba(9, 10, 18, 0.98) 55%, rgba(5, 6, 11, 0.99) 100%)',
+            padding: 'clamp(26px, 5vw, 46px) clamp(20px, 4.5vw, 44px)',
+            borderRadius: 'clamp(22.5px, 4.5vw, 32.5px)',
+            backdropFilter: 'blur(32px)',
+            WebkitBackdropFilter: 'blur(32px)',
+            boxSizing: 'border-box',
+            overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 'clamp(14px, 3vw, 18px)'
+        }
+    },
+        // ✨ Subtle Cyber Grid Mesh Overlay
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                inset: 0,
+                backgroundImage: 'linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px)',
+                backgroundSize: '32px 32px',
+                maskImage: 'radial-gradient(circle at 30% 20%, black 25%, transparent 80%)',
+                WebkitMaskImage: 'radial-gradient(circle at 30% 20%, black 25%, transparent 80%)',
+                pointerEvents: 'none',
+                zIndex: 0
+            }
+        }),
+
+        // ✨ Multi-Layer Aurora Ambient Glows
+        React.createElement('div', {
+            style: {
+                position: 'absolute', top: '-100px', left: '-80px', width: '280px', height: '280px',
+                background: 'radial-gradient(circle, rgba(0,242,254,0.25), transparent 68%)',
+                filter: 'blur(32px)', pointerEvents: 'none', zIndex: 0
+            }
+        }),
+        React.createElement('div', {
+            style: {
+                position: 'absolute', bottom: '-100px', right: '-80px', width: '300px', height: '300px',
+                background: 'radial-gradient(circle, rgba(255,0,128,0.24), transparent 68%)',
+                filter: 'blur(35px)', pointerEvents: 'none', zIndex: 0
+            }
+        }),
+
+        // 💎 TOP TALENT PORTAL HEADER
+        React.createElement('div', { style: { position: 'relative', zIndex: 1, marginBottom: '6px' } },
+            React.createElement('div', {
                 style: {
-                    width: '100%',
-                    maxWidth: '600px',
-                    background: 'rgba(20, 20, 30, 0.65)',
-                    padding: 'clamp(20px, 5vw, 40px) clamp(16px, 4.5vw, 40px)', // Mobile par compact padding
-                    borderRadius: 'clamp(18px, 4vw, 24px)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                    boxShadow: '0 20px 50px rgba(0, 0, 0, 0.4)',
-                    backdropFilter: 'blur(15px)',
-                    WebkitBackdropFilter: 'blur(15px)',
-                    boxSizing: 'border-box',
-                    margin: '0 auto',
                     display: 'flex',
-                    flexDirection: 'column',
-                    gap: 'clamp(12px, 3vw, 16px)'
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '8px',
+                    marginBottom: '12px'
                 }
             },
-                React.createElement('div', { style: { width: '100%' } },
-                    React.createElement('label', {
-                        style: { ...labelStyle, fontSize: 'clamp(0.85rem, 3.2vw, 0.95rem)', display: 'block', marginBottom: '6px' }
-                    }, '👤 Full Name'),
-                    React.createElement('input', {
-                        name: 'name',
-                        type: 'text',
-                        required: true,
-                        style: { ...inputStyle, width: '100%', boxSizing: 'border-box', fontSize: 'clamp(0.9rem, 3.5vw, 1rem)', padding: 'clamp(10px, 3vw, 12px)' }
-                    })
-                ),
-                React.createElement('div', { style: { width: '100%' } },
-                    React.createElement('label', {
-                        style: { ...labelStyle, fontSize: 'clamp(0.85rem, 3.2vw, 0.95rem)', display: 'block', marginBottom: '6px' }
-                    }, '✉️ Email Address'),
-                    React.createElement('input', {
-                        name: 'email',
-                        type: 'email',
-                        required: true,
-                        style: { ...inputStyle, width: '100%', boxSizing: 'border-box', fontSize: 'clamp(0.9rem, 3.5vw, 1rem)', padding: 'clamp(10px, 3vw, 12px)' }
-                    })
-                ),
-                React.createElement('div', { style: { width: '100%' } },
-                    React.createElement('label', {
-                        style: { ...labelStyle, fontSize: 'clamp(0.85rem, 3.2vw, 0.95rem)', display: 'block', marginBottom: '6px' }
-                    }, '📞 Phone Number'),
-                    React.createElement('input', {
-                        name: 'phone',
-                        type: 'tel',
-                        required: true,
-                        style: { ...inputStyle, width: '100%', boxSizing: 'border-box', fontSize: 'clamp(0.9rem, 3.5vw, 1rem)', padding: 'clamp(10px, 3vw, 12px)' }
-                    })
-                ),
-                React.createElement('div', { style: { width: '100%' } },
-                    React.createElement('label', {
-                        style: { ...labelStyle, fontSize: 'clamp(0.85rem, 3.2vw, 0.95rem)', display: 'block', marginBottom: '6px' }
-                    }, '📍 Current Address'),
-                    React.createElement('textarea', {
-                        name: 'address',
-                        rows: 2,
-                        required: true,
-                        style: { ...inputStyle, width: '100%', boxSizing: 'border-box', fontSize: 'clamp(0.9rem, 3.5vw, 1rem)', padding: 'clamp(10px, 3vw, 12px)', resize: 'none' }
-                    })
-                ),
-                React.createElement('div', { style: { width: '100%' } },
-                    React.createElement('label', {
-                        style: { ...labelStyle, fontSize: 'clamp(0.85rem, 3.2vw, 0.95rem)', display: 'block', marginBottom: '6px' }
-                    }, '💼 Professional Experience'),
-                    React.createElement('textarea', {
-                        name: 'experience',
-                        rows: 4,
-                        placeholder: 'Apna relevant experience ya technical stack tafseel se likhein...',
-                        required: true,
-                        style: { ...inputStyle, width: '100%', boxSizing: 'border-box', fontSize: 'clamp(0.9rem, 3.5vw, 1rem)', padding: 'clamp(10px, 3vw, 12px)', resize: 'none' }
-                    })
-                ),
-
-                React.createElement('div', {
+                React.createElement('span', {
                     style: {
-                        display: 'flex',
-                        flexWrap: 'wrap', // Choti screens par buttons neatly stack honge
-                        gap: 'clamp(10px, 3vw, 15px)',
-                        marginTop: '8px',
-                        width: '100%'
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontSize: '10.5px',
+                        fontWeight: '800',
+                        letterSpacing: '1.6px',
+                        textTransform: 'uppercase',
+                        color: '#00f2fe',
+                        background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.14), rgba(122, 40, 255, 0.14))',
+                        border: '1px solid rgba(0, 242, 254, 0.3)',
+                        padding: '5px 13px',
+                        borderRadius: '50px',
+                        boxShadow: '0 4px 15px rgba(0, 242, 254, 0.12)'
+                    }
+                }, '✦ APEX TALENT PORTAL'),
+                React.createElement('span', {
+                    style: {
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontSize: '11px',
+                        fontWeight: '600',
+                        color: 'rgba(255,255,255,0.75)',
+                        background: 'rgba(255,255,255,0.04)',
+                        border: '1px solid rgba(0, 255, 136, 0.28)',
+                        padding: '4px 11px',
+                        borderRadius: '50px'
                     }
                 },
-                    React.createElement('button', {
-                        type: 'submit',
-                        className: 'card-btn',
+                    React.createElement('span', {
                         style: {
-                            flex: '2 1 180px', // Mobile par poori width le sake agar jagah kam ho
-                            padding: 'clamp(12px, 3.5vw, 14px) 16px',
-                            fontSize: 'clamp(0.88rem, 3.5vw, 1rem)',
-                            fontWeight: '700',
-                            background: 'linear-gradient(45deg, #00f2fe, #ff0080)',
-                            color: '#fff',
-                            border: 'none',
-                            borderRadius: '12px',
-                            cursor: 'pointer',
-                            boxShadow: '0 4px 15px rgba(0, 242, 254, 0.3)',
-                            whiteSpace: 'nowrap'
+                            width: '7px',
+                            height: '7px',
+                            borderRadius: '50%',
+                            background: '#00ff88',
+                            boxShadow: '0 0 10px #00ff88'
                         }
-                    }, 'Submit Application 🚀'),
-
-                    React.createElement('button', {
-                        type: 'button',
-                        className: 'card-btn',
-                        style: {
-                            flex: '1 1 100px',
-                            padding: 'clamp(12px, 3.5vw, 14px) 16px',
-                            fontSize: 'clamp(0.88rem, 3.5vw, 1rem)',
-                            background: 'transparent',
-                            color: 'rgba(255,255,255,0.6)',
-                            border: '1px solid rgba(255,255,255,0.2)',
-                            borderRadius: '12px',
-                            cursor: 'pointer'
-                        },
-                        onClick: () => setCurrentPage('available-jobs')
-                    }, 'Cancel')
+                    }),
+                    'Hiring Active'
                 )
+            ),
+            React.createElement('h2', {
+                style: {
+                    margin: '0 0 6px 0',
+                    fontSize: 'clamp(1.45rem, 4.5vw, 1.85rem)',
+                    fontWeight: '800',
+                    color: '#ffffff',
+                    letterSpacing: '-0.6px',
+                    lineHeight: '1.18'
+                }
+            }, 'Join The ', React.createElement('span', {
+                style: {
+                    background: 'linear-gradient(95deg, #00f2fe 0%, #9b5cff 50%, #ff0080 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent'
+                }
+            }, 'Apex Engineering Team')),
+            React.createElement('p', {
+                style: { margin: 0, fontSize: 'clamp(0.8rem, 3vw, 0.88rem)', color: 'rgba(255,255,255,0.52)', lineHeight: '1.5' }
+            }, 'Submit your profile below — our tech leads review every application directly.')
+        ),
+
+        // Full Name
+        React.createElement('div', { style: { width: '100%', position: 'relative', zIndex: 1 } },
+            React.createElement('label', {
+                style: {
+                    ...labelStyle,
+                    fontSize: 'clamp(0.8rem, 3vw, 0.88rem)',
+                    fontWeight: '700',
+                    letterSpacing: '0.4px',
+                    color: 'rgba(255,255,255,0.82)',
+                    display: 'block',
+                    marginBottom: '7px'
+                }
+            }, '👤 Full Name'),
+            React.createElement('input', {
+                name: 'name',
+                type: 'text',
+                placeholder: 'Enter your full name',
+                required: true,
+                style: {
+                    ...inputStyle,
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    fontSize: 'clamp(0.9rem, 3.5vw, 0.98rem)',
+                    padding: 'clamp(12px, 3vw, 14px) 16px',
+                    borderRadius: '14px',
+                    border: '1px solid rgba(255,255,255,0.09)',
+                    background: 'rgba(255,255,255,0.035)',
+                    boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.04)'
+                }
+            })
+        ),
+
+        // 2-Column Responsive Row: Email & Phone
+        React.createElement('div', {
+            style: {
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                gap: 'clamp(12px, 3vw, 14px)',
+                width: '100%',
+                position: 'relative',
+                zIndex: 1
+            }
+        },
+            React.createElement('div', { style: { width: '100%' } },
+                React.createElement('label', {
+                    style: {
+                        ...labelStyle,
+                        fontSize: 'clamp(0.8rem, 3vw, 0.88rem)',
+                        fontWeight: '700',
+                        letterSpacing: '0.4px',
+                        color: 'rgba(255,255,255,0.82)',
+                        display: 'block',
+                        marginBottom: '7px'
+                    }
+                }, '✉️ Email Address'),
+                React.createElement('input', {
+                    name: 'email',
+                    type: 'email',
+                    placeholder: 'you@example.com',
+                    required: true,
+                    style: {
+                        ...inputStyle,
+                        width: '100%',
+                        boxSizing: 'border-box',
+                        fontSize: 'clamp(0.9rem, 3.5vw, 0.98rem)',
+                        padding: 'clamp(12px, 3vw, 14px) 16px',
+                        borderRadius: '14px',
+                        border: '1px solid rgba(255,255,255,0.09)',
+                        background: 'rgba(255,255,255,0.035)',
+                        boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.04)'
+                    }
+                })
+            ),
+            React.createElement('div', { style: { width: '100%' } },
+                React.createElement('label', {
+                    style: {
+                        ...labelStyle,
+                        fontSize: 'clamp(0.8rem, 3vw, 0.88rem)',
+                        fontWeight: '700',
+                        letterSpacing: '0.4px',
+                        color: 'rgba(255,255,255,0.82)',
+                        display: 'block',
+                        marginBottom: '7px'
+                    }
+                }, '📞 Phone / WhatsApp Number'),
+                React.createElement('input', {
+                    name: 'phone',
+                    type: 'tel',
+                    placeholder: '+92 300 0000000',
+                    required: true,
+                    style: {
+                        ...inputStyle,
+                        width: '100%',
+                        boxSizing: 'border-box',
+                        fontSize: 'clamp(0.9rem, 3.5vw, 0.98rem)',
+                        padding: 'clamp(12px, 3vw, 14px) 16px',
+                        borderRadius: '14px',
+                        border: '1px solid rgba(255,255,255,0.09)',
+                        background: 'rgba(255,255,255,0.035)',
+                        boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.04)'
+                    }
+                })
             )
+        ),
+
+        // Current Address
+        React.createElement('div', { style: { width: '100%', position: 'relative', zIndex: 1 } },
+            React.createElement('label', {
+                style: {
+                    ...labelStyle,
+                    fontSize: 'clamp(0.8rem, 3vw, 0.88rem)',
+                    fontWeight: '700',
+                    letterSpacing: '0.4px',
+                    color: 'rgba(255,255,255,0.82)',
+                    display: 'block',
+                    marginBottom: '7px'
+                }
+            }, '📍 Current Address / City'),
+            React.createElement('textarea', {
+                name: 'address',
+                rows: 2,
+                placeholder: 'City, Country or full residential address...',
+                required: true,
+                style: {
+                    ...inputStyle,
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    fontSize: 'clamp(0.9rem, 3.5vw, 0.98rem)',
+                    padding: 'clamp(12px, 3vw, 14px) 16px',
+                    borderRadius: '14px',
+                    border: '1px solid rgba(255,255,255,0.09)',
+                    background: 'rgba(255,255,255,0.035)',
+                    boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.04)',
+                    resize: 'none',
+                    lineHeight: '1.5'
+                }
+            })
+        ),
+
+        // Professional Experience
+        React.createElement('div', { style: { width: '100%', position: 'relative', zIndex: 1 } },
+            React.createElement('label', {
+                style: {
+                    ...labelStyle,
+                    fontSize: 'clamp(0.8rem, 3vw, 0.88rem)',
+                    fontWeight: '700',
+                    letterSpacing: '0.4px',
+                    color: 'rgba(255,255,255,0.82)',
+                    display: 'block',
+                    marginBottom: '7px'
+                }
+            }, '💼 Professional Experience & Tech Stack'),
+            React.createElement('textarea', {
+                name: 'experience',
+                rows: 4,
+                placeholder: 'Apna relevant experience, portfolio links ya technical stack tafseel se likhein...',
+                required: true,
+                style: {
+                    ...inputStyle,
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    fontSize: 'clamp(0.9rem, 3.5vw, 0.98rem)',
+                    padding: 'clamp(12px, 3vw, 14px) 16px',
+                    borderRadius: '16px',
+                    border: '1px solid rgba(255,255,255,0.09)',
+                    background: 'rgba(255,255,255,0.035)',
+                    boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.04)',
+                    resize: 'none',
+                    lineHeight: '1.55'
+                }
+            })
+        ),
+
+        // Action Buttons Row
+        React.createElement('div', {
+            style: {
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: 'clamp(10px, 3vw, 14px)',
+                marginTop: '10px',
+                width: '100%',
+                position: 'relative',
+                zIndex: 1
+            }
+        },
+            React.createElement('button', {
+                type: 'submit',
+                className: 'card-btn',
+                style: {
+                    flex: '2 1 200px',
+                    padding: 'clamp(14px, 3.5vw, 16px) 20px',
+                    fontSize: 'clamp(0.92rem, 3.5vw, 1.02rem)',
+                    fontWeight: '800',
+                    letterSpacing: '0.5px',
+                    background: 'linear-gradient(135deg, #00f2fe 0%, #6e2bff 50%, #ff0080 100%)',
+                    color: '#ffffff',
+                    border: '1px solid rgba(255,255,255,0.32)',
+                    borderRadius: '14px',
+                    cursor: 'pointer',
+                    boxShadow: '0 15px 35px rgba(255, 0, 128, 0.35), 0 0 25px rgba(0, 242, 254, 0.25), inset 0 1px 1px rgba(255,255,255,0.4)',
+                    whiteSpace: 'nowrap'
+                }
+            }, 'Submit Application 🚀'),
+
+            React.createElement('button', {
+                type: 'button',
+                className: 'card-btn',
+                style: {
+                    flex: '1 1 110px',
+                    padding: 'clamp(14px, 3.5vw, 16px) 18px',
+                    fontSize: 'clamp(0.9rem, 3.5vw, 0.98rem)',
+                    fontWeight: '600',
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    color: 'rgba(255,255,255,0.72)',
+                    border: '1px solid rgba(255,255,255,0.14)',
+                    borderRadius: '14px',
+                    cursor: 'pointer',
+                    backdropFilter: 'blur(10px)',
+                    WebkitBackdropFilter: 'blur(10px)'
+                },
+                onClick: () => setCurrentPage('available-jobs')
+            }, '← Cancel')
+        ),
+
+        // Bottom Trust & Privacy Micro-Bar
+        React.createElement('div', {
+            style: {
+                position: 'relative',
+                zIndex: 1,
+                marginTop: '4px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '12px',
+                flexWrap: 'wrap',
+                fontSize: '11px',
+                color: 'rgba(255, 255, 255, 0.42)'
+            }
+        },
+            React.createElement('span', null, '🔒 Confidential Review'),
+            React.createElement('span', { style: { opacity: 0.3 } }, '•'),
+            React.createElement('span', null, '⚡ Fast-Track Shortlisting'),
+            React.createElement('span', { style: { opacity: 0.3 } }, '•'),
+            React.createElement('span', null, '🌍 Remote-First Culture')
+        )
+    )
+)
         );
     } else if (currentPage === 'contact-us-form') {
 
@@ -14448,100 +14711,410 @@ const QuickKitApp = () => {
 
             // 🚀 PREMIUM UNIFIED CARD — FORM + IMAGE EK HI GLASS CONTAINER MEIN
             React.createElement('div', {
+    style: {
+        position: 'relative',
+        width: '100%',
+        maxWidth: '1100px',
+        padding: '1.5px',
+        borderRadius: '34px',
+        background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.55) 0%, rgba(122, 40, 255, 0.25) 45%, rgba(255, 0, 128, 0.55) 100%)',
+        boxShadow: '0 40px 100px -15px rgba(0, 0, 0, 0.92), 0 0 60px rgba(0, 242, 254, 0.14), 0 0 60px rgba(255, 0, 128, 0.12)'
+    }
+},
+    React.createElement('div', {
+        style: {
+            position: 'relative',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'stretch',
+            width: '100%',
+            borderRadius: '32.5px',
+            overflow: 'hidden',
+            background: 'radial-gradient(circle at 0% 0%, rgba(28, 32, 52, 0.94) 0%, rgba(9, 10, 18, 0.98) 55%, rgba(5, 6, 11, 0.99) 100%)',
+            backdropFilter: 'blur(32px)',
+            WebkitBackdropFilter: 'blur(32px)'
+        }
+    },
+        // ✨ Subtle Cyber Grid Mesh Overlay
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                inset: 0,
+                backgroundImage: 'linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px)',
+                backgroundSize: '32px 32px',
+                maskImage: 'radial-gradient(circle at 30% 30%, black 20%, transparent 75%)',
+                WebkitMaskImage: 'radial-gradient(circle at 30% 30%, black 20%, transparent 75%)',
+                pointerEvents: 'none',
+                zIndex: 0
+            }
+        }),
+
+        // ✨ Multi-Layer Aurora Ambient Glows
+        React.createElement('div', {
+            style: {
+                position: 'absolute', top: '-110px', left: '-90px', width: '320px', height: '320px',
+                background: 'radial-gradient(circle, rgba(0,242,254,0.26), transparent 68%)',
+                filter: 'blur(32px)', pointerEvents: 'none', zIndex: 0
+            }
+        }),
+        React.createElement('div', {
+            style: {
+                position: 'absolute', top: '35%', left: '38%', width: '240px', height: '240px',
+                background: 'radial-gradient(circle, rgba(122,40,255,0.18), transparent 70%)',
+                filter: 'blur(40px)', pointerEvents: 'none', zIndex: 0
+            }
+        }),
+        React.createElement('div', {
+            style: {
+                position: 'absolute', bottom: '-110px', right: '-90px', width: '340px', height: '340px',
+                background: 'radial-gradient(circle, rgba(255,0,128,0.25), transparent 68%)',
+                filter: 'blur(35px)', pointerEvents: 'none', zIndex: 0
+            }
+        }),
+
+        // 💎 LEFT: ULTRA-LUXURY CONTACT FORM
+        React.createElement('form', {
+            onSubmit: handleFormSubmit,
+            style: {
+                flex: '1 1 480px',
+                padding: '48px 44px',
+                boxSizing: 'border-box',
+                position: 'relative',
+                zIndex: 2
+            }
+        },
+            // Top Brand & Direct Concierge Header
+            React.createElement('div', { style: { marginBottom: '26px' } },
+                React.createElement('div', {
+                    style: {
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        fontSize: '10.5px',
+                        fontWeight: '800',
+                        letterSpacing: '1.8px',
+                        textTransform: 'uppercase',
+                        color: '#00f2fe',
+                        background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.14), rgba(122, 40, 255, 0.14))',
+                        border: '1px solid rgba(0, 242, 254, 0.3)',
+                        padding: '6px 14px',
+                        borderRadius: '50px',
+                        marginBottom: '12px',
+                        boxShadow: '0 4px 15px rgba(0, 242, 254, 0.12)'
+                    }
+                }, '✦ APEX DIRECT CONCIERGE'),
+                React.createElement('h2', {
+                    style: {
+                        margin: '0 0 8px 0',
+                        fontSize: '29px',
+                        fontWeight: '800',
+                        color: '#ffffff',
+                        letterSpacing: '-0.7px',
+                        lineHeight: '1.15'
+                    }
+                }, 'Connect With ', React.createElement('span', {
+                    style: {
+                        background: 'linear-gradient(95deg, #00f2fe 0%, #9b5cff 50%, #ff0080 100%)',
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent'
+                    }
+                }, 'Apex Engineering')),
+                React.createElement('p', {
+                    style: { margin: 0, fontSize: '13.5px', color: 'rgba(255,255,255,0.52)', lineHeight: '1.5' }
+                }, 'Have a custom vision or technical question? Drop a direct brief below.')
+            ),
+
+            React.createElement('input', { type: 'hidden', name: '_subject', value: 'New Message from Apex Code Contact Form!' }),
+
+            // 2-Column Row: Name & Email
+            React.createElement('div', {
                 style: {
-                    position: 'relative',
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'stretch',
-                    width: '100%',
-                    maxWidth: '1000px',
-                    borderRadius: '28px',
-                    overflow: 'hidden',
-                    background: 'linear-gradient(145deg, rgba(25,25,38,0.75), rgba(10,10,16,0.85))',
-                    border: '1px solid rgba(255,255,255,0.12)',
-                    boxShadow: '0 25px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08)',
-                    backdropFilter: 'blur(20px)',
-                    WebkitBackdropFilter: 'blur(20px)'
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))',
+                    gap: '12px'
                 }
             },
-                // ✨ Ambient glow blobs — premium lighting touch
-                React.createElement('div', {
+                React.createElement('input', {
+                    type: 'text',
+                    name: 'Name',
+                    placeholder: '👤 Your Full Name',
+                    required: true,
                     style: {
-                        position: 'absolute', top: '-70px', left: '-70px', width: '200px', height: '200px',
-                        background: 'radial-gradient(circle, rgba(0,242,254,0.25), transparent 70%)',
-                        filter: 'blur(10px)', pointerEvents: 'none', zIndex: 0
+                        ...inputStyle,
+                        borderRadius: '14px',
+                        border: '1px solid rgba(255,255,255,0.09)',
+                        background: 'rgba(255,255,255,0.035)',
+                        boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.04)'
                     }
                 }),
-                React.createElement('div', {
+                React.createElement('input', {
+                    type: 'email',
+                    name: 'Email',
+                    placeholder: '✉️ Your Email Address',
+                    required: true,
                     style: {
-                        position: 'absolute', bottom: '-80px', right: '-80px', width: '220px', height: '220px',
-                        background: 'radial-gradient(circle, rgba(255,0,128,0.22), transparent 70%)',
-                        filter: 'blur(15px)', pointerEvents: 'none', zIndex: 0
+                        ...inputStyle,
+                        borderRadius: '14px',
+                        border: '1px solid rgba(255,255,255,0.09)',
+                        background: 'rgba(255,255,255,0.035)',
+                        boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.04)'
                     }
-                }),
+                })
+            ),
 
-                // 💎 LEFT: FORM
-                React.createElement('form', {
-                    onSubmit: handleFormSubmit,
+            // Message Textarea
+            React.createElement('textarea', {
+                name: 'Message',
+                placeholder: '💬 Type your message or project idea here...',
+                rows: '5',
+                required: true,
+                style: {
+                    ...inputStyle,
+                    resize: 'none',
+                    borderRadius: '16px',
+                    border: '1px solid rgba(255,255,255,0.09)',
+                    background: 'rgba(255,255,255,0.035)',
+                    boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.04)',
+                    lineHeight: '1.55'
+                }
+            }),
+
+            // Ultra-Luxury CTA Button
+            React.createElement('button', {
+                type: 'submit',
+                className: 'card-btn',
+                style: {
+                    width: '100%',
+                    marginTop: '16px',
+                    padding: '17px 24px',
+                    fontSize: '16.5px',
+                    fontWeight: '800',
+                    letterSpacing: '0.6px',
+                    background: 'linear-gradient(135deg, #00f2fe 0%, #6e2bff 50%, #ff0080 100%)',
+                    color: '#ffffff',
+                    border: '1px solid rgba(255,255,255,0.32)',
+                    borderRadius: '15px',
+                    cursor: 'pointer',
+                    boxShadow: '0 15px 35px rgba(255, 0, 128, 0.38), 0 0 25px rgba(0, 242, 254, 0.28), inset 0 1px 1px rgba(255,255,255,0.4)'
+                }
+            }, 'Send Message 🚀'),
+
+            // Trust & Response Micro-Bar
+            React.createElement('div', {
+                style: {
+                    marginTop: '16px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '14px',
+                    flexWrap: 'wrap',
+                    fontSize: '11.5px',
+                    color: 'rgba(255, 255, 255, 0.45)'
+                }
+            },
+                React.createElement('span', null, '🔒 Strict NDA Privacy'),
+                React.createElement('span', { style: { opacity: 0.3 } }, '•'),
+                React.createElement('span', null, '⚡ Avg. Reply < 30 Mins'),
+                React.createElement('span', { style: { opacity: 0.3 } }, '•'),
+                React.createElement('span', null, '🌍 Global Support')
+            )
+        ),
+
+        // 🎨 RIGHT: CINEMATIC ABSTRACT VISUAL + EXECUTIVE SUPPORT HUD
+        React.createElement('div', {
+            style: {
+                flex: '1 1 420px',
+                minHeight: '500px',
+                position: 'relative',
+                zIndex: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                padding: '34px',
+                boxSizing: 'border-box',
+                borderLeft: '1px solid rgba(255, 255, 255, 0.07)'
+            }
+        },
+            React.createElement('img', {
+                src: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85',
+                alt: 'Apex Code Tech Contact Illustration',
+                style: {
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    filter: 'brightness(0.72) contrast(1.22) saturate(1.18)',
+                    zIndex: -2
+                }
+            }),
+            React.createElement('div', {
+                style: {
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(110deg, rgba(9, 10, 18, 0.97) 0%, rgba(9, 10, 18, 0.4) 48%, rgba(9, 10, 18, 0.82) 100%)',
+                    zIndex: -1
+                }
+            }),
+
+            // Top Row: Response Badge & Live Desk Status
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '10px'
+                }
+            },
+                React.createElement('div', {
                     style: {
-                        flex: '1 1 400px',
-                        padding: '48px 42px',
-                        boxSizing: 'border-box',
-                        position: 'relative',
-                        zIndex: 1
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '7px',
+                        padding: '7px 14px',
+                        borderRadius: '50px',
+                        background: 'rgba(10, 12, 22, 0.72)',
+                        border: '1px solid rgba(255, 255, 255, 0.14)',
+                        backdropFilter: 'blur(14px)',
+                        WebkitBackdropFilter: 'blur(14px)',
+                        color: '#00f2fe',
+                        fontSize: '11.5px',
+                        fontWeight: '700'
+                    }
+                }, '⚡ ', React.createElement('span', { style: { color: '#fff', fontWeight: '600' } }, 'Direct Founder & Dev Desk')),
+
+                React.createElement('div', {
+                    style: {
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        padding: '7px 15px',
+                        borderRadius: '50px',
+                        background: 'rgba(10, 12, 22, 0.72)',
+                        border: '1px solid rgba(0, 255, 136, 0.3)',
+                        backdropFilter: 'blur(14px)',
+                        WebkitBackdropFilter: 'blur(14px)',
+                        color: '#fff',
+                        fontSize: '11.5px',
+                        fontWeight: '600'
                     }
                 },
-                    React.createElement('input', { type: 'hidden', name: '_subject', value: 'New Message from Apex Code Contact Form!' }),
-
-                    React.createElement('input', { type: 'text', name: 'Name', placeholder: '👤 Your Full Name', required: true, style: inputStyle }),
-                    React.createElement('input', { type: 'email', name: 'Email', placeholder: '✉️ Your Email Address', required: true, style: inputStyle }),
-                    React.createElement('textarea', { name: 'Message', placeholder: '💬 Type your message here...', rows: '5', required: true, style: { ...inputStyle, resize: 'none' } }),
-
-                    React.createElement('button', {
-                        type: 'submit',
-                        className: 'card-btn',
+                    React.createElement('span', {
                         style: {
-                            width: '100%', marginTop: '25px', padding: '14px', fontSize: '18px', fontWeight: '600',
-                            background: 'linear-gradient(45deg, #00f2fe, #ff0080)', color: '#fff', border: 'none',
-                            borderRadius: '12px', cursor: 'pointer', boxShadow: '0 4px 15px rgba(255, 0, 128, 0.35)'
+                            width: '8px',
+                            height: '8px',
+                            borderRadius: '50%',
+                            background: '#00ff88',
+                            boxShadow: '0 0 12px #00ff88'
                         }
-                    }, 'Send Message 🚀')
+                    }),
+                    'Team Online Now'
+                )
+            ),
+
+            // Bottom Floating Glass Executive Contact Card
+            React.createElement('div', {
+                style: {
+                    marginTop: 'auto',
+                    padding: '26px',
+                    borderRadius: '24px',
+                    background: 'linear-gradient(160deg, rgba(20, 23, 38, 0.78) 0%, rgba(10, 11, 19, 0.88) 100%)',
+                    border: '1px solid rgba(255, 255, 255, 0.16)',
+                    backdropFilter: 'blur(22px)',
+                    WebkitBackdropFilter: 'blur(22px)',
+                    boxShadow: '0 25px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18)'
+                }
+            },
+                React.createElement('div', {
+                    style: {
+                        fontSize: '11px',
+                        fontWeight: '800',
+                        color: '#00f2fe',
+                        letterSpacing: '1.5px',
+                        textTransform: 'uppercase',
+                        marginBottom: '6px'
+                    }
+                }, 'APEX CODE HQ'),
+                React.createElement('h3', {
+                    style: {
+                        margin: '0 0 16px 0',
+                        fontSize: '20px',
+                        fontWeight: '800',
+                        color: '#ffffff',
+                        lineHeight: '1.3',
+                        letterSpacing: '-0.3px'
+                    }
+                }, 'From First Concept to Production Launch — Zero Friction.'),
+
+                // 3 Support Channel Metrics
+                React.createElement('div', {
+                    style: {
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(3, 1fr)',
+                        gap: '10px',
+                        padding: '12px',
+                        marginBottom: '16px',
+                        borderRadius: '14px',
+                        background: 'rgba(255, 255, 255, 0.04)',
+                        border: '1px solid rgba(255, 255, 255, 0.07)',
+                        textAlign: 'center'
+                    }
+                },
+                    React.createElement('div', null,
+                        React.createElement('div', { style: { fontSize: '15px', fontWeight: '800', color: '#00f2fe' } }, '< 30m'),
+                        React.createElement('div', { style: { fontSize: '10px', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', letterSpacing: '0.5px' } }, 'Response')
+                    ),
+                    React.createElement('div', { style: { borderLeft: '1px solid rgba(255,255,255,0.08)', borderRight: '1px solid rgba(255,255,255,0.08)' } },
+                        React.createElement('div', { style: { fontSize: '15px', fontWeight: '800', color: '#ffffff' } }, 'Free'),
+                        React.createElement('div', { style: { fontSize: '10px', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', letterSpacing: '0.5px' } }, 'Consultation')
+                    ),
+                    React.createElement('div', null,
+                        React.createElement('div', { style: { fontSize: '15px', fontWeight: '800', color: '#ff4da6' } }, '100%'),
+                        React.createElement('div', { style: { fontSize: '10px', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', letterSpacing: '0.5px' } }, 'Confidential')
+                    )
                 ),
 
-                // 🎨 RIGHT: IMAGE
+                // Expertise Tags
                 React.createElement('div', {
                     style: {
-                        flex: '1 1 380px',
-                        minHeight: '420px',
-                        position: 'relative',
-                        zIndex: 1
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: '8px'
                     }
                 },
-                    React.createElement('img', {
-                        src: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
-                        alt: 'Apex Code Tech Contact Illustration',
-                        style: {
-                            position: 'absolute', inset: 0,
-                            width: '100%', height: '100%',
-                            objectFit: 'cover',
-                            filter: 'brightness(0.85) contrast(1.15) saturate(1.1)'
-                        }
-                    }),
-                    React.createElement('div', {
-                        style: {
-                            position: 'absolute', inset: 0,
-                            background: 'linear-gradient(100deg, rgba(12,12,20,0.9) 0%, rgba(12,12,20,0.15) 35%, transparent 60%)'
-                        }
-                    }),
-                    React.createElement('div', {
-                        style: {
-                            position: 'absolute', bottom: 0, left: 0, right: 0, height: '3px',
-                            background: 'linear-gradient(90deg, #00f2fe, #ff0080)',
-                            opacity: 0.6
-                        }
-                    })
+                    ['💡 Free Project Audit', '🤝 Custom Quotes', '🛡️ Dedicated Support'].map((item, idx) =>
+                        React.createElement('span', {
+                            key: idx,
+                            style: {
+                                fontSize: '11px',
+                                fontWeight: '600',
+                                color: 'rgba(255,255,255,0.88)',
+                                background: 'rgba(255,255,255,0.06)',
+                                border: '1px solid rgba(255,255,255,0.1)',
+                                padding: '6px 11px',
+                                borderRadius: '10px'
+                            }
+                        }, item)
+                    )
                 )
-            ) // Unified Card ends here
+            ),
+
+            // Bottom Neon Accent Bar
+            React.createElement('div', {
+                style: {
+                    position: 'absolute',
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    height: '3px',
+                    background: 'linear-gradient(90deg, #00f2fe, #7a28ff, #ff0080)',
+                    opacity: 0.9
+                }
+            })
+        )
+    )
+) // Unified Card ends here
         );
         // 1️⃣ CONTACT US MAIN PAGE (AB IS MEIN 2 CARDS HONGAY)
         // 1️⃣ CONTACT US MAIN PAGE (AB IS MEIN 2 CARDS HONGAY)
@@ -14992,100 +15565,410 @@ const QuickKitApp = () => {
 
             // 🚀 PREMIUM UNIFIED CARD — FORM + IMAGE EK HI GLASS CONTAINER MEIN
             React.createElement('div', {
+    style: {
+        position: 'relative',
+        width: '100%',
+        maxWidth: '1100px',
+        padding: '1.5px',
+        borderRadius: '34px',
+        background: 'linear-gradient(135deg, rgba(255, 0, 128, 0.6) 0%, rgba(255, 59, 48, 0.3) 45%, rgba(255, 140, 0, 0.6) 100%)',
+        boxShadow: '0 40px 100px -15px rgba(0, 0, 0, 0.92), 0 0 60px rgba(255, 0, 128, 0.16), 0 0 60px rgba(255, 140, 0, 0.14)'
+    }
+},
+    React.createElement('div', {
+        style: {
+            position: 'relative',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'stretch',
+            width: '100%',
+            borderRadius: '32.5px',
+            overflow: 'hidden',
+            background: 'radial-gradient(circle at 0% 0%, rgba(42, 18, 26, 0.95) 0%, rgba(15, 8, 12, 0.98) 55%, rgba(8, 5, 7, 0.99) 100%)',
+            backdropFilter: 'blur(32px)',
+            WebkitBackdropFilter: 'blur(32px)'
+        }
+    },
+        // ✨ Subtle Cyber Grid Mesh Overlay
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                inset: 0,
+                backgroundImage: 'linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px)',
+                backgroundSize: '32px 32px',
+                maskImage: 'radial-gradient(circle at 30% 30%, black 20%, transparent 75%)',
+                WebkitMaskImage: 'radial-gradient(circle at 30% 30%, black 20%, transparent 75%)',
+                pointerEvents: 'none',
+                zIndex: 0
+            }
+        }),
+
+        // ✨ Multi-Layer Crimson & Amber Ambient Glows
+        React.createElement('div', {
+            style: {
+                position: 'absolute', top: '-110px', left: '-90px', width: '320px', height: '320px',
+                background: 'radial-gradient(circle, rgba(255, 0, 128, 0.28), transparent 68%)',
+                filter: 'blur(32px)', pointerEvents: 'none', zIndex: 0
+            }
+        }),
+        React.createElement('div', {
+            style: {
+                position: 'absolute', top: '35%', left: '38%', width: '240px', height: '240px',
+                background: 'radial-gradient(circle, rgba(255, 59, 48, 0.18), transparent 70%)',
+                filter: 'blur(40px)', pointerEvents: 'none', zIndex: 0
+            }
+        }),
+        React.createElement('div', {
+            style: {
+                position: 'absolute', bottom: '-110px', right: '-90px', width: '340px', height: '340px',
+                background: 'radial-gradient(circle, rgba(255, 140, 0, 0.26), transparent 68%)',
+                filter: 'blur(35px)', pointerEvents: 'none', zIndex: 0
+            }
+        }),
+
+        // 💎 LEFT: PRIORITY ESCALATION & RESOLUTION FORM
+        React.createElement('form', {
+            onSubmit: handleFormSubmit,
+            style: {
+                flex: '1 1 480px',
+                padding: '48px 44px',
+                boxSizing: 'border-box',
+                position: 'relative',
+                zIndex: 2
+            }
+        },
+            // Top Priority Escalation Header
+            React.createElement('div', { style: { marginBottom: '26px' } },
+                React.createElement('div', {
+                    style: {
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        fontSize: '10.5px',
+                        fontWeight: '800',
+                        letterSpacing: '1.8px',
+                        textTransform: 'uppercase',
+                        color: '#ff4d94',
+                        background: 'linear-gradient(90deg, rgba(255, 0, 128, 0.16), rgba(255, 140, 0, 0.16))',
+                        border: '1px solid rgba(255, 0, 128, 0.35)',
+                        padding: '6px 14px',
+                        borderRadius: '50px',
+                        marginBottom: '12px',
+                        boxShadow: '0 4px 15px rgba(255, 0, 128, 0.14)'
+                    }
+                }, '🚨 APEX EXECUTIVE ESCALATION'),
+                React.createElement('h2', {
+                    style: {
+                        margin: '0 0 8px 0',
+                        fontSize: '29px',
+                        fontWeight: '800',
+                        color: '#ffffff',
+                        letterSpacing: '-0.7px',
+                        lineHeight: '1.15'
+                    }
+                }, 'Priority Issue ', React.createElement('span', {
+                    style: {
+                        background: 'linear-gradient(95deg, #ff0080 0%, #ff4b2b 50%, #ff8c00 100%)',
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent'
+                    }
+                }, 'Resolution Desk')),
+                React.createElement('p', {
+                    style: { margin: 0, fontSize: '13.5px', color: 'rgba(255,255,255,0.52)', lineHeight: '1.5' }
+                }, 'Direct escalation to senior engineering & management — fast-tracked action guaranteed.')
+            ),
+
+            React.createElement('input', { type: 'hidden', name: '_subject', value: 'URGENT: New Complaint Lodged on Apex Code!' }),
+
+            // 2-Column Row: Complainant Name & Email
+            React.createElement('div', {
                 style: {
-                    position: 'relative',
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'stretch',
-                    width: '100%',
-                    maxWidth: '1000px',
-                    borderRadius: '28px',
-                    overflow: 'hidden',
-                    background: 'linear-gradient(145deg, rgba(35,18,22,0.78), rgba(12,8,10,0.88))',
-                    border: '1px solid rgba(255, 0, 128, 0.18)',
-                    boxShadow: '0 25px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)',
-                    backdropFilter: 'blur(20px)',
-                    WebkitBackdropFilter: 'blur(20px)'
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))',
+                    gap: '12px'
                 }
             },
-                // ✨ Ambient glow blobs — red/orange theme
-                React.createElement('div', {
+                React.createElement('input', {
+                    type: 'text',
+                    name: 'Complainant_Name',
+                    placeholder: '👤 Your Full Name',
+                    required: true,
                     style: {
-                        position: 'absolute', top: '-70px', left: '-70px', width: '200px', height: '200px',
-                        background: 'radial-gradient(circle, rgba(255,0,128,0.25), transparent 70%)',
-                        filter: 'blur(10px)', pointerEvents: 'none', zIndex: 0
+                        ...inputStyle,
+                        borderRadius: '14px',
+                        border: '1px solid rgba(255, 0, 128, 0.16)',
+                        background: 'rgba(255, 255, 255, 0.035)',
+                        boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.04)'
                     }
                 }),
-                React.createElement('div', {
+                React.createElement('input', {
+                    type: 'email',
+                    name: 'Complainant_Email',
+                    placeholder: '✉️ Your Email Address',
+                    required: true,
                     style: {
-                        position: 'absolute', bottom: '-80px', right: '-80px', width: '220px', height: '220px',
-                        background: 'radial-gradient(circle, rgba(255,140,0,0.22), transparent 70%)',
-                        filter: 'blur(15px)', pointerEvents: 'none', zIndex: 0
+                        ...inputStyle,
+                        borderRadius: '14px',
+                        border: '1px solid rgba(255, 0, 128, 0.16)',
+                        background: 'rgba(255, 255, 255, 0.035)',
+                        boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.04)'
                     }
-                }),
+                })
+            ),
 
-                // 💎 LEFT: FORM
-                React.createElement('form', {
-                    onSubmit: handleFormSubmit,
+            // Complaint Details Textarea
+            React.createElement('textarea', {
+                name: 'Complaint_Details',
+                placeholder: '⚠️ Describe your complaint/issue in detail...',
+                rows: '6',
+                required: true,
+                style: {
+                    ...inputStyle,
+                    resize: 'none',
+                    borderRadius: '16px',
+                    border: '1px solid rgba(255, 0, 128, 0.16)',
+                    background: 'rgba(255, 255, 255, 0.035)',
+                    boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.04)',
+                    lineHeight: '1.55'
+                }
+            }),
+
+            // Ultra-Luxury Urgent CTA Button
+            React.createElement('button', {
+                type: 'submit',
+                className: 'card-btn',
+                style: {
+                    width: '100%',
+                    marginTop: '16px',
+                    padding: '17px 24px',
+                    fontSize: '16.5px',
+                    fontWeight: '800',
+                    letterSpacing: '0.6px',
+                    background: 'linear-gradient(135deg, #ff0080 0%, #ff3b30 50%, #ff8c00 100%)',
+                    color: '#ffffff',
+                    border: '1px solid rgba(255,255,255,0.32)',
+                    borderRadius: '15px',
+                    cursor: 'pointer',
+                    boxShadow: '0 15px 35px rgba(255, 0, 128, 0.42), 0 0 25px rgba(255, 140, 0, 0.28), inset 0 1px 1px rgba(255,255,255,0.4)'
+                }
+            }, 'Submit Complaint 🚨'),
+
+            // Accountability & SLA Micro-Bar
+            React.createElement('div', {
+                style: {
+                    marginTop: '16px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '14px',
+                    flexWrap: 'wrap',
+                    fontSize: '11.5px',
+                    color: 'rgba(255, 255, 255, 0.45)'
+                }
+            },
+                React.createElement('span', null, '⚡ Urgent Ticket Flagged'),
+                React.createElement('span', { style: { opacity: 0.3 } }, '•'),
+                React.createElement('span', null, '🛡️ Direct Admin Review'),
+                React.createElement('span', { style: { opacity: 0.3 } }, '•'),
+                React.createElement('span', null, '⏱️ < 1 Hr Action SLA')
+            )
+        ),
+
+        // 🎨 RIGHT: CINEMATIC TECH HARDWARE VISUAL + RAPID RESPONSE HUD
+        React.createElement('div', {
+            style: {
+                flex: '1 1 420px',
+                minHeight: '510px',
+                position: 'relative',
+                zIndex: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                padding: '34px',
+                boxSizing: 'border-box',
+                borderLeft: '1px solid rgba(255, 0, 128, 0.12)'
+            }
+        },
+            React.createElement('img', {
+                src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85',
+                alt: 'Apex Code Complaint Support Illustration',
+                style: {
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    filter: 'brightness(0.68) contrast(1.22) saturate(1.12) sepia(0.16)',
+                    zIndex: -2
+                }
+            }),
+            React.createElement('div', {
+                style: {
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(110deg, rgba(16, 8, 12, 0.97) 0%, rgba(16, 8, 12, 0.44) 48%, rgba(16, 8, 12, 0.84) 100%)',
+                    zIndex: -1
+                }
+            }),
+
+            // Top Row: Priority Level & Live Response Status
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '10px'
+                }
+            },
+                React.createElement('div', {
                     style: {
-                        flex: '1 1 400px',
-                        padding: '48px 42px',
-                        boxSizing: 'border-box',
-                        position: 'relative',
-                        zIndex: 1
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '7px',
+                        padding: '7px 14px',
+                        borderRadius: '50px',
+                        background: 'rgba(18, 9, 13, 0.75)',
+                        border: '1px solid rgba(255, 140, 0, 0.3)',
+                        backdropFilter: 'blur(14px)',
+                        WebkitBackdropFilter: 'blur(14px)',
+                        color: '#ff9f1c',
+                        fontSize: '11.5px',
+                        fontWeight: '700'
+                    }
+                }, '⚡ ', React.createElement('span', { style: { color: '#fff', fontWeight: '600' } }, 'High-Priority Escalation')),
+
+                React.createElement('div', {
+                    style: {
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        padding: '7px 15px',
+                        borderRadius: '50px',
+                        background: 'rgba(18, 9, 13, 0.75)',
+                        border: '1px solid rgba(255, 0, 128, 0.35)',
+                        backdropFilter: 'blur(14px)',
+                        WebkitBackdropFilter: 'blur(14px)',
+                        color: '#fff',
+                        fontSize: '11.5px',
+                        fontWeight: '600'
                     }
                 },
-                    React.createElement('input', { type: 'hidden', name: '_subject', value: 'URGENT: New Complaint Lodged on Apex Code!' }),
-
-                    React.createElement('input', { type: 'text', name: 'Complainant_Name', placeholder: '👤 Your Full Name', required: true, style: inputStyle }),
-                    React.createElement('input', { type: 'email', name: 'Complainant_Email', placeholder: '✉️ Your Email Address', required: true, style: inputStyle }),
-                    React.createElement('textarea', { name: 'Complaint_Details', placeholder: '⚠️ Describe your complaint/issue in detail...', rows: '6', required: true, style: { ...inputStyle, resize: 'none' } }),
-
-                    React.createElement('button', {
-                        type: 'submit',
-                        className: 'card-btn',
+                    React.createElement('span', {
                         style: {
-                            width: '100%', marginTop: '25px', padding: '14px', fontSize: '18px', fontWeight: '600',
-                            background: 'linear-gradient(45deg, #ff0080, #ff8c00)', color: '#fff', border: 'none',
-                            borderRadius: '12px', cursor: 'pointer', boxShadow: '0 4px 15px rgba(255, 0, 128, 0.4)'
+                            width: '8px',
+                            height: '8px',
+                            borderRadius: '50%',
+                            background: '#ff2e63',
+                            boxShadow: '0 0 12px #ff2e63'
                         }
-                    }, 'Submit Complaint 🚨')
+                    }),
+                    'Rapid Desk Active'
+                )
+            ),
+
+            // Bottom Floating Glass Accountability Card
+            React.createElement('div', {
+                style: {
+                    marginTop: 'auto',
+                    padding: '26px',
+                    borderRadius: '24px',
+                    background: 'linear-gradient(160deg, rgba(32, 15, 22, 0.8) 0%, rgba(14, 7, 10, 0.9) 100%)',
+                    border: '1px solid rgba(255, 0, 128, 0.22)',
+                    backdropFilter: 'blur(22px)',
+                    WebkitBackdropFilter: 'blur(22px)',
+                    boxShadow: '0 25px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16)'
+                }
+            },
+                React.createElement('div', {
+                    style: {
+                        fontSize: '11px',
+                        fontWeight: '800',
+                        color: '#ff8c00',
+                        letterSpacing: '1.5px',
+                        textTransform: 'uppercase',
+                        marginBottom: '6px'
+                    }
+                }, 'APEX CARE GUARANTEE'),
+                React.createElement('h3', {
+                    style: {
+                        margin: '0 0 16px 0',
+                        fontSize: '20px',
+                        fontWeight: '800',
+                        color: '#ffffff',
+                        lineHeight: '1.3',
+                        letterSpacing: '-0.3px'
+                    }
+                }, 'Every Concern Tracked, Escalated & Resolved With Accountability.'),
+
+                // 3 Resolution SLA Metrics
+                React.createElement('div', {
+                    style: {
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(3, 1fr)',
+                        gap: '10px',
+                        padding: '12px',
+                        marginBottom: '16px',
+                        borderRadius: '14px',
+                        background: 'rgba(255, 255, 255, 0.04)',
+                        border: '1px solid rgba(255, 0, 128, 0.12)',
+                        textAlign: 'center'
+                    }
+                },
+                    React.createElement('div', null,
+                        React.createElement('div', { style: { fontSize: '15px', fontWeight: '800', color: '#ff4d94' } }, '< 1 Hr'),
+                        React.createElement('div', { style: { fontSize: '10px', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', letterSpacing: '0.5px' } }, 'First Action')
+                    ),
+                    React.createElement('div', { style: { borderLeft: '1px solid rgba(255,255,255,0.08)', borderRight: '1px solid rgba(255,255,255,0.08)' } },
+                        React.createElement('div', { style: { fontSize: '15px', fontWeight: '800', color: '#ffffff' } }, '100%'),
+                        React.createElement('div', { style: { fontSize: '10px', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', letterSpacing: '0.5px' } }, 'Resolution')
+                    ),
+                    React.createElement('div', null,
+                        React.createElement('div', { style: { fontSize: '15px', fontWeight: '800', color: '#ff9f1c' } }, '24/7'),
+                        React.createElement('div', { style: { fontSize: '10px', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', letterSpacing: '0.5px' } }, 'Monitoring')
+                    )
                 ),
 
-                // 🎨 RIGHT: IMAGE
+                // Guarantee Pills
                 React.createElement('div', {
                     style: {
-                        flex: '1 1 380px',
-                        minHeight: '420px',
-                        position: 'relative',
-                        zIndex: 1
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: '8px'
                     }
                 },
-                    React.createElement('img', {
-                        src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
-                        alt: 'Apex Code Complaint Support Illustration',
-                        style: {
-                            position: 'absolute', inset: 0,
-                            width: '100%', height: '100%',
-                            objectFit: 'cover',
-                            filter: 'brightness(0.8) contrast(1.15) saturate(1.05) sepia(0.15)'
-                        }
-                    }),
-                    React.createElement('div', {
-                        style: {
-                            position: 'absolute', inset: 0,
-                            background: 'linear-gradient(100deg, rgba(20,10,12,0.92) 0%, rgba(20,10,12,0.18) 35%, transparent 60%)'
-                        }
-                    }),
-                    React.createElement('div', {
-                        style: {
-                            position: 'absolute', bottom: 0, left: 0, right: 0, height: '3px',
-                            background: 'linear-gradient(90deg, #ff0080, #ff8c00)',
-                            opacity: 0.6
-                        }
-                    })
+                    ['🚨 Instant Alert', '👨‍💻 Senior Lead Review', '✅ Zero-Excuse Fix'].map((item, idx) =>
+                        React.createElement('span', {
+                            key: idx,
+                            style: {
+                                fontSize: '11px',
+                                fontWeight: '600',
+                                color: 'rgba(255,255,255,0.88)',
+                                background: 'rgba(255, 0, 128, 0.08)',
+                                border: '1px solid rgba(255, 0, 128, 0.18)',
+                                padding: '6px 11px',
+                                borderRadius: '10px'
+                            }
+                        }, item)
+                    )
                 )
-            ) // Unified Card ends here
+            ),
+
+            // Bottom Crimson-Amber Neon Accent Bar
+            React.createElement('div', {
+                style: {
+                    position: 'absolute',
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    height: '3px',
+                    background: 'linear-gradient(90deg, #ff0080, #ff3b30, #ff8c00)',
+                    opacity: 0.9
+                }
+            })
+        )
+    )
+) // Unified Card ends here
         );
     } else if (currentPage === 'website-upload-form') {
         const inputStyle = { width: '100%', padding: '14px 18px', margin: '0 0 18px 0', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.1)', background: 'rgba(255, 255, 255, 0.05)', color: '#fff', fontSize: '0.95rem', outline: 'none', boxSizing: 'border-box' };
