@@ -11776,37 +11776,238 @@ const QuickKitApp = () => {
     }
     else if (currentPage === 'thank-you') {
 
-        mainElement = React.createElement('main', {
-            className: 'services-page',
+    mainElement = React.createElement('main', {
+        className: 'services-page',
+        style: {
+            minHeight: '82vh',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            textAlign: 'center',
+            padding: 'clamp(24px, 5vw, 48px) 20px',
+            boxSizing: 'border-box'
+        }
+    },
+        // Outer Holographic Conic/Gradient Border Wrapper
+        React.createElement('div', {
             style: {
-                minHeight: '70vh',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                textAlign: 'center',
-                padding: '20px'
+                position: 'relative',
+                width: '100%',
+                maxWidth: '640px',
+                padding: '1.5px',
+                borderRadius: 'clamp(26px, 4.5vw, 36px)',
+                background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.65) 0%, rgba(122, 40, 255, 0.35) 50%, rgba(255, 0, 128, 0.65) 100%)',
+                boxShadow: '0 45px 110px -15px rgba(0, 0, 0, 0.92), 0 0 70px rgba(0, 242, 254, 0.16), 0 0 70px rgba(255, 0, 128, 0.14)',
+                boxSizing: 'border-box'
             }
         },
+            // Inner Deep Obsidian Glass Card
             React.createElement('div', {
                 style: {
-                    fontSize: '4rem',
-                    marginBottom: '20px',
-                    textShadow: '0 0 20px rgba(0, 242, 254, 0.5)'
+                    position: 'relative',
+                    width: '100%',
+                    borderRadius: 'clamp(24.5px, 4.5vw, 34.5px)',
+                    padding: 'clamp(36px, 6vw, 56px) clamp(24px, 5vw, 48px)',
+                    background: 'radial-gradient(circle at 50% 0%, rgba(28, 34, 58, 0.96) 0%, rgba(9, 10, 18, 0.98) 58%, rgba(5, 6, 11, 0.99) 100%)',
+                    backdropFilter: 'blur(32px)',
+                    WebkitBackdropFilter: 'blur(32px)',
+                    boxSizing: 'border-box',
+                    overflow: 'hidden',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center'
                 }
-            }, '🎉'),
-            React.createElement('h2', {
-                className: 'services-heading',
-                style: { color: '#00f2fe', fontSize: '2.5rem', marginBottom: '15px' }
-            }, 'Thank You!'),
-            React.createElement('p', {
-                className: 'services-sub-text',
-                style: { fontSize: '1.2rem', maxWidth: '500px', margin: '0 auto 30px' }
-            }, 'Your order request has been successfully sent. Our team will contact you on WhatsApp or Email shortly.'),
+            },
+                // ✨ Cyber Grid Mesh Overlay
+                React.createElement('div', {
+                    style: {
+                        position: 'absolute',
+                        inset: 0,
+                        backgroundImage: 'linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)',
+                        backgroundSize: '30px 30px',
+                        maskImage: 'radial-gradient(circle at 50% 25%, black 20%, transparent 78%)',
+                        WebkitMaskImage: 'radial-gradient(circle at 50% 25%, black 20%, transparent 78%)',
+                        pointerEvents: 'none',
+                        zIndex: 0
+                    }
+                }),
 
-        );
+                // ✨ Top Center Aurora Glow
+                React.createElement('div', {
+                    style: {
+                        position: 'absolute',
+                        top: '-90px',
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        width: '320px',
+                        height: '240px',
+                        background: 'radial-gradient(circle, rgba(0, 242, 254, 0.28), rgba(122, 40, 255, 0.14) 50%, transparent 75%)',
+                        filter: 'blur(30px)',
+                        pointerEvents: 'none',
+                        zIndex: 0
+                    }
+                }),
 
-    } else if (currentPage === 'admin-login') {
+                // ✨ Bottom Pink/Magenta Glow
+                React.createElement('div', {
+                    style: {
+                        position: 'absolute',
+                        bottom: '-100px',
+                        right: '-60px',
+                        width: '280px',
+                        height: '280px',
+                        background: 'radial-gradient(circle, rgba(255, 0, 128, 0.22), transparent 70%)',
+                        filter: 'blur(35px)',
+                        pointerEvents: 'none',
+                        zIndex: 0
+                    }
+                }),
+
+                // Top Verified Status Pill
+                React.createElement('div', {
+                    style: {
+                        position: 'relative',
+                        zIndex: 1,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        fontSize: '10.5px',
+                        fontWeight: '800',
+                        letterSpacing: '1.8px',
+                        textTransform: 'uppercase',
+                        color: '#00ff88',
+                        background: 'rgba(0, 255, 136, 0.08)',
+                        border: '1px solid rgba(0, 255, 136, 0.3)',
+                        padding: '6px 15px',
+                        borderRadius: '50px',
+                        marginBottom: '24px',
+                        boxShadow: '0 4px 20px rgba(0, 255, 136, 0.14)'
+                    }
+                },
+                    React.createElement('span', {
+                        style: {
+                            width: '7px',
+                            height: '7px',
+                            borderRadius: '50%',
+                            background: '#00ff88',
+                            boxShadow: '0 0 10px #00ff88'
+                        }
+                    }),
+                    'SUBMISSION CONFIRMED'
+                ),
+
+                // Glowing 3D Icon Orb
+                React.createElement('div', {
+                    style: {
+                        position: 'relative',
+                        zIndex: 1,
+                        width: '88px',
+                        height: '88px',
+                        borderRadius: '26px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '2.8rem',
+                        marginBottom: '22px',
+                        background: 'linear-gradient(145deg, rgba(0, 242, 254, 0.16), rgba(255, 0, 128, 0.14))',
+                        border: '1px solid rgba(0, 242, 254, 0.42)',
+                        boxShadow: '0 18px 40px rgba(0, 242, 254, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35)'
+                    }
+                }, '🎉'),
+
+                // Main Luxury Gradient Heading
+                React.createElement('h2', {
+                    className: 'services-heading',
+                    style: {
+                        position: 'relative',
+                        zIndex: 1,
+                        margin: '0 0 12px 0',
+                        fontSize: 'clamp(2rem, 5.5vw, 2.85rem)',
+                        fontWeight: '900',
+                        letterSpacing: '-0.8px',
+                        lineHeight: '1.12',
+                        background: 'linear-gradient(95deg, #ffffff 10%, #00f2fe 55%, #ff4da6 100%)',
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent'
+                    }
+                }, 'Thank You!'),
+
+                // Subtitle Message
+                React.createElement('p', {
+                    className: 'services-sub-text',
+                    style: {
+                        position: 'relative',
+                        zIndex: 1,
+                        fontSize: 'clamp(0.95rem, 3.2vw, 1.08rem)',
+                        lineHeight: '1.65',
+                        color: 'rgba(255, 255, 255, 0.72)',
+                        maxWidth: '470px',
+                        margin: '0 auto 28px auto'
+                    }
+                }, 'Your order request has been successfully sent. Our team will contact you on ',
+                    React.createElement('span', { style: { color: '#00f2fe', fontWeight: '700' } }, 'WhatsApp'),
+                    ' or ',
+                    React.createElement('span', { style: { color: '#ff66b2', fontWeight: '700' } }, 'Email'),
+                    ' shortly.'
+                ),
+
+                // 3-Step Next Action Roadmap Box
+                React.createElement('div', {
+                    style: {
+                        position: 'relative',
+                        zIndex: 1,
+                        width: '100%',
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+                        gap: '10px',
+                        padding: '16px',
+                        marginBottom: '28px',
+                        borderRadius: '18px',
+                        background: 'rgba(255, 255, 255, 0.035)',
+                        border: '1px solid rgba(255, 255, 255, 0.09)',
+                        boxShadow: 'inset 0 2px 8px rgba(0, 0, 0, 0.35)'
+                    }
+                },
+                    React.createElement('div', { style: { padding: '6px' } },
+                        React.createElement('div', { style: { fontSize: '11px', fontWeight: '800', color: '#00f2fe', letterSpacing: '0.8px', marginBottom: '3px' } }, '01 • RECEIVED'),
+                        React.createElement('div', { style: { fontSize: '12px', color: 'rgba(255,255,255,0.65)' } }, 'Logged in priority queue')
+                    ),
+                    React.createElement('div', { style: { padding: '6px' } },
+                        React.createElement('div', { style: { fontSize: '11px', fontWeight: '800', color: '#b366ff', letterSpacing: '0.8px', marginBottom: '3px' } }, '02 • REVIEW'),
+                        React.createElement('div', { style: { fontSize: '12px', color: 'rgba(255,255,255,0.65)' } }, 'Assigned to senior lead')
+                    ),
+                    React.createElement('div', { style: { padding: '6px' } },
+                        React.createElement('div', { style: { fontSize: '11px', fontWeight: '800', color: '#ff4da6', letterSpacing: '0.8px', marginBottom: '3px' } }, '03 • CONNECT'),
+                        React.createElement('div', { style: { fontSize: '12px', color: 'rgba(255,255,255,0.65)' } }, 'Reply within 30 mins')
+                    )
+                ),
+
+                // Back to Home Luxury Button
+                React.createElement('button', {
+                    type: 'button',
+                    className: 'card-btn',
+                    onClick: () => setCurrentPage('home'),
+                    style: {
+                        position: 'relative',
+                        zIndex: 1,
+                        padding: '15px 34px',
+                        fontSize: '15.5px',
+                        fontWeight: '800',
+                        letterSpacing: '0.5px',
+                        background: 'linear-gradient(135deg, #00f2fe 0%, #6e2bff 50%, #ff0080 100%)',
+                        color: '#ffffff',
+                        border: '1px solid rgba(255, 255, 255, 0.3)',
+                        borderRadius: '14px',
+                        cursor: 'pointer',
+                        boxShadow: '0 14px 32px rgba(255, 0, 128, 0.35), 0 0 24px rgba(0, 242, 254, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.4)'
+                    }
+                }, '← Back to Home 🚀')
+            )
+        )
+    );
+
+}else if (currentPage === 'admin-login') {
 
         // Dark Glassmorphism Input Styling
         const adminInputStyle = {
