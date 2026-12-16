@@ -16558,7 +16558,8 @@ const QuickKitApp = () => {
     } else if (currentPage === 'website-order-form' && selectedWebsiteForOrder) {
 
         // 📩 FORM SUBMIT LOGIC (Email Bhejne Ka Code)
-        const handleApplySubmit = (e) => {
+                // 📩 WEBSITE ORDER SUBMIT LOGIC
+        const handleSiteOrderSubmit = (e) => {
             e.preventDefault();
             const form = e.target;
             const fd = new FormData(form);
@@ -16574,14 +16575,13 @@ const QuickKitApp = () => {
                 mode: 'no-cors',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    _subject: 'New Job Application: ' + selectedJobForApply.title,
-                    Job_Title: selectedJobForApply.title,
-                    Job_Salary: selectedJobForApply.salary || 'N/A',
-                    Applicant_Name: fd.get('name'),
+                    _subject: 'New Website Order: ' + selectedWebsiteForOrder.name,
+                    Website_Name: selectedWebsiteForOrder.name,
+                    Website_Price: selectedWebsiteForOrder.price || 'N/A',
+                    Customer_Name: fd.get('name'),
                     Email: fd.get('email'),
                     Phone: fd.get('phone'),
-                    Address: fd.get('address'),
-                    Experience: fd.get('experience')
+                    Country: fd.get('country')
                 })
             })
                 .then(() => {
@@ -16655,31 +16655,276 @@ const QuickKitApp = () => {
             }, 'You are about to order: ', React.createElement('strong', { style: { color: '#00f2fe', fontSize: '1.2rem' } }, selectedWebsiteForOrder.name)),
 
             // 💎 GLASSMORPHISM FORM CONTAINER
-            React.createElement('form', {
-                onSubmit: handleSiteOrderSubmit,
+            React.createElement('div', {
+    style: {
+        position: 'relative',
+        width: '100%',
+        maxWidth: '580px',
+        margin: '0 auto',
+        padding: '1.5px',
+        borderRadius: 'clamp(24px, 4.5vw, 34px)',
+        background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.55) 0%, rgba(122, 40, 255, 0.28) 48%, rgba(255, 0, 128, 0.55) 100%)',
+        boxShadow: '0 40px 100px -15px rgba(0, 0, 0, 0.92), 0 0 60px rgba(0, 242, 254, 0.14), 0 0 60px rgba(255, 0, 128, 0.12)',
+        boxSizing: 'border-box'
+    }
+},
+    React.createElement('form', {
+        onSubmit: handleSiteOrderSubmit,
+        style: {
+            position: 'relative',
+            width: '100%',
+            background: 'radial-gradient(circle at 0% 0%, rgba(28, 32, 52, 0.95) 0%, rgba(9, 10, 18, 0.98) 55%, rgba(5, 6, 11, 0.99) 100%)',
+            padding: 'clamp(28px, 5vw, 46px) clamp(22px, 4.5vw, 42px)',
+            borderRadius: 'clamp(22.5px, 4.5vw, 32.5px)',
+            backdropFilter: 'blur(32px)',
+            WebkitBackdropFilter: 'blur(32px)',
+            boxSizing: 'border-box',
+            overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 'clamp(12px, 2.8vw, 15px)'
+        }
+    },
+        // ✨ Subtle Cyber Grid Mesh Overlay
+        React.createElement('div', {
+            style: {
+                position: 'absolute',
+                inset: 0,
+                backgroundImage: 'linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px)',
+                backgroundSize: '32px 32px',
+                maskImage: 'radial-gradient(circle at 30% 20%, black 25%, transparent 80%)',
+                WebkitMaskImage: 'radial-gradient(circle at 30% 20%, black 25%, transparent 80%)',
+                pointerEvents: 'none',
+                zIndex: 0
+            }
+        }),
+
+        // ✨ Multi-Layer Aurora Ambient Glows
+        React.createElement('div', {
+            style: {
+                position: 'absolute', top: '-100px', left: '-80px', width: '280px', height: '280px',
+                background: 'radial-gradient(circle, rgba(0,242,254,0.25), transparent 68%)',
+                filter: 'blur(32px)', pointerEvents: 'none', zIndex: 0
+            }
+        }),
+        React.createElement('div', {
+            style: {
+                position: 'absolute', bottom: '-100px', right: '-80px', width: '300px', height: '300px',
+                background: 'radial-gradient(circle, rgba(255,0,128,0.24), transparent 68%)',
+                filter: 'blur(35px)', pointerEvents: 'none', zIndex: 0
+            }
+        }),
+
+        // 💎 TOP CHECKOUT HEADER
+        React.createElement('div', { style: { position: 'relative', zIndex: 1, marginBottom: '8px' } },
+            React.createElement('div', {
                 style: {
-                    width: '100%', maxWidth: '520px', background: 'rgba(20, 20, 30, 0.65)', padding: '40px',
-                    borderRadius: '24px', border: '1px solid rgba(255, 255, 255, 0.1)',
-                    boxShadow: '0 20px 50px rgba(0, 0, 0, 0.4)', backdropFilter: 'blur(15px)', boxSizing: 'border-box'
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '8px',
+                    marginBottom: '12px'
                 }
             },
-                // Inputs
-                React.createElement('input', { type: 'text', name: 'name', placeholder: '👤 Full Name', required: true, style: inputStyle }),
-                React.createElement('input', { type: 'email', name: 'email', placeholder: '✉️ Email Address', required: true, style: inputStyle }),
-                React.createElement('input', { type: 'tel', name: 'phone', placeholder: '📞 WhatsApp / Phone Number', required: true, style: inputStyle }),
-                React.createElement('input', { type: 'text', name: 'country', placeholder: '🌍 Your Country', required: true, style: inputStyle }),
-
-                // Submit Button
-                React.createElement('button', {
-                    type: 'submit',
-                    className: 'card-btn',
+                React.createElement('span', {
                     style: {
-                        width: '100%', marginTop: '25px', padding: '14px', fontSize: '18px', fontWeight: '700',
-                        background: 'linear-gradient(45deg, #00f2fe, #ff0080)', color: '#fff', border: 'none',
-                        borderRadius: '12px', cursor: 'pointer', boxShadow: '0 4px 15px rgba(255, 0, 128, 0.35)'
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontSize: '10.5px',
+                        fontWeight: '800',
+                        letterSpacing: '1.6px',
+                        textTransform: 'uppercase',
+                        color: '#00f2fe',
+                        background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.14), rgba(122, 40, 255, 0.14))',
+                        border: '1px solid rgba(0, 242, 254, 0.3)',
+                        padding: '5px 13px',
+                        borderRadius: '50px',
+                        boxShadow: '0 4px 15px rgba(0, 242, 254, 0.12)'
                     }
-                }, 'Confirm Order 🚀')
-            )
+                }, '✦ APEX EXPRESS CHECKOUT'),
+                React.createElement('span', {
+                    style: {
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontSize: '11px',
+                        fontWeight: '600',
+                        color: 'rgba(255,255,255,0.75)',
+                        background: 'rgba(255,255,255,0.04)',
+                        border: '1px solid rgba(0, 255, 136, 0.28)',
+                        padding: '4px 11px',
+                        borderRadius: '50px'
+                    }
+                },
+                    React.createElement('span', {
+                        style: {
+                            width: '7px',
+                            height: '7px',
+                            borderRadius: '50%',
+                            background: '#00ff88',
+                            boxShadow: '0 0 10px #00ff88'
+                        }
+                    }),
+                    'Instant Activation'
+                )
+            ),
+            React.createElement('h2', {
+                style: {
+                    margin: '0 0 6px 0',
+                    fontSize: 'clamp(1.45rem, 4.5vw, 1.85rem)',
+                    fontWeight: '800',
+                    color: '#ffffff',
+                    letterSpacing: '-0.6px',
+                    lineHeight: '1.18'
+                }
+            }, 'Complete Your ', React.createElement('span', {
+                style: {
+                    background: 'linear-gradient(95deg, #00f2fe 0%, #9b5cff 50%, #ff0080 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent'
+                }
+            }, 'Site Reservation')),
+            React.createElement('p', {
+                style: { margin: 0, fontSize: 'clamp(0.8rem, 3vw, 0.88rem)', color: 'rgba(255,255,255,0.52)', lineHeight: '1.5' }
+            }, 'Lock in your build slot below — our team will reach out within 30 minutes.')
+        ),
+
+        // Full Name
+        React.createElement('input', {
+            type: 'text',
+            name: 'name',
+            placeholder: '👤 Full Name',
+            required: true,
+            style: {
+                ...inputStyle,
+                position: 'relative',
+                zIndex: 1,
+                width: '100%',
+                boxSizing: 'border-box',
+                marginBottom: 0,
+                padding: 'clamp(13px, 3vw, 15px) 16px',
+                borderRadius: '14px',
+                border: '1px solid rgba(255,255,255,0.09)',
+                background: 'rgba(255,255,255,0.035)',
+                boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.04)'
+            }
+        }),
+
+        // Email Address
+        React.createElement('input', {
+            type: 'email',
+            name: 'email',
+            placeholder: '✉️ Email Address',
+            required: true,
+            style: {
+                ...inputStyle,
+                position: 'relative',
+                zIndex: 1,
+                width: '100%',
+                boxSizing: 'border-box',
+                marginBottom: 0,
+                padding: 'clamp(13px, 3vw, 15px) 16px',
+                borderRadius: '14px',
+                border: '1px solid rgba(255,255,255,0.09)',
+                background: 'rgba(255,255,255,0.035)',
+                boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.04)'
+            }
+        }),
+
+        // 2-Column Responsive Row: WhatsApp/Phone & Country
+        React.createElement('div', {
+            style: {
+                position: 'relative',
+                zIndex: 1,
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(195px, 1fr))',
+                gap: 'clamp(12px, 2.8vw, 14px)',
+                width: '100%'
+            }
+        },
+            React.createElement('input', {
+                type: 'tel',
+                name: 'phone',
+                placeholder: '📞 WhatsApp / Phone Number',
+                required: true,
+                style: {
+                    ...inputStyle,
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    marginBottom: 0,
+                    padding: 'clamp(13px, 3vw, 15px) 16px',
+                    borderRadius: '14px',
+                    border: '1px solid rgba(255,255,255,0.09)',
+                    background: 'rgba(255,255,255,0.035)',
+                    boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.04)'
+                }
+            }),
+            React.createElement('input', {
+                type: 'text',
+                name: 'country',
+                placeholder: '🌍 Your Country',
+                required: true,
+                style: {
+                    ...inputStyle,
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    marginBottom: 0,
+                    padding: 'clamp(13px, 3vw, 15px) 16px',
+                    borderRadius: '14px',
+                    border: '1px solid rgba(255,255,255,0.09)',
+                    background: 'rgba(255,255,255,0.035)',
+                    boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.04)'
+                }
+            })
+        ),
+
+        // Ultra-Luxury CTA Button
+        React.createElement('button', {
+            type: 'submit',
+            className: 'card-btn',
+            style: {
+                position: 'relative',
+                zIndex: 1,
+                width: '100%',
+                marginTop: '12px',
+                padding: 'clamp(15px, 3.5vw, 17px) 24px',
+                fontSize: 'clamp(0.98rem, 3.5vw, 1.06rem)',
+                fontWeight: '800',
+                letterSpacing: '0.6px',
+                background: 'linear-gradient(135deg, #00f2fe 0%, #6e2bff 50%, #ff0080 100%)',
+                color: '#ffffff',
+                border: '1px solid rgba(255,255,255,0.32)',
+                borderRadius: '15px',
+                cursor: 'pointer',
+                boxShadow: '0 15px 35px rgba(255, 0, 128, 0.38), 0 0 25px rgba(0, 242, 254, 0.28), inset 0 1px 1px rgba(255,255,255,0.4)'
+            }
+        }, 'Confirm Order 🚀'),
+
+        // Trust & Privacy Micro-Bar
+        React.createElement('div', {
+            style: {
+                position: 'relative',
+                zIndex: 1,
+                marginTop: '4px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '12px',
+                flexWrap: 'wrap',
+                fontSize: '11.5px',
+                color: 'rgba(255, 255, 255, 0.45)'
+            }
+        },
+            React.createElement('span', null, '🔒 256-Bit Encrypted'),
+            React.createElement('span', { style: { opacity: 0.3 } }, '•'),
+            React.createElement('span', null, '💳 Zero Upfront Payment'),
+            React.createElement('span', { style: { opacity: 0.3 } }, '•'),
+            React.createElement('span', null, '⚡ Priority Onboarding')
+        )
+    )
+)
         );
     } else if (currentPage === 'about-us') {
         // 🌌 Premium Core Section Style (Sophisticated Glassmorphism)
