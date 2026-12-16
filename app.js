@@ -13206,150 +13206,744 @@ const QuickKitApp = () => {
                 return serialA.localeCompare(serialB, undefined, { numeric: true, sensitivity: 'base' });
             });
 
-        mainElement = React.createElement('main', { className: 'services-page', style: { padding: 'clamp(20px, 5vw, 40px) 15px', minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center' } },
-            React.createElement('button', { className: 'card-btn', style: { marginBottom: '20px', borderColor: 'rgba(255,255,255,0.3)', padding: '10px 20px', borderRadius: '8px' }, onClick: toAdminPanel }, '← Back to Admin Dashboard'),
+        mainElement = React.createElement('main', {
+    className: 'services-page',
+    style: {
+        padding: 'clamp(28px, 5vw, 52px) 16px',
+        minHeight: '85vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        boxSizing: 'border-box'
+    }
+},
+    // Top Navigation Bar
+    React.createElement('div', {
+        style: {
+            width: '100%',
+            maxWidth: '760px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '12px',
+            marginBottom: '26px'
+        }
+    },
+        React.createElement('button', {
+            type: 'button',
+            className: 'card-btn',
+            onClick: toAdminPanel,
+            style: {
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                background: 'rgba(255, 255, 255, 0.05)',
+                color: '#ffffff',
+                border: '1px solid rgba(255, 255, 255, 0.14)',
+                padding: '11px 20px',
+                borderRadius: '14px',
+                cursor: 'pointer',
+                fontWeight: '700',
+                fontSize: '0.88rem',
+                letterSpacing: '0.3px',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+                boxShadow: '0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
+            }
+        }, '← Back to Admin Dashboard'),
 
-            React.createElement('h2', { style: { color: '#00e28c', fontSize: 'clamp(1.5rem, 5vw, 2.2rem)', marginBottom: '30px', textAlign: 'center', textShadow: '0 2px 10px rgba(0,226,140,0.2)' } }, 'Employee Management 👥'),
+        React.createElement('span', {
+            style: {
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '7px',
+                fontSize: '10.5px',
+                fontWeight: '800',
+                letterSpacing: '1.6px',
+                textTransform: 'uppercase',
+                color: '#00e28c',
+                background: 'linear-gradient(90deg, rgba(0, 226, 140, 0.14), rgba(0, 242, 254, 0.14))',
+                border: '1px solid rgba(0, 226, 140, 0.32)',
+                padding: '6px 14px',
+                borderRadius: '50px',
+                boxShadow: '0 4px 15px rgba(0, 226, 140, 0.12)'
+            }
+        },
+            React.createElement('span', {
+                style: {
+                    width: '7px',
+                    height: '7px',
+                    borderRadius: '50%',
+                    background: '#00ff88',
+                    boxShadow: '0 0 10px #00ff88'
+                }
+            }),
+            'HR & STAFF PORTAL'
+        )
+    ),
 
-            // 1. ADD / EDIT EMPLOYEE FORM
-            React.createElement('form', {
-                key: employeeToEdit ? `edit-${employeeToEdit.id}` : 'new-emp',
-                onSubmit: handleEmployeeSubmit,
-                style: { width: '100%', maxWidth: '700px', background: 'rgba(20, 20, 30, 0.85)', padding: 'clamp(20px, 5vw, 40px)', borderRadius: '20px', border: '1px solid rgba(255, 255, 255, 0.08)', marginBottom: '50px', boxShadow: '0 15px 35px rgba(0,0,0,0.2)' }
-            },
-                React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', marginBottom: '25px', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '15px', gap: '10px' } },
-                    React.createElement('h3', { style: { color: '#fff', margin: 0, fontSize: '1.4rem' } }, employeeToEdit ? 'Edit Employee ✏️' : 'Add New Employee ➕'),
+    // Header & Glowing Icon Orb
+    React.createElement('div', {
+        style: {
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            textAlign: 'center',
+            marginBottom: '28px',
+            maxWidth: '760px'
+        }
+    },
+        React.createElement('div', {
+            style: {
+                width: '74px',
+                height: '74px',
+                borderRadius: '22px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '2.3rem',
+                marginBottom: '16px',
+                background: 'linear-gradient(145deg, rgba(0, 226, 140, 0.18), rgba(0, 242, 254, 0.16))',
+                border: '1px solid rgba(0, 226, 140, 0.45)',
+                boxShadow: '0 16px 38px rgba(0, 226, 140, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.35)'
+            }
+        }, '👥'),
+        React.createElement('h2', {
+            style: {
+                margin: '0 0 8px 0',
+                fontSize: 'clamp(1.75rem, 5vw, 2.35rem)',
+                fontWeight: '900',
+                letterSpacing: '-0.7px',
+                background: 'linear-gradient(95deg, #ffffff 15%, #00e28c 58%, #00f2fe 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                textAlign: 'center'
+            }
+        }, 'Employee Management 👥'),
+        React.createElement('p', {
+            style: {
+                margin: 0,
+                fontSize: '0.9rem',
+                color: 'rgba(255, 255, 255, 0.55)',
+                lineHeight: '1.5'
+            }
+        }, 'Apex Code team records, onboarding details aur employment status manage karein.')
+    ),
+
+    // 1. ADD / EDIT EMPLOYEE FORM (Holographic Border Wrapper)
+    React.createElement('div', {
+        style: {
+            position: 'relative',
+            width: '100%',
+            maxWidth: '760px',
+            padding: '1.5px',
+            borderRadius: '30px',
+            background: 'linear-gradient(135deg, rgba(0, 226, 140, 0.58) 0%, rgba(0, 242, 254, 0.3) 50%, rgba(255, 0, 128, 0.48) 100%)',
+            boxShadow: '0 40px 95px -15px rgba(0, 0, 0, 0.9), 0 0 55px rgba(0, 226, 140, 0.14)',
+            marginBottom: '52px',
+            boxSizing: 'border-box'
+        }
+    },
+        React.createElement('form', {
+            key: employeeToEdit ? `edit-${employeeToEdit.id}` : 'new-emp',
+            onSubmit: handleEmployeeSubmit,
+            style: {
+                position: 'relative',
+                width: '100%',
+                background: 'radial-gradient(circle at 0% 0%, rgba(24, 34, 48, 0.96) 0%, rgba(9, 10, 18, 0.98) 58%, rgba(5, 6, 11, 0.99) 100%)',
+                padding: 'clamp(26px, 5vw, 44px)',
+                borderRadius: '28.5px',
+                backdropFilter: 'blur(32px)',
+                WebkitBackdropFilter: 'blur(32px)',
+                boxSizing: 'border-box',
+                overflow: 'hidden'
+            }
+        },
+            // Subtle Cyber Grid Mesh Overlay
+            React.createElement('div', {
+                style: {
+                    position: 'absolute',
+                    inset: 0,
+                    backgroundImage: 'linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px)',
+                    backgroundSize: '28px 28px',
+                    maskImage: 'radial-gradient(circle at 25% 20%, black 20%, transparent 78%)',
+                    WebkitMaskImage: 'radial-gradient(circle at 25% 20%, black 20%, transparent 78%)',
+                    pointerEvents: 'none',
+                    zIndex: 0
+                }
+            }),
+
+            // Ambient Aurora Corner Glows
+            React.createElement('div', {
+                style: {
+                    position: 'absolute',
+                    top: '-90px',
+                    left: '-70px',
+                    width: '260px',
+                    height: '260px',
+                    background: 'radial-gradient(circle, rgba(0, 226, 140, 0.24), transparent 70%)',
+                    filter: 'blur(30px)',
+                    pointerEvents: 'none',
+                    zIndex: 0
+                }
+            }),
+            React.createElement('div', {
+                style: {
+                    position: 'absolute',
+                    bottom: '-90px',
+                    right: '-70px',
+                    width: '260px',
+                    height: '260px',
+                    background: 'radial-gradient(circle, rgba(0, 242, 254, 0.2), transparent 70%)',
+                    filter: 'blur(32px)',
+                    pointerEvents: 'none',
+                    zIndex: 0
+                }
+            }),
+
+            // Form Content Wrapper
+            React.createElement('div', { style: { position: 'relative', zIndex: 1 } },
+                // Form Top Header
+                React.createElement('div', {
+                    style: {
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        marginBottom: '26px',
+                        borderBottom: '1px solid rgba(255, 255, 255, 0.09)',
+                        paddingBottom: '16px',
+                        gap: '10px'
+                    }
+                },
+                    React.createElement('div', null,
+                        React.createElement('span', {
+                            style: {
+                                fontSize: '10px',
+                                fontWeight: '800',
+                                letterSpacing: '1.5px',
+                                textTransform: 'uppercase',
+                                color: '#00e28c',
+                                display: 'block',
+                                marginBottom: '4px'
+                            }
+                        }, employeeToEdit ? 'EDIT RECORD MODE' : 'STAFF REGISTRATION'),
+                        React.createElement('h3', {
+                            style: { color: '#ffffff', margin: 0, fontSize: '1.42rem', fontWeight: '800', letterSpacing: '-0.3px' }
+                        }, employeeToEdit ? 'Edit Employee ✏️' : 'Add New Employee ➕')
+                    ),
                     employeeToEdit && React.createElement('button', {
                         type: 'button',
                         onClick: () => setEmployeeToEdit(null),
-                        style: { background: 'rgba(255, 51, 102, 0.1)', border: '1px solid rgba(255, 51, 102, 0.4)', color: '#ff3366', cursor: 'pointer', fontWeight: 'bold', padding: '6px 12px', borderRadius: '6px' }
+                        style: {
+                            background: 'linear-gradient(135deg, rgba(255, 51, 102, 0.16), rgba(255, 0, 128, 0.12))',
+                            border: '1px solid rgba(255, 51, 102, 0.42)',
+                            color: '#ff4d79',
+                            cursor: 'pointer',
+                            fontWeight: '700',
+                            fontSize: '0.82rem',
+                            padding: '8px 14px',
+                            borderRadius: '10px',
+                            boxShadow: '0 4px 12px rgba(255, 51, 102, 0.14)'
+                        }
                     }, 'Cancel Edit ✖')
                 ),
 
-                // Responsive Form Rows (flexWrap & flexBasis added)
+                // Responsive Form Rows
                 React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '15px' } },
-                    React.createElement('input', { type: 'text', name: 'serial_no', placeholder: 'Serial No (e.g. EMP-001)', defaultValue: employeeToEdit ? employeeToEdit.serial_no : '', required: true, style: { ...empInputStyle, flex: '1 1 250px' } }),
-                    React.createElement('input', { type: 'text', name: 'cnic', placeholder: 'CNIC Number', defaultValue: employeeToEdit ? employeeToEdit.cnic : '', required: true, style: { ...empInputStyle, flex: '1 1 250px' } })
+                    React.createElement('input', {
+                        type: 'text',
+                        name: 'serial_no',
+                        placeholder: '🆔 Serial No (e.g. EMP-001)',
+                        defaultValue: employeeToEdit ? employeeToEdit.serial_no : '',
+                        required: true,
+                        style: {
+                            ...empInputStyle,
+                            flex: '1 1 250px',
+                            borderRadius: '14px',
+                            border: '1px solid rgba(255,255,255,0.09)',
+                            background: 'rgba(255,255,255,0.035)',
+                            boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.04)'
+                        }
+                    }),
+                    React.createElement('input', {
+                        type: 'text',
+                        name: 'cnic',
+                        placeholder: '🪪 CNIC Number',
+                        defaultValue: employeeToEdit ? employeeToEdit.cnic : '',
+                        required: true,
+                        style: {
+                            ...empInputStyle,
+                            flex: '1 1 250px',
+                            borderRadius: '14px',
+                            border: '1px solid rgba(255,255,255,0.09)',
+                            background: 'rgba(255,255,255,0.035)',
+                            boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.04)'
+                        }
+                    })
                 ),
 
                 React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '15px' } },
-                    React.createElement('input', { type: 'text', name: 'name', placeholder: 'Name', defaultValue: employeeToEdit ? employeeToEdit.name : '', required: true, style: { ...empInputStyle, flex: '1 1 250px' } }),
-                    React.createElement('input', { type: 'text', name: 'father_name', placeholder: "Father's Name", defaultValue: employeeToEdit ? employeeToEdit.father_name : '', required: true, style: { ...empInputStyle, flex: '1 1 250px' } })
+                    React.createElement('input', {
+                        type: 'text',
+                        name: 'name',
+                        placeholder: '👤 Employee Full Name',
+                        defaultValue: employeeToEdit ? employeeToEdit.name : '',
+                        required: true,
+                        style: {
+                            ...empInputStyle,
+                            flex: '1 1 250px',
+                            borderRadius: '14px',
+                            border: '1px solid rgba(255,255,255,0.09)',
+                            background: 'rgba(255,255,255,0.035)',
+                            boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.04)'
+                        }
+                    }),
+                    React.createElement('input', {
+                        type: 'text',
+                        name: 'father_name',
+                        placeholder: "👨 Father's Name",
+                        defaultValue: employeeToEdit ? employeeToEdit.father_name : '',
+                        required: true,
+                        style: {
+                            ...empInputStyle,
+                            flex: '1 1 250px',
+                            borderRadius: '14px',
+                            border: '1px solid rgba(255,255,255,0.09)',
+                            background: 'rgba(255,255,255,0.035)',
+                            boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.04)'
+                        }
+                    })
                 ),
 
                 React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '15px' } },
-                    React.createElement('input', { type: 'text', name: 'position', placeholder: 'Position', defaultValue: employeeToEdit ? employeeToEdit.position : '', required: true, style: { ...empInputStyle, flex: '1 1 250px' } }),
-                    React.createElement('input', { type: 'text', name: 'contact', placeholder: 'Contact Number', defaultValue: employeeToEdit ? employeeToEdit.contact : '', required: true, style: { ...empInputStyle, flex: '1 1 250px' } })
+                    React.createElement('input', {
+                        type: 'text',
+                        name: 'position',
+                        placeholder: '💼 Position / Role',
+                        defaultValue: employeeToEdit ? employeeToEdit.position : '',
+                        required: true,
+                        style: {
+                            ...empInputStyle,
+                            flex: '1 1 250px',
+                            borderRadius: '14px',
+                            border: '1px solid rgba(255,255,255,0.09)',
+                            background: 'rgba(255,255,255,0.035)',
+                            boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.04)'
+                        }
+                    }),
+                    React.createElement('input', {
+                        type: 'text',
+                        name: 'contact',
+                        placeholder: '📞 Contact Number',
+                        defaultValue: employeeToEdit ? employeeToEdit.contact : '',
+                        required: true,
+                        style: {
+                            ...empInputStyle,
+                            flex: '1 1 250px',
+                            borderRadius: '14px',
+                            border: '1px solid rgba(255,255,255,0.09)',
+                            background: 'rgba(255,255,255,0.035)',
+                            boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.04)'
+                        }
+                    })
                 ),
 
                 React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '15px', alignItems: 'flex-start' } },
                     React.createElement('div', { style: { flex: '1 1 250px' } },
-                        React.createElement('label', { style: { color: 'rgba(255,255,255,0.6)', fontSize: '0.85rem', display: 'block', marginBottom: '6px' } }, 'Date of Join:'),
-                        React.createElement('input', { type: 'date', name: 'date_of_join', defaultValue: employeeToEdit ? employeeToEdit.date_of_join : '', required: true, style: { ...empInputStyle, color: '#fff', marginBottom: 0 } })
+                        React.createElement('label', {
+                            style: {
+                                color: 'rgba(255,255,255,0.78)',
+                                fontSize: '0.76rem',
+                                fontWeight: '800',
+                                letterSpacing: '1px',
+                                textTransform: 'uppercase',
+                                display: 'block',
+                                marginBottom: '7px'
+                            }
+                        }, '📅 Date of Join:'),
+                        React.createElement('input', {
+                            type: 'date',
+                            name: 'date_of_join',
+                            defaultValue: employeeToEdit ? employeeToEdit.date_of_join : '',
+                            required: true,
+                            style: {
+                                ...empInputStyle,
+                                color: '#fff',
+                                marginBottom: 0,
+                                borderRadius: '14px',
+                                border: '1px solid rgba(255,255,255,0.09)',
+                                background: 'rgba(255,255,255,0.035)',
+                                boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.04)'
+                            }
+                        })
                     ),
                     React.createElement('div', { style: { flex: '1 1 250px' } },
-                        React.createElement('label', { style: { color: 'rgba(255,255,255,0.6)', fontSize: '0.85rem', display: 'block', marginBottom: '6px' } }, 'Date of Resign:'),
-                        React.createElement('input', { type: 'text', name: 'date_of_resign', placeholder: 'Present or YYYY-MM-DD', defaultValue: employeeToEdit ? employeeToEdit.date_of_resign : 'Present', required: true, style: { ...empInputStyle, marginBottom: 0 } })
+                        React.createElement('label', {
+                            style: {
+                                color: 'rgba(255,255,255,0.78)',
+                                fontSize: '0.76rem',
+                                fontWeight: '800',
+                                letterSpacing: '1px',
+                                textTransform: 'uppercase',
+                                display: 'block',
+                                marginBottom: '7px'
+                            }
+                        }, '🗓️ Date of Resign:'),
+                        React.createElement('input', {
+                            type: 'text',
+                            name: 'date_of_resign',
+                            placeholder: 'Present or YYYY-MM-DD',
+                            defaultValue: employeeToEdit ? employeeToEdit.date_of_resign : 'Present',
+                            required: true,
+                            style: {
+                                ...empInputStyle,
+                                marginBottom: 0,
+                                borderRadius: '14px',
+                                border: '1px solid rgba(255,255,255,0.09)',
+                                background: 'rgba(255,255,255,0.035)',
+                                boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.04)'
+                            }
+                        })
                     )
                 ),
 
-                React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '15px', alignItems: 'center', marginTop: '15px' } },
-                    React.createElement('input', { type: 'email', name: 'email', placeholder: 'Email Address', defaultValue: employeeToEdit ? employeeToEdit.email : '', required: true, style: { ...empInputStyle, flex: '1 1 250px', margin: 0 } }),
-                    React.createElement('select', { name: 'status', defaultValue: employeeToEdit ? employeeToEdit.status : 'Active', style: { ...empInputStyle, flex: '1 1 250px', margin: 0, background: '#1a1a26', color: '#fff' } },
-                        React.createElement('option', { value: 'Active' }, 'Active'),
-                        React.createElement('option', { value: 'Resigned' }, 'Resigned')
+                React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '15px', alignItems: 'center', marginTop: '16px' } },
+                    React.createElement('input', {
+                        type: 'email',
+                        name: 'email',
+                        placeholder: '✉️ Email Address',
+                        defaultValue: employeeToEdit ? employeeToEdit.email : '',
+                        required: true,
+                        style: {
+                            ...empInputStyle,
+                            flex: '1 1 250px',
+                            margin: 0,
+                            borderRadius: '14px',
+                            border: '1px solid rgba(255,255,255,0.09)',
+                            background: 'rgba(255,255,255,0.035)',
+                            boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.04)'
+                        }
+                    }),
+                    React.createElement('select', {
+                        name: 'status',
+                        defaultValue: employeeToEdit ? employeeToEdit.status : 'Active',
+                        style: {
+                            ...empInputStyle,
+                            flex: '1 1 250px',
+                            margin: 0,
+                            background: '#111522',
+                            color: '#fff',
+                            borderRadius: '14px',
+                            border: '1px solid rgba(0, 226, 140, 0.25)',
+                            boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.38)'
+                        }
+                    },
+                        React.createElement('option', { value: 'Active' }, '🟢 Active'),
+                        React.createElement('option', { value: 'Resigned' }, '🔴 Resigned')
                     )
                 ),
 
-                React.createElement('div', { style: { marginTop: '15px' } }),
-                React.createElement('textarea', { name: 'address', placeholder: 'Home Address', defaultValue: employeeToEdit ? employeeToEdit.address : '', required: true, rows: 2, style: { ...empInputStyle, resize: 'none' } }),
-
-                React.createElement('button', {
-                    type: 'submit', className: 'card-btn',
-                    style: { width: '100%', background: 'linear-gradient(90deg, #00e28c, #00f2fe)', color: '#000', fontSize: '1.1rem', fontWeight: 'bold', border: 'none', padding: '16px', borderRadius: '12px', marginTop: '10px', boxShadow: '0 4px 15px rgba(0, 226, 140, 0.3)', cursor: 'pointer' }
-                }, employeeToEdit ? 'Update Employee ✔️' : 'Save Employee 💾')
-            ),
-
-            // 2. SEARCH & LIST EMPLOYEES
-            React.createElement('div', { style: { width: '100%', maxWidth: '700px' } },
-                React.createElement('h3', { style: { color: '#fff', marginBottom: '15px', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '10px', fontSize: '1.5rem' } }, 'Staff Directory'),
-
-                React.createElement('input', {
-                    type: 'text',
-                    placeholder: '🔍 Search by Name or Position...',
-                    value: employeeSearchQuery,
-                    onChange: (e) => setEmployeeSearchQuery(e.target.value),
-                    style: { ...empInputStyle, background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(0, 226, 140, 0.5)', marginBottom: '30px', padding: '15px 20px', borderRadius: '30px' }
+                React.createElement('div', { style: { marginTop: '16px' } }),
+                React.createElement('textarea', {
+                    name: 'address',
+                    placeholder: '📍 Home Address',
+                    defaultValue: employeeToEdit ? employeeToEdit.address : '',
+                    required: true,
+                    rows: 2,
+                    style: {
+                        ...empInputStyle,
+                        resize: 'none',
+                        borderRadius: '14px',
+                        border: '1px solid rgba(255,255,255,0.09)',
+                        background: 'rgba(255,255,255,0.035)',
+                        boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.04)',
+                        lineHeight: '1.5'
+                    }
                 }),
 
-                React.createElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '20px' } },
-                    sortedAndFilteredEmployees.length === 0 ?
-                        React.createElement('div', { style: { textAlign: 'center', padding: '40px', background: 'rgba(255,255,255,0.02)', borderRadius: '15px' } },
-                            React.createElement('p', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '1.1rem' } }, 'No employees found.')
-                        ) :
-                        sortedAndFilteredEmployees.map(emp => React.createElement('div', {
-                            key: emp.id,
+                React.createElement('button', {
+                    type: 'submit',
+                    className: 'card-btn',
+                    style: {
+                        width: '100%',
+                        background: 'linear-gradient(135deg, #00e28c 0%, #00f2fe 100%)',
+                        color: '#041210',
+                        fontSize: '1.05rem',
+                        fontWeight: '800',
+                        letterSpacing: '0.5px',
+                        border: '1px solid rgba(255, 255, 255, 0.38)',
+                        padding: '16px 24px',
+                        borderRadius: '15px',
+                        marginTop: '10px',
+                        boxShadow: '0 15px 35px rgba(0, 226, 140, 0.32), 0 0 25px rgba(0, 242, 254, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.5)',
+                        cursor: 'pointer'
+                    }
+                }, employeeToEdit ? 'Update Employee ✔️' : 'Save Employee 💾')
+            )
+        )
+    ),
+
+    // 2. SEARCH & LIST EMPLOYEES
+    React.createElement('div', { style: { width: '100%', maxWidth: '760px' } },
+        React.createElement('div', {
+            style: {
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '10px',
+                marginBottom: '18px',
+                borderBottom: '1px solid rgba(255, 255, 255, 0.09)',
+                paddingBottom: '14px'
+            }
+        },
+            React.createElement('h3', {
+                style: {
+                    color: '#ffffff',
+                    margin: 0,
+                    fontSize: '1.45rem',
+                    fontWeight: '800',
+                    letterSpacing: '-0.3px'
+                }
+            }, '⚡ Staff Directory'),
+            React.createElement('span', {
+                style: {
+                    fontSize: '0.78rem',
+                    fontWeight: '800',
+                    color: '#00e28c',
+                    background: 'rgba(0, 226, 140, 0.1)',
+                    border: '1px solid rgba(0, 226, 140, 0.28)',
+                    padding: '5px 13px',
+                    borderRadius: '50px'
+                }
+            }, `${sortedAndFilteredEmployees.length} ${sortedAndFilteredEmployees.length === 1 ? 'Member' : 'Members'}`)
+        ),
+
+        React.createElement('input', {
+            type: 'text',
+            placeholder: '🔍 Search by Name or Position...',
+            value: employeeSearchQuery,
+            onChange: (e) => setEmployeeSearchQuery(e.target.value),
+            style: {
+                ...empInputStyle,
+                background: 'rgba(12, 15, 26, 0.85)',
+                border: '1px solid rgba(0, 226, 140, 0.42)',
+                boxShadow: '0 10px 28px rgba(0, 0, 0, 0.4), inset 0 2px 6px rgba(0, 0, 0, 0.4)',
+                marginBottom: '28px',
+                padding: '16px 22px',
+                borderRadius: '50px'
+            }
+        }),
+
+        React.createElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '20px' } },
+            sortedAndFilteredEmployees.length === 0 ?
+                React.createElement('div', {
+                    style: {
+                        textAlign: 'center',
+                        padding: '48px 20px',
+                        background: 'radial-gradient(circle at 50% 0%, rgba(24, 34, 48, 0.65), rgba(10, 12, 20, 0.88))',
+                        border: '1px dashed rgba(255, 255, 255, 0.14)',
+                        borderRadius: '22px'
+                    }
+                },
+                    React.createElement('div', { style: { fontSize: '32px', marginBottom: '8px', opacity: 0.7 } }, '👥'),
+                    React.createElement('p', { style: { color: 'rgba(255,255,255,0.55)', fontSize: '1rem', margin: 0, fontWeight: '600' } }, 'No employees found.')
+                ) :
+                sortedAndFilteredEmployees.map(emp => {
+                    const isResigned = emp.status === 'Resigned';
+                    const accentColor = isResigned ? '#ff3366' : '#00e28c';
+
+                    return React.createElement('div', {
+                        key: emp.id,
+                        style: {
+                            position: 'relative',
+                            background: 'linear-gradient(155deg, rgba(24, 29, 46, 0.92) 0%, rgba(10, 12, 20, 0.98) 100%)',
+                            border: `1px solid ${isResigned ? 'rgba(255, 51, 102, 0.22)' : 'rgba(0, 226, 140, 0.2)'}`,
+                            borderLeft: `4px solid ${accentColor}`,
+                            borderRadius: '22px',
+                            padding: 'clamp(18px, 4vw, 26px)',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            boxShadow: '0 20px 45px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+                            overflow: 'hidden'
+                        }
+                    },
+                        // Subtle Ambient Corner Glow
+                        React.createElement('div', {
                             style: {
-                                background: 'linear-gradient(145deg, rgba(30, 30, 45, 0.7), rgba(20, 20, 30, 0.9))',
-                                border: '1px solid rgba(255,255,255,0.05)',
-                                borderLeft: `5px solid ${emp.status === 'Resigned' ? '#ff3366' : '#00e28c'}`,
-                                borderRadius: '16px',
-                                padding: 'clamp(15px, 4vw, 25px)',
+                                position: 'absolute',
+                                top: '-50px',
+                                right: '-50px',
+                                width: '160px',
+                                height: '160px',
+                                background: `radial-gradient(circle, ${isResigned ? 'rgba(255, 51, 102, 0.14)' : 'rgba(0, 226, 140, 0.14)'}, transparent 70%)`,
+                                filter: 'blur(24px)',
+                                pointerEvents: 'none',
+                                zIndex: 0
+                            }
+                        }),
+
+                        // Top Header of Card
+                        React.createElement('div', {
+                            style: {
                                 position: 'relative',
+                                zIndex: 1,
                                 display: 'flex',
-                                flexDirection: 'column',
-                                boxShadow: '0 8px 25px rgba(0,0,0,0.15)'
+                                flexWrap: 'wrap',
+                                justifyContent: 'space-between',
+                                alignItems: 'flex-start',
+                                borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                                paddingBottom: '16px',
+                                marginBottom: '16px',
+                                gap: '12px'
                             }
                         },
-                            // Top Header of Card (flexWrap added for mobile)
-                            React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '15px', marginBottom: '15px', gap: '10px' } },
-                                React.createElement('div', null,
-                                    React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', marginBottom: '5px' } },
-                                        React.createElement('span', { style: { background: 'rgba(255,255,255,0.1)', color: '#fff', padding: '4px 10px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 'bold' } }, emp.serial_no || 'N/A'),
-                                        React.createElement('h4', { style: { color: '#00e28c', margin: 0, fontSize: '1.3rem' } }, emp.name)
-                                    ),
-                                    React.createElement('p', { style: { margin: '0', color: 'rgba(255,255,255,0.6)', fontSize: '0.95rem' } }, emp.position)
+                            React.createElement('div', null,
+                                React.createElement('div', {
+                                    style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', marginBottom: '6px' }
+                                },
+                                    React.createElement('span', {
+                                        style: {
+                                            background: isResigned ? 'rgba(255, 51, 102, 0.14)' : 'rgba(0, 226, 140, 0.14)',
+                                            color: accentColor,
+                                            border: `1px solid ${isResigned ? 'rgba(255, 51, 102, 0.35)' : 'rgba(0, 226, 140, 0.35)'}`,
+                                            padding: '4px 11px',
+                                            borderRadius: '50px',
+                                            fontSize: '0.75rem',
+                                            fontWeight: '800',
+                                            letterSpacing: '0.6px'
+                                        }
+                                    }, emp.serial_no || 'N/A'),
+                                    React.createElement('h4', {
+                                        style: {
+                                            color: '#ffffff',
+                                            margin: 0,
+                                            fontSize: '1.28rem',
+                                            fontWeight: '800',
+                                            letterSpacing: '-0.3px'
+                                        }
+                                    }, emp.name)
                                 ),
-                                React.createElement('div', { style: { display: 'flex', gap: '10px' } },
-                                    React.createElement('button', {
-                                        onClick: () => editEmployee(emp),
-                                        style: { padding: '8px 12px', fontSize: '0.85rem', fontWeight: '600', color: '#00f2fe', background: 'rgba(0, 242, 254, 0.1)', border: '1px solid rgba(0, 242, 254, 0.35)', borderRadius: '8px', cursor: 'pointer' }
-                                    }, 'Edit ✏️'),
-                                    React.createElement('button', {
-                                        onClick: () => handleEmployeeDelete(emp.id),
-                                        style: { padding: '8px 12px', fontSize: '0.85rem', fontWeight: '600', color: '#ff3366', background: 'rgba(255, 51, 102, 0.1)', border: '1px solid rgba(255, 51, 102, 0.35)', borderRadius: '8px', cursor: 'pointer' }
-                                    }, 'Del 🗑️')
-                                )
+                                React.createElement('p', {
+                                    style: {
+                                        margin: 0,
+                                        color: '#00f2fe',
+                                        fontSize: '0.9rem',
+                                        fontWeight: '600',
+                                        opacity: 0.9
+                                    }
+                                }, emp.position)
                             ),
+                            React.createElement('div', { style: { display: 'flex', gap: '9px' } },
+                                React.createElement('button', {
+                                    onClick: () => editEmployee(emp),
+                                    style: {
+                                        padding: '9px 14px',
+                                        fontSize: '0.82rem',
+                                        fontWeight: '700',
+                                        color: '#00f2fe',
+                                        background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.14), rgba(122, 40, 255, 0.12))',
+                                        border: '1px solid rgba(0, 242, 254, 0.38)',
+                                        borderRadius: '11px',
+                                        cursor: 'pointer',
+                                        boxShadow: '0 4px 12px rgba(0, 242, 254, 0.12)'
+                                    }
+                                }, 'Edit ✏️'),
+                                React.createElement('button', {
+                                    onClick: () => handleEmployeeDelete(emp.id),
+                                    style: {
+                                        padding: '9px 14px',
+                                        fontSize: '0.82rem',
+                                        fontWeight: '700',
+                                        color: '#ff4d79',
+                                        background: 'linear-gradient(135deg, rgba(255, 51, 102, 0.15), rgba(255, 0, 128, 0.12))',
+                                        border: '1px solid rgba(255, 51, 102, 0.38)',
+                                        borderRadius: '11px',
+                                        cursor: 'pointer',
+                                        boxShadow: '0 4px 12px rgba(255, 51, 102, 0.12)'
+                                    }
+                                }, 'Del 🗑️')
+                            )
+                        ),
 
-                            // Details Section inside Card (Switched to auto-fit grid)
-                            React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', fontSize: '0.9rem', color: 'rgba(255,255,255,0.85)' } },
-                                React.createElement('div', { style: { wordBreak: 'break-all' } }, React.createElement('strong', { style: { color: '#00f2fe' } }, 'CNIC: '), emp.cnic || 'N/A'),
-                                React.createElement('div', null, React.createElement('strong', { style: { color: '#ff0080' } }, 'Father: '), emp.father_name),
-                                React.createElement('div', null, React.createElement('strong', { style: { color: '#00f2fe' } }, 'Joined: '), emp.date_of_join || 'N/A'),
-                                React.createElement('div', null, React.createElement('strong', { style: { color: '#ff3366' } }, 'Resigned: '), emp.date_of_resign || 'Present'),
-                                React.createElement('div', null, React.createElement('strong', { style: { color: '#ff0080' } }, 'Phone: '), emp.contact),
-                                React.createElement('div', { style: { wordBreak: 'break-all' } }, React.createElement('strong', { style: { color: '#ff0080' } }, 'Email: '), emp.email)
+                        // Details Grid inside Card
+                        React.createElement('div', {
+                            style: {
+                                position: 'relative',
+                                zIndex: 1,
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+                                gap: '12px',
+                                padding: '14px',
+                                borderRadius: '14px',
+                                background: 'rgba(255, 255, 255, 0.025)',
+                                border: '1px solid rgba(255, 255, 255, 0.06)',
+                                fontSize: '0.88rem',
+                                color: 'rgba(255, 255, 255, 0.88)'
+                            }
+                        },
+                            React.createElement('div', { style: { wordBreak: 'break-all' } }, React.createElement('strong', { style: { color: '#00f2fe' } }, 'CNIC: '), emp.cnic || 'N/A'),
+                            React.createElement('div', null, React.createElement('strong', { style: { color: '#ff4da6' } }, 'Father: '), emp.father_name),
+                            React.createElement('div', null, React.createElement('strong', { style: { color: '#00e28c' } }, 'Joined: '), emp.date_of_join || 'N/A'),
+                            React.createElement('div', null, React.createElement('strong', { style: { color: '#ff4d79' } }, 'Resigned: '), emp.date_of_resign || 'Present'),
+                            React.createElement('div', null, React.createElement('strong', { style: { color: '#00f2fe' } }, 'Phone: '), emp.contact),
+                            React.createElement('div', { style: { wordBreak: 'break-all' } }, React.createElement('strong', { style: { color: '#ff4da6' } }, 'Email: '), emp.email)
+                        ),
+
+                        // Address and Status Row
+                        React.createElement('div', {
+                            style: {
+                                position: 'relative',
+                                zIndex: 1,
+                                display: 'flex',
+                                flexWrap: 'wrap',
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                                gap: '14px',
+                                marginTop: '16px',
+                                paddingTop: '14px',
+                                borderTop: '1px dashed rgba(255, 255, 255, 0.09)'
+                            }
+                        },
+                            React.createElement('div', {
+                                style: { flex: '1 1 220px', fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.65)', lineHeight: '1.45' }
+                            },
+                                React.createElement('strong', { style: { color: '#00f2fe' } }, '📍 Address: '), emp.address || 'N/A'
                             ),
-
-                            // Address and Status Row (flexWrap added)
-                            React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '15px', marginTop: '15px', paddingTop: '12px', borderTop: '1px dashed rgba(255,255,255,0.05)' } },
-                                React.createElement('div', { style: { flex: '1 1 200px', fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)' } },
-                                    React.createElement('strong', { style: { color: '#ff0080' } }, 'Address: '), emp.address || 'N/A'
-                                ),
+                            React.createElement('span', {
+                                style: {
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '6px',
+                                    padding: '6px 14px',
+                                    borderRadius: '50px',
+                                    fontSize: '0.78rem',
+                                    fontWeight: '800',
+                                    letterSpacing: '0.4px',
+                                    background: isResigned ? 'rgba(255, 51, 102, 0.14)' : 'rgba(0, 226, 140, 0.14)',
+                                    color: accentColor,
+                                    border: `1px solid ${isResigned ? 'rgba(255, 51, 102, 0.35)' : 'rgba(0, 226, 140, 0.35)'}`
+                                }
+                            },
                                 React.createElement('span', {
                                     style: {
-                                        padding: '5px 12px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 'bold',
-                                        background: emp.status === 'Resigned' ? 'rgba(255,51,102,0.15)' : 'rgba(0,226,140,0.15)',
-                                        color: emp.status === 'Resigned' ? '#ff3366' : '#00e28c',
-                                        border: `1px solid ${emp.status === 'Resigned' ? 'rgba(255,51,102,0.3)' : 'rgba(0,226,140,0.3)'}`
+                                        width: '6px',
+                                        height: '6px',
+                                        borderRadius: '50%',
+                                        background: accentColor,
+                                        boxShadow: `0 0 8px ${accentColor}`
                                     }
-                                }, emp.status === 'Resigned' ? 'Status: Resigned' : 'Status: Active')
+                                }),
+                                isResigned ? 'Status: Resigned' : 'Status: Active'
                             )
-                        ))
-                )
-            )
-        );
+                        )
+                    );
+                })
+        )
+    )
+);
     } else if (currentPage === 'upload-page') {
         mainElement = React.createElement('main', {
             className: 'main-content',
@@ -13495,169 +14089,408 @@ const QuickKitApp = () => {
                 )
             ),
             React.createElement('div', {
-                className: 'admin-card deals-banner-card',
-                onClick: () => {
-                    setBannerToEdit(null);
-                    setCurrentPage('banner-upload-page');
-                },
+    className: 'admin-card deals-banner-card',
+    onClick: () => {
+        setBannerToEdit(null);
+        setCurrentPage('banner-upload-page');
+    },
+    style: {
+        position: 'relative',
+        background: 'radial-gradient(circle at 0% 0%, rgba(28, 34, 58, 0.96) 0%, rgba(10, 12, 22, 0.98) 60%, rgba(6, 7, 13, 0.99) 100%)',
+        padding: '28px',
+        borderRadius: '24px',
+        border: '1px solid rgba(0, 242, 254, 0.28)',
+        boxShadow: '0 20px 50px -10px rgba(0, 0, 0, 0.75), 0 0 25px rgba(0, 242, 254, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.16)',
+        backdropFilter: 'blur(24px)',
+        WebkitBackdropFilter: 'blur(24px)',
+        cursor: 'pointer',
+        transition: 'all 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
+        overflow: 'hidden',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '20px'
+    },
+    onMouseEnter: (e) => {
+        e.currentTarget.style.transform = 'translateY(-6px) scale(1.015)';
+        e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.85)';
+        e.currentTarget.style.boxShadow = '0 28px 65px -10px rgba(0, 0, 0, 0.85), 0 0 40px rgba(0, 242, 254, 0.28), 0 0 25px rgba(255, 0, 128, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.3)';
+    },
+    onMouseLeave: (e) => {
+        e.currentTarget.style.transform = 'translateY(0) scale(1)';
+        e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.28)';
+        e.currentTarget.style.boxShadow = '0 20px 50px -10px rgba(0, 0, 0, 0.75), 0 0 25px rgba(0, 242, 254, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.16)';
+    }
+}, [
+    // ✨ Subtle Cyber Grid Mesh
+    React.createElement('div', {
+        key: 'grid-mesh',
+        style: {
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: 'linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+            maskImage: 'radial-gradient(circle at 15% 50%, black 15%, transparent 75%)',
+            WebkitMaskImage: 'radial-gradient(circle at 15% 50%, black 15%, transparent 75%)',
+            pointerEvents: 'none',
+            zIndex: 0
+        }
+    }),
+
+    // ✨ Ambient Dual Aurora Glows
+    React.createElement('div', {
+        key: 'glow-cyan',
+        style: {
+            position: 'absolute',
+            top: '-50px',
+            left: '-40px',
+            width: '170px',
+            height: '170px',
+            background: 'radial-gradient(circle, rgba(0, 242, 254, 0.28), transparent 70%)',
+            filter: 'blur(22px)',
+            pointerEvents: 'none',
+            zIndex: 0
+        }
+    }),
+    React.createElement('div', {
+        key: 'glow-pink',
+        style: {
+            position: 'absolute',
+            bottom: '-60px',
+            right: '-40px',
+            width: '160px',
+            height: '160px',
+            background: 'radial-gradient(circle, rgba(255, 0, 128, 0.2), transparent 70%)',
+            filter: 'blur(24px)',
+            pointerEvents: 'none',
+            zIndex: 0
+        }
+    }),
+
+    // 1. Left Side 3D Glass Icon Orb
+    React.createElement('div', {
+        key: 'icon-badge',
+        style: {
+            position: 'relative',
+            zIndex: 1,
+            width: '62px',
+            height: '62px',
+            borderRadius: '18px',
+            background: 'linear-gradient(145deg, rgba(0, 242, 254, 0.22) 0%, rgba(122, 40, 255, 0.14) 55%, rgba(255, 0, 128, 0.14) 100%)',
+            border: '1px solid rgba(0, 242, 254, 0.5)',
+            boxShadow: '0 10px 25px rgba(0, 242, 254, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.35)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '27px',
+            flexShrink: 0
+        }
+    }, '🎯'),
+
+    // 2. Middle Text Area (Module Tag + Gradient Title + Subtitle)
+    React.createElement('div', { key: 'content', style: { position: 'relative', zIndex: 1, flexGrow: 1 } }, [
+        React.createElement('div', {
+            key: 'badge',
+            style: {
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                fontSize: '10px',
+                fontWeight: '800',
+                letterSpacing: '1.4px',
+                textTransform: 'uppercase',
+                color: '#00f2fe',
+                background: 'rgba(0, 242, 254, 0.1)',
+                border: '1px solid rgba(0, 242, 254, 0.28)',
+                padding: '3px 10px',
+                borderRadius: '50px',
+                marginBottom: '8px'
+            }
+        },
+            React.createElement('span', {
+                key: 'dot',
                 style: {
-                    background: 'linear-gradient(135deg, rgba(26, 26, 36, 0.95) 0%, rgba(10, 10, 15, 0.98) 100%)',
-                    padding: '28px',
-                    borderRadius: '20px',
-                    border: '1px solid rgba(0, 242, 254, 0.25)',
-                    boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.37), inset 0 0 0 1px rgba(255, 255, 255, 0.05)',
-                    backdropFilter: 'blur(10px)',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                    position: 'relative',
-                    overflow: 'hidden',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '20px'
-                },
-                onMouseEnter: (e) => {
-                    e.currentTarget.style.transform = 'translateY(-6px) scale(1.02)';
-                    e.currentTarget.style.borderColor = '#00f2fe';
-                    e.currentTarget.style.boxShadow = '0 12px 40px rgba(0, 242, 254, 0.25), inset 0 0 15px rgba(0, 242, 254, 0.1)';
-                },
-                onMouseLeave: (e) => {
-                    e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                    e.currentTarget.style.borderColor = 'rgba(0, 242, 254, 0.25)';
-                    e.currentTarget.style.boxShadow = '0 8px 32px 0 rgba(0, 0, 0, 0.37), inset 0 0 0 1px rgba(255, 255, 255, 0.05)';
+                    width: '6px',
+                    height: '6px',
+                    borderRadius: '50%',
+                    background: '#00ff88',
+                    boxShadow: '0 0 8px #00ff88'
                 }
-            }, [
-                // 1. Left Side Icon Badge (Glowing Circle)
-                React.createElement('div', {
-                    key: 'icon-badge',
-                    style: {
-                        width: '56px',
-                        height: '56px',
-                        borderRadius: '16px',
-                        background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.2) 0%, rgba(79, 172, 254, 0.05) 100%)',
-                        border: '1px solid rgba(0, 242, 254, 0.4)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '24px',
-                        flexShrink: 0
-                    }
-                }, '🎯'),
+            }),
+            'PROMO STUDIO'
+        ),
+        React.createElement('h3', {
+            key: 'h3',
+            style: {
+                background: 'linear-gradient(95deg, #ffffff 20%, #00f2fe 95%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                fontSize: '1.32rem',
+                fontWeight: '800',
+                margin: '0 0 6px 0',
+                letterSpacing: '-0.3px'
+            }
+        }, 'Deals Banner Manager'),
+        React.createElement('p', {
+            key: 'p',
+            style: {
+                color: 'rgba(255, 255, 255, 0.62)',
+                fontSize: '0.88rem',
+                margin: 0,
+                lineHeight: '1.45'
+            }
+        }, 'Promotional banners upload, update aur delete karein.')
+    ]),
 
-                // 2. Middle Text Area (Title + Subtitle)
-                React.createElement('div', { key: 'content', style: { flexGrow: 1 } }, [
-                    React.createElement('h3', {
-                        key: 'h3',
-                        style: {
-                            color: '#ffffff',
-                            fontSize: '1.25rem',
-                            fontWeight: '700',
-                            margin: '0 0 6px 0',
-                            letterSpacing: '0.5px'
-                        }
-                    }, 'Deals Banner Manager'),
-                    React.createElement('p', {
-                        key: 'p',
-                        style: {
-                            color: 'rgba(255, 255, 255, 0.65)',
-                            fontSize: '0.88rem',
-                            margin: 0,
-                            lineHeight: '1.4'
-                        }
-                    }, 'Promotional banners upload, update aur delete karein.')
-                ]),
+    // 3. Right Side Glowing Action Pill Button
+    React.createElement('div', {
+        key: 'arrow',
+        style: {
+            position: 'relative',
+            zIndex: 1,
+            width: '42px',
+            height: '42px',
+            borderRadius: '14px',
+            background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.14), rgba(255, 0, 128, 0.14))',
+            border: '1px solid rgba(0, 242, 254, 0.35)',
+            boxShadow: '0 6px 18px rgba(0, 242, 254, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#00f2fe',
+            fontSize: '18px',
+            fontWeight: '800',
+            flexShrink: 0
+        }
+    }, '➔'),
 
-                // 3. Right Side Arrow Indicator
-                React.createElement('div', {
-                    key: 'arrow',
-                    style: {
-                        color: '#00f2fe',
-                        fontSize: '20px',
-                        fontWeight: 'bold',
-                        opacity: 0.8
-                    }
-                }, '➔')
-            ]),
+    // Bottom Neon Accent Line
+    React.createElement('div', {
+        key: 'bottom-line',
+        style: {
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: '2.5px',
+            background: 'linear-gradient(90deg, #00f2fe, #7a28ff, #ff0080)',
+            opacity: 0.85
+        }
+    })
+]),
 
         );
-    } else if (currentPage === 'banner-upload-page') {
-        mainElement = React.createElement('div', {
+    }else if (currentPage === 'banner-upload-page') {
+    mainElement = React.createElement('div', {
+        style: {
+            position: 'relative',
+            padding: 'clamp(24px, 4vw, 44px) clamp(16px, 3vw, 24px)',
+            maxWidth: '900px',
+            margin: '0 auto',
+            color: '#fff',
+            fontFamily: "'Inter', 'Segoe UI', Roboto, sans-serif",
+            boxSizing: 'border-box'
+        }
+    }, [
+
+        // Top Navigation Bar
+        React.createElement('div', {
+            key: 'top-bar',
             style: {
-                padding: '30px 20px',
-                maxWidth: '750px',
-                margin: '0 auto',
-                color: '#fff',
-                fontFamily: "'Segoe UI', Roboto, sans-serif"
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '12px',
+                marginBottom: '28px'
             }
         }, [
+            React.createElement('button', {
+                key: 'back-btn',
+                onClick: () => { setBannerToEdit(null); setCurrentPage('upload-page'); },
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    color: '#ffffff',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    padding: '11px 20px',
+                    borderRadius: '14px',
+                    cursor: 'pointer',
+                    fontWeight: '700',
+                    fontSize: '0.88rem',
+                    letterSpacing: '0.3px',
+                    backdropFilter: 'blur(16px)',
+                    WebkitBackdropFilter: 'blur(16px)',
+                    boxShadow: '0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+                    transition: 'all 0.3s ease'
+                }
+            }, '⬅ Back to Panel'),
 
-            // Top Navigation Bar
             React.createElement('div', {
-                key: 'top-bar',
-                style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }
+                key: 'right-pills',
+                style: { display: 'flex', alignItems: 'center', gap: '10px' }
             }, [
-                React.createElement('button', {
-                    key: 'back-btn',
-                    onClick: () => { setBannerToEdit(null); setCurrentPage('upload-page'); },
+                React.createElement('span', {
+                    key: 'count-pill',
                     style: {
-                        background: 'rgba(255, 255, 255, 0.08)',
-                        color: '#fff',
-                        border: '1px solid rgba(255, 255, 255, 0.15)',
-                        padding: '10px 20px',
-                        borderRadius: '12px',
-                        cursor: 'pointer',
-                        fontWeight: '600',
-                        fontSize: '0.9rem',
-                        backdropFilter: 'blur(10px)',
-                        transition: 'all 0.3s ease'
+                        background: 'rgba(255, 255, 255, 0.04)',
+                        color: 'rgba(255, 255, 255, 0.78)',
+                        padding: '6px 13px',
+                        borderRadius: '50px',
+                        fontSize: '0.76rem',
+                        fontWeight: '700',
+                        border: '1px solid rgba(255, 255, 255, 0.1)'
                     }
-                }, '⬅ Back to Panel'),
+                }, `${banners.length} Live`),
 
                 React.createElement('span', {
                     key: 'tag',
                     style: {
-                        background: 'rgba(0, 242, 254, 0.15)',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '7px',
+                        background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.15), rgba(122, 40, 255, 0.15))',
                         color: '#00f2fe',
-                        padding: '6px 14px',
-                        borderRadius: '20px',
-                        fontSize: '0.8rem',
-                        fontWeight: 'bold',
-                        border: '1px solid rgba(0, 242, 254, 0.3)'
+                        padding: '6px 15px',
+                        borderRadius: '50px',
+                        fontSize: '0.75rem',
+                        fontWeight: '800',
+                        letterSpacing: '1.4px',
+                        border: '1px solid rgba(0, 242, 254, 0.35)',
+                        boxShadow: '0 4px 15px rgba(0, 242, 254, 0.15)'
                     }
-                }, 'MEDIA MANAGER')
-            ]),
+                },
+                    React.createElement('span', {
+                        key: 'dot',
+                        style: {
+                            width: '7px',
+                            height: '7px',
+                            borderRadius: '50%',
+                            background: '#00ff88',
+                            boxShadow: '0 0 10px #00ff88'
+                        }
+                    }),
+                    'MEDIA STUDIO'
+                )
+            ])
+        ]),
 
-            // Main Title Header
+        // Main Title Header Section
+        React.createElement('div', {
+            key: 'header-box',
+            style: { marginBottom: '26px' }
+        }, [
             React.createElement('h2', {
                 key: 'title',
                 style: {
-                    color: '#ffffff',
-                    fontSize: '1.8rem',
-                    fontWeight: '800',
-                    marginBottom: '25px',
-                    letterSpacing: '-0.5px'
+                    margin: '0 0 6px 0',
+                    fontSize: 'clamp(1.65rem, 4.5vw, 2.2rem)',
+                    fontWeight: '900',
+                    letterSpacing: '-0.7px',
+                    background: 'linear-gradient(95deg, #ffffff 15%, #00f2fe 65%, #ff4da6 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent'
                 }
             }, bannerToEdit ? '✏️ Edit Banner Details' : '🖼️ Direct Image Upload Studio'),
+            React.createElement('p', {
+                key: 'subtitle',
+                style: {
+                    margin: 0,
+                    fontSize: '0.9rem',
+                    color: 'rgba(255, 255, 255, 0.55)'
+                }
+            }, bannerToEdit
+                ? 'Modify promo headline or replace the banner creative seamlessly.'
+                : 'Publish high-converting promotional banners directly to your live storefront.')
+        ]),
 
+        // Outer Holographic Border Wrapper for Upload Form
+        React.createElement('div', {
+            key: 'form-border-wrap',
+            style: {
+                position: 'relative',
+                padding: '1.5px',
+                borderRadius: '28px',
+                background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.55) 0%, rgba(122, 40, 255, 0.28) 50%, rgba(255, 0, 128, 0.5) 100%)',
+                boxShadow: '0 35px 85px -15px rgba(0, 0, 0, 0.85), 0 0 50px rgba(0, 242, 254, 0.12)',
+                marginBottom: '48px'
+            }
+        },
             // Upload Form Container
             React.createElement('form', {
                 key: 'form',
                 onSubmit: handleBannerFormSubmit,
                 style: {
-                    background: 'linear-gradient(145deg, rgba(20, 20, 30, 0.9) 0%, rgba(10, 10, 15, 0.95) 100%)',
-                    border: '1px solid rgba(0, 242, 254, 0.3)',
-                    padding: '30px',
-                    borderRadius: '24px',
+                    position: 'relative',
+                    background: 'radial-gradient(circle at 0% 0%, rgba(26, 31, 52, 0.96) 0%, rgba(9, 10, 18, 0.98) 60%, rgba(5, 6, 11, 0.99) 100%)',
+                    padding: 'clamp(24px, 4.5vw, 36px)',
+                    borderRadius: '26.5px',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '20px',
-                    boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0, 242, 254, 0.05)',
-                    marginBottom: '45px'
+                    gap: '22px',
+                    backdropFilter: 'blur(30px)',
+                    WebkitBackdropFilter: 'blur(30px)',
+                    overflow: 'hidden'
                 }
             }, [
+                // Subtle Cyber Grid Mesh Overlay
+                React.createElement('div', {
+                    key: 'form-grid',
+                    style: {
+                        position: 'absolute',
+                        inset: 0,
+                        backgroundImage: 'linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px)',
+                        backgroundSize: '28px 28px',
+                        maskImage: 'radial-gradient(circle at 20% 20%, black 20%, transparent 78%)',
+                        WebkitMaskImage: 'radial-gradient(circle at 20% 20%, black 20%, transparent 78%)',
+                        pointerEvents: 'none',
+                        zIndex: 0
+                    }
+                }),
+
+                // Ambient Corner Glows
+                React.createElement('div', {
+                    key: 'form-glow-1',
+                    style: {
+                        position: 'absolute',
+                        top: '-80px',
+                        left: '-60px',
+                        width: '240px',
+                        height: '240px',
+                        background: 'radial-gradient(circle, rgba(0, 242, 254, 0.22), transparent 70%)',
+                        filter: 'blur(28px)',
+                        pointerEvents: 'none',
+                        zIndex: 0
+                    }
+                }),
+                React.createElement('div', {
+                    key: 'form-glow-2',
+                    style: {
+                        position: 'absolute',
+                        bottom: '-80px',
+                        right: '-60px',
+                        width: '240px',
+                        height: '240px',
+                        background: 'radial-gradient(circle, rgba(255, 0, 128, 0.2), transparent 70%)',
+                        filter: 'blur(30px)',
+                        pointerEvents: 'none',
+                        zIndex: 0
+                    }
+                }),
 
                 // Text Input Field
-                React.createElement('div', { key: 'input-group-1', style: { display: 'flex', flexDirection: 'column', gap: '8px' } }, [
-                    React.createElement('label', { key: 'lbl1', style: { color: 'rgba(255,255,255,0.8)', fontSize: '0.85rem', fontWeight: '600' } }, 'BANNER TITLE / PROMO NAME'),
+                React.createElement('div', { key: 'input-group-1', style: { position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', gap: '9px' } }, [
+                    React.createElement('label', {
+                        key: 'lbl1',
+                        style: {
+                            color: 'rgba(255, 255, 255, 0.85)',
+                            fontSize: '0.78rem',
+                            fontWeight: '800',
+                            letterSpacing: '1.1px',
+                            textTransform: 'uppercase'
+                        }
+                    }, '🏷️ BANNER TITLE / PROMO NAME'),
                     React.createElement('input', {
                         key: 'input-title',
                         name: 'title',
@@ -13665,35 +14498,68 @@ const QuickKitApp = () => {
                         defaultValue: bannerToEdit ? bannerToEdit.title : '',
                         required: true,
                         style: {
-                            padding: '14px 18px',
-                            borderRadius: '12px',
-                            border: '1px solid rgba(255, 255, 255, 0.15)',
-                            background: 'rgba(0, 0, 0, 0.5)',
+                            padding: '15px 18px',
+                            borderRadius: '14px',
+                            border: '1px solid rgba(255, 255, 255, 0.1)',
+                            background: 'rgba(255, 255, 255, 0.04)',
                             color: '#fff',
-                            fontSize: '0.95rem',
-                            outline: 'none'
+                            fontSize: '0.96rem',
+                            outline: 'none',
+                            boxShadow: 'inset 0 2px 6px rgba(0, 0, 0, 0.38), 0 1px 0 rgba(255, 255, 255, 0.04)'
                         }
                     })
                 ]),
 
                 // Customized File Upload Box (Direct File Selector)
-                React.createElement('div', { key: 'input-group-2', style: { display: 'flex', flexDirection: 'column', gap: '8px' } }, [
-                    React.createElement('label', { key: 'lbl2', style: { color: 'rgba(255,255,255,0.8)', fontSize: '0.85rem', fontWeight: '600' } }, 'SELECT IMAGE FILE'),
+                React.createElement('div', { key: 'input-group-2', style: { position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', gap: '9px' } }, [
+                    React.createElement('label', {
+                        key: 'lbl2',
+                        style: {
+                            color: 'rgba(255, 255, 255, 0.85)',
+                            fontSize: '0.78rem',
+                            fontWeight: '800',
+                            letterSpacing: '1.1px',
+                            textTransform: 'uppercase'
+                        }
+                    }, bannerToEdit ? '🖼️ REPLACE IMAGE FILE (OPTIONAL)' : '🖼️ SELECT IMAGE FILE'),
                     React.createElement('div', {
                         key: 'file-dropzone',
                         style: {
-                            border: '2px dashed rgba(0, 242, 254, 0.4)',
-                            borderRadius: '16px',
-                            padding: '30px 20px',
+                            border: '1.5px dashed rgba(0, 242, 254, 0.45)',
+                            borderRadius: '18px',
+                            padding: '34px 20px',
                             textAlign: 'center',
-                            background: 'rgba(0, 242, 254, 0.02)',
+                            background: 'linear-gradient(145deg, rgba(0, 242, 254, 0.04) 0%, rgba(122, 40, 255, 0.03) 100%)',
+                            boxShadow: 'inset 0 2px 12px rgba(0, 0, 0, 0.3)',
                             cursor: 'pointer',
-                            position: 'relative'
+                            position: 'relative',
+                            transition: 'all 0.3s ease'
                         }
                     }, [
-                        React.createElement('div', { key: 'icon', style: { fontSize: '32px', marginBottom: '10px' } }, '📁'),
-                        React.createElement('p', { key: 'p1', style: { color: '#fff', fontWeight: 'bold', margin: '0 0 4px 0' } }, 'Click here to choose an image'),
-                        React.createElement('p', { key: 'p2', style: { color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', margin: 0 } }, 'Supports PNG, JPG, WEBP formats'),
+                        React.createElement('div', {
+                            key: 'icon',
+                            style: {
+                                width: '58px',
+                                height: '58px',
+                                margin: '0 auto 12px auto',
+                                borderRadius: '16px',
+                                background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(255, 0, 128, 0.14))',
+                                border: '1px solid rgba(0, 242, 254, 0.4)',
+                                boxShadow: '0 8px 22px rgba(0, 242, 254, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.3)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                fontSize: '26px'
+                            }
+                        }, '📁'),
+                        React.createElement('p', {
+                            key: 'p1',
+                            style: { color: '#fff', fontWeight: '700', fontSize: '0.98rem', margin: '0 0 5px 0' }
+                        }, 'Click or drop your banner artwork here'),
+                        React.createElement('p', {
+                            key: 'p2',
+                            style: { color: 'rgba(255, 255, 255, 0.48)', fontSize: '0.8rem', margin: 0 }
+                        }, 'Supports High-Res PNG, JPG, WEBP formats'),
 
                         // Native File Input
                         React.createElement('input', {
@@ -13715,180 +14581,619 @@ const QuickKitApp = () => {
                     ])
                 ]),
 
-                // Submit Button
-                React.createElement('button', {
-                    key: 'submit-btn',
-                    type: 'submit',
+                // Action Buttons Row (Submit + Cancel Edit if editing)
+                React.createElement('div', {
+                    key: 'form-actions',
                     style: {
-                        padding: '16px',
-                        borderRadius: '14px',
-                        background: 'linear-gradient(135deg, #00f2fe 0%, #4facfe 100%)',
-                        color: '#000',
-                        fontWeight: 'bold',
-                        fontSize: '1rem',
-                        cursor: 'pointer',
-                        border: 'none',
-                        marginTop: '10px',
-                        boxShadow: '0 8px 25px rgba(0, 242, 254, 0.35)',
-                        transition: 'all 0.3s ease'
+                        position: 'relative',
+                        zIndex: 1,
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: '12px',
+                        marginTop: '6px'
                     }
-                }, bannerToEdit ? '💾 Save Changes' : '🚀 Upload Banner Now')
-            ]),
+                }, [
+                    React.createElement('button', {
+                        key: 'submit-btn',
+                        type: 'submit',
+                        style: {
+                            flex: '2 1 220px',
+                            padding: '16px 24px',
+                            borderRadius: '14px',
+                            background: 'linear-gradient(135deg, #00f2fe 0%, #6e2bff 55%, #ff0080 100%)',
+                            color: '#ffffff',
+                            fontWeight: '800',
+                            fontSize: '0.98rem',
+                            letterSpacing: '0.5px',
+                            cursor: 'pointer',
+                            border: '1px solid rgba(255, 255, 255, 0.3)',
+                            boxShadow: '0 14px 32px rgba(255, 0, 128, 0.32), 0 0 24px rgba(0, 242, 254, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.4)',
+                            transition: 'all 0.3s ease'
+                        }
+                    }, bannerToEdit ? '💾 Save Changes' : '🚀 Upload Banner Now'),
 
-            // Banners Preview Section
-            React.createElement('div', { key: 'list-section' }, [
+                    bannerToEdit && React.createElement('button', {
+                        key: 'cancel-edit-btn',
+                        type: 'button',
+                        onClick: () => setBannerToEdit(null),
+                        style: {
+                            flex: '1 1 120px',
+                            padding: '16px 18px',
+                            borderRadius: '14px',
+                            background: 'rgba(255, 255, 255, 0.05)',
+                            color: 'rgba(255, 255, 255, 0.75)',
+                            fontWeight: '700',
+                            fontSize: '0.92rem',
+                            cursor: 'pointer',
+                            border: '1px solid rgba(255, 255, 255, 0.14)',
+                            transition: 'all 0.3s ease'
+                        }
+                    }, 'Cancel Edit')
+                ])
+            ])
+        ),
+
+        // Banners Preview Section
+        React.createElement('div', { key: 'list-section' }, [
+            React.createElement('div', {
+                key: 'list-header',
+                style: {
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '10px',
+                    marginBottom: '22px'
+                }
+            }, [
                 React.createElement('h3', {
                     key: 'list-title',
-                    style: { color: '#ffffff', fontSize: '1.3rem', fontWeight: '700', marginBottom: '20px' }
+                    style: {
+                        color: '#ffffff',
+                        fontSize: '1.35rem',
+                        fontWeight: '800',
+                        margin: 0,
+                        letterSpacing: '-0.3px'
+                    }
                 }, '⚡ Active Promotional Banners'),
+                React.createElement('span', {
+                    key: 'list-badge',
+                    style: {
+                        fontSize: '0.78rem',
+                        fontWeight: '700',
+                        color: '#00f2fe',
+                        background: 'rgba(0, 242, 254, 0.1)',
+                        border: '1px solid rgba(0, 242, 254, 0.25)',
+                        padding: '5px 12px',
+                        borderRadius: '50px'
+                    }
+                }, `${banners.length} ${banners.length === 1 ? 'Banner' : 'Banners'}`)
+            ]),
 
-                banners.length === 0
-                    ? React.createElement('div', {
-                        key: 'empty',
-                        style: { textAlign: 'center', padding: '40px', background: 'rgba(255, 255, 255, 0.02)', borderRadius: '16px', color: 'rgba(255, 255, 255, 0.4)' }
-                    }, 'No active banners uploaded yet.')
-                    : React.createElement('div', {
-                        key: 'banners-grid',
-                        style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' }
-                    },
-                        banners.map(banner =>
+            banners.length === 0
+                ? React.createElement('div', {
+                    key: 'empty',
+                    style: {
+                        textAlign: 'center',
+                        padding: '52px 24px',
+                        background: 'radial-gradient(circle at 50% 0%, rgba(25, 30, 50, 0.65), rgba(10, 12, 20, 0.85))',
+                        border: '1px dashed rgba(255, 255, 255, 0.14)',
+                        borderRadius: '22px',
+                        color: 'rgba(255, 255, 255, 0.5)'
+                    }
+                }, [
+                    React.createElement('div', { key: 'empty-icon', style: { fontSize: '34px', marginBottom: '10px', opacity: 0.7 } }, '🖼️'),
+                    React.createElement('div', { key: 'empty-txt', style: { fontSize: '0.95rem', fontWeight: '600' } }, 'No active banners uploaded yet.'),
+                    React.createElement('div', { key: 'empty-sub', style: { fontSize: '0.8rem', opacity: 0.65, marginTop: '4px' } }, 'Upload your first promotional banner above to showcase offers.')
+                ])
+                : React.createElement('div', {
+                    key: 'banners-grid',
+                    style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '22px' }
+                },
+                    banners.map(banner =>
+                        React.createElement('div', {
+                            key: banner.id,
+                            style: {
+                                position: 'relative',
+                                background: 'linear-gradient(155deg, rgba(24, 28, 46, 0.92) 0%, rgba(10, 12, 20, 0.98) 100%)',
+                                border: '1px solid rgba(255, 255, 255, 0.12)',
+                                borderRadius: '22px',
+                                overflow: 'hidden',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                boxShadow: '0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12)'
+                            }
+                        }, [
+                            // Card Top Image Box with Live Badge Overlay
                             React.createElement('div', {
-                                key: banner.id,
+                                key: 'img-box',
                                 style: {
-                                    background: 'rgba(20, 20, 30, 0.7)',
-                                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                                    borderRadius: '18px',
+                                    position: 'relative',
+                                    width: '100%',
+                                    height: '155px',
                                     overflow: 'hidden',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    boxShadow: '0 10px 25px rgba(0,0,0,0.3)'
+                                    background: '#05060a',
+                                    borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
                                 }
                             }, [
-                                // Card Top Image Box
+                                React.createElement('img', {
+                                    key: 'img',
+                                    src: banner.image,
+                                    alt: banner.title,
+                                    style: { width: '100%', height: '100%', objectFit: 'cover' }
+                                }),
                                 React.createElement('div', {
-                                    key: 'img-box',
-                                    style: { width: '100%', height: '140px', overflow: 'hidden', background: '#000' }
-                                }, [
-                                    React.createElement('img', {
-                                        key: 'img',
-                                        src: banner.image,
-                                        alt: banner.title,
-                                        style: { width: '100%', height: '100%', objectFit: 'cover' }
-                                    })
-                                ]),
+                                    key: 'img-grad',
+                                    style: {
+                                        position: 'absolute',
+                                        inset: 0,
+                                        background: 'linear-gradient(180deg, rgba(0,0,0,0.2) 0%, transparent 50%, rgba(10,12,20,0.75) 100%)'
+                                    }
+                                }),
+                                React.createElement('span', {
+                                    key: 'live-tag',
+                                    style: {
+                                        position: 'absolute',
+                                        top: '10px',
+                                        right: '10px',
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '5px',
+                                        padding: '4px 10px',
+                                        borderRadius: '50px',
+                                        background: 'rgba(10, 12, 22, 0.75)',
+                                        border: '1px solid rgba(0, 255, 136, 0.35)',
+                                        backdropFilter: 'blur(10px)',
+                                        fontSize: '10px',
+                                        fontWeight: '800',
+                                        letterSpacing: '0.8px',
+                                        color: '#00ff88'
+                                    }
+                                }, '● ACTIVE')
+                            ]),
 
-                                // Card Bottom Details & Actions
+                            // Card Bottom Details & Actions
+                            React.createElement('div', {
+                                key: 'details',
+                                style: {
+                                    padding: '18px',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '14px',
+                                    flexGrow: 1,
+                                    justifyContent: 'space-between'
+                                }
+                            }, [
+                                React.createElement('h4', {
+                                    key: 'banner-title',
+                                    style: {
+                                        margin: 0,
+                                        color: '#ffffff',
+                                        fontSize: '1.05rem',
+                                        fontWeight: '700',
+                                        letterSpacing: '-0.2px',
+                                        lineHeight: '1.35'
+                                    }
+                                }, banner.title),
+
                                 React.createElement('div', {
-                                    key: 'details',
-                                    style: { padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px', flexGrow: 1, justifyContent: 'space-between' }
+                                    key: 'btn-actions',
+                                    style: { display: 'flex', gap: '10px' }
                                 }, [
-                                    React.createElement('h4', {
-                                        key: 'banner-title',
-                                        style: { margin: 0, color: '#fff', fontSize: '1rem', fontWeight: '600' }
-                                    }, banner.title),
-
-                                    React.createElement('div', {
-                                        key: 'btn-actions',
-                                        style: { display: 'flex', gap: '10px' }
-                                    }, [
-                                        React.createElement('button', {
-                                            key: 'edit',
-                                            onClick: () => setBannerToEdit(banner),
-                                            style: {
-                                                flex: 1,
-                                                padding: '8px',
-                                                background: 'rgba(255, 189, 46, 0.15)',
-                                                color: '#ffbd2e',
-                                                border: '1px solid rgba(255, 189, 46, 0.3)',
-                                                borderRadius: '8px',
-                                                cursor: 'pointer',
-                                                fontWeight: 'bold'
-                                            }
-                                        }, 'Edit'),
-                                        React.createElement('button', {
-                                            key: 'del',
-                                            onClick: () => handleBannerDelete(banner.id),
-                                            style: {
-                                                flex: 1,
-                                                padding: '8px',
-                                                background: 'rgba(255, 71, 87, 0.15)',
-                                                color: '#ff4757',
-                                                border: '1px solid rgba(255, 71, 87, 0.3)',
-                                                borderRadius: '8px',
-                                                cursor: 'pointer',
-                                                fontWeight: 'bold'
-                                            }
-                                        }, 'Delete')
-                                    ])
+                                    React.createElement('button', {
+                                        key: 'edit',
+                                        onClick: () => setBannerToEdit(banner),
+                                        style: {
+                                            flex: 1,
+                                            padding: '10px 12px',
+                                            background: 'linear-gradient(135deg, rgba(255, 189, 46, 0.16), rgba(255, 140, 0, 0.12))',
+                                            color: '#ffca4b',
+                                            border: '1px solid rgba(255, 189, 46, 0.35)',
+                                            borderRadius: '11px',
+                                            cursor: 'pointer',
+                                            fontWeight: '700',
+                                            fontSize: '0.85rem',
+                                            boxShadow: '0 4px 12px rgba(255, 189, 46, 0.1)'
+                                        }
+                                    }, '✏️ Edit'),
+                                    React.createElement('button', {
+                                        key: 'del',
+                                        onClick: () => handleBannerDelete(banner.id),
+                                        style: {
+                                            flex: 1,
+                                            padding: '10px 12px',
+                                            background: 'linear-gradient(135deg, rgba(255, 71, 87, 0.16), rgba(255, 0, 128, 0.12))',
+                                            color: '#ff5e6c',
+                                            border: '1px solid rgba(255, 71, 87, 0.35)',
+                                            borderRadius: '11px',
+                                            cursor: 'pointer',
+                                            fontWeight: '700',
+                                            fontSize: '0.85rem',
+                                            boxShadow: '0 4px 12px rgba(255, 71, 87, 0.1)'
+                                        }
+                                    }, '🗑️ Delete')
                                 ])
-                            ])
-                        )
+                            ]),
+
+                            // Subtle Bottom Neon Line
+                            React.createElement('div', {
+                                key: 'card-bottom-line',
+                                style: {
+                                    height: '2.5px',
+                                    width: '100%',
+                                    background: 'linear-gradient(90deg, #00f2fe, #7a28ff, #ff0080)',
+                                    opacity: 0.75
+                                }
+                            })
+                        ])
                     )
-            ])
-        ]);
-    } else if (currentPage === 'job-upload-form') {
-        const jobInputStyle = {
-            width: '100%', padding: '14px 18px', margin: '0 0 18px 0', borderRadius: '12px',
-            border: '1px solid rgba(255, 255, 255, 0.1)', background: 'rgba(255, 255, 255, 0.05)',
-            color: '#fff', fontSize: '0.95rem', outline: 'none', boxSizing: 'border-box',
-            backdropFilter: 'blur(5px)', fontFamily: 'inherit'
-        };
+                )
+        ])
+    ]);
+} else if (currentPage === 'job-upload-form') {
+    const jobInputStyle = {
+        width: '100%',
+        padding: '15px 18px',
+        margin: '0 0 18px 0',
+        borderRadius: '14px',
+        border: '1px solid rgba(255, 255, 255, 0.09)',
+        background: 'rgba(255, 255, 255, 0.035)',
+        color: '#ffffff',
+        fontSize: '0.96rem',
+        outline: 'none',
+        boxSizing: 'border-box',
+        boxShadow: 'inset 0 2px 6px rgba(0, 0, 0, 0.38), 0 1px 0 rgba(255, 255, 255, 0.04)',
+        fontFamily: 'inherit'
+    };
 
-        mainElement = React.createElement('main', {
-            className: 'services-page',
-            style: { padding: '40px 20px', minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center' }
+    mainElement = React.createElement('main', {
+        className: 'services-page',
+        style: {
+            padding: 'clamp(30px, 5vw, 52px) 20px',
+            minHeight: '85vh',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            boxSizing: 'border-box'
+        }
+    },
+        // Top Header & Glowing Icon Orb
+        React.createElement('div', {
+            style: {
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                textAlign: 'center',
+                marginBottom: '28px',
+                maxWidth: '580px'
+            }
         },
-            React.createElement('div', { style: { fontSize: '3.5rem', marginBottom: '10px' } }, '💼'),
+            React.createElement('div', {
+                style: {
+                    width: '74px',
+                    height: '74px',
+                    borderRadius: '22px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '2.3rem',
+                    marginBottom: '16px',
+                    background: 'linear-gradient(145deg, rgba(0, 242, 254, 0.18), rgba(255, 0, 128, 0.16))',
+                    border: '1px solid rgba(0, 242, 254, 0.45)',
+                    boxShadow: '0 16px 38px rgba(0, 242, 254, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.35)'
+                }
+            }, '💼'),
+            React.createElement('span', {
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    fontSize: '10.5px',
+                    fontWeight: '800',
+                    letterSpacing: '1.7px',
+                    textTransform: 'uppercase',
+                    color: '#00f2fe',
+                    background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.14), rgba(122, 40, 255, 0.14))',
+                    border: '1px solid rgba(0, 242, 254, 0.32)',
+                    padding: '5px 14px',
+                    borderRadius: '50px',
+                    marginBottom: '12px',
+                    boxShadow: '0 4px 15px rgba(0, 242, 254, 0.12)'
+                }
+            }, '✦ APEX RECRUITMENT STUDIO'),
             React.createElement('h2', {
-                style: { background: 'linear-gradient(45deg, #00f2fe, #ff0080)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontSize: '2rem', marginBottom: '25px', textAlign: 'center' }
+                style: {
+                    margin: '0 0 8px 0',
+                    fontSize: 'clamp(1.75rem, 5vw, 2.3rem)',
+                    fontWeight: '900',
+                    letterSpacing: '-0.7px',
+                    background: 'linear-gradient(95deg, #ffffff 15%, #00f2fe 58%, #ff4da6 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    textAlign: 'center'
+                }
             }, jobToEdit ? 'Job Edit Karein ✏️' : 'Nai Job Post Karein 🚀'),
+            React.createElement('p', {
+                style: {
+                    margin: 0,
+                    fontSize: '0.9rem',
+                    color: 'rgba(255, 255, 255, 0.55)',
+                    lineHeight: '1.5'
+                }
+            }, jobToEdit
+                ? 'Active job listing ki details update aur save karein.'
+                : 'Apex Code careers portal par nayi opening publish karein.')
+        ),
 
+        // Outer Holographic Border Wrapper for Form Card
+        React.createElement('div', {
+            style: {
+                position: 'relative',
+                width: '100%',
+                maxWidth: '580px',
+                padding: '1.5px',
+                borderRadius: '30px',
+                background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.58) 0%, rgba(122, 40, 255, 0.28) 50%, rgba(255, 0, 128, 0.55) 100%)',
+                boxShadow: '0 40px 95px -15px rgba(0, 0, 0, 0.9), 0 0 55px rgba(0, 242, 254, 0.14)',
+                marginBottom: '48px',
+                boxSizing: 'border-box'
+            }
+        },
             // FORM CARD (key isliye taake Edit click karne par fields fresh values ke sath refresh hon)
             React.createElement('form', {
                 key: jobToEdit ? `edit-${jobToEdit.id}` : 'new-job',
                 onSubmit: handleJobFormSubmit,
                 style: {
-                    width: '100%', maxWidth: '500px', background: 'rgba(20, 20, 30, 0.75)', padding: '35px 30px',
-                    borderRadius: '24px', border: '1px solid rgba(255, 255, 255, 0.1)', boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
-                    backdropFilter: 'blur(20px)', boxSizing: 'border-box', marginBottom: '40px'
+                    position: 'relative',
+                    width: '100%',
+                    background: 'radial-gradient(circle at 0% 0%, rgba(28, 32, 52, 0.96) 0%, rgba(9, 10, 18, 0.98) 58%, rgba(5, 6, 11, 0.99) 100%)',
+                    padding: 'clamp(28px, 5vw, 42px) clamp(22px, 4.5vw, 38px)',
+                    borderRadius: '28.5px',
+                    backdropFilter: 'blur(32px)',
+                    WebkitBackdropFilter: 'blur(32px)',
+                    boxSizing: 'border-box',
+                    overflow: 'hidden'
                 }
             },
-                React.createElement('label', { style: { color: 'rgba(255,255,255,0.7)', fontSize: '0.85rem', display: 'block', marginBottom: '6px' } }, 'Job Title'),
-                React.createElement('input', { type: 'text', name: 'title', placeholder: 'e.g. WordPress Developer', defaultValue: jobToEdit ? jobToEdit.title : '', required: true, style: jobInputStyle }),
+                // Subtle Cyber Grid Mesh Overlay
+                React.createElement('div', {
+                    style: {
+                        position: 'absolute',
+                        inset: 0,
+                        backgroundImage: 'linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px)',
+                        backgroundSize: '28px 28px',
+                        maskImage: 'radial-gradient(circle at 25% 20%, black 20%, transparent 78%)',
+                        WebkitMaskImage: 'radial-gradient(circle at 25% 20%, black 20%, transparent 78%)',
+                        pointerEvents: 'none',
+                        zIndex: 0
+                    }
+                }),
 
-                React.createElement('label', { style: { color: 'rgba(255,255,255,0.7)', fontSize: '0.85rem', display: 'block', marginBottom: '6px' } }, 'Salary'),
-                React.createElement('input', { type: 'text', name: 'salary', placeholder: 'e.g. PKR 50,000 - 80,000', defaultValue: jobToEdit ? jobToEdit.salary : '', style: jobInputStyle }),
+                // Ambient Aurora Corner Glows
+                React.createElement('div', {
+                    style: {
+                        position: 'absolute',
+                        top: '-90px',
+                        left: '-70px',
+                        width: '250px',
+                        height: '250px',
+                        background: 'radial-gradient(circle, rgba(0, 242, 254, 0.24), transparent 70%)',
+                        filter: 'blur(30px)',
+                        pointerEvents: 'none',
+                        zIndex: 0
+                    }
+                }),
+                React.createElement('div', {
+                    style: {
+                        position: 'absolute',
+                        bottom: '-90px',
+                        right: '-70px',
+                        width: '260px',
+                        height: '260px',
+                        background: 'radial-gradient(circle, rgba(255, 0, 128, 0.22), transparent 70%)',
+                        filter: 'blur(32px)',
+                        pointerEvents: 'none',
+                        zIndex: 0
+                    }
+                }),
 
-                React.createElement('label', { style: { color: 'rgba(255,255,255,0.7)', fontSize: '0.85rem', display: 'block', marginBottom: '6px' } }, 'Job Description'),
-                React.createElement('textarea', { name: 'description', placeholder: 'Job ki tafseel yahan likhein...', defaultValue: jobToEdit ? jobToEdit.description : '', required: true, rows: 5, style: { ...jobInputStyle, resize: 'vertical', fontFamily: 'inherit' } }),
+                // Form Fields Wrapper
+                React.createElement('div', { style: { position: 'relative', zIndex: 1 } },
+                    React.createElement('label', {
+                        style: {
+                            color: 'rgba(255, 255, 255, 0.85)',
+                            fontSize: '0.78rem',
+                            fontWeight: '800',
+                            letterSpacing: '1.1px',
+                            textTransform: 'uppercase',
+                            display: 'block',
+                            marginBottom: '8px'
+                        }
+                    }, '🏷️ Job Title'),
+                    React.createElement('input', {
+                        type: 'text',
+                        name: 'title',
+                        placeholder: 'e.g. WordPress Developer',
+                        defaultValue: jobToEdit ? jobToEdit.title : '',
+                        required: true,
+                        style: jobInputStyle
+                    }),
 
-                React.createElement('button', {
-                    type: 'submit', className: 'card-btn',
-                    style: { width: '100%', marginTop: '10px', padding: '14px', fontSize: '1rem', fontWeight: '700', background: 'linear-gradient(45deg, #00f2fe, #ff0080)', color: '#fff', border: 'none', borderRadius: '12px', cursor: 'pointer', boxShadow: '0 4px 20px rgba(255, 0, 128, 0.35)' }
-                }, jobToEdit ? 'Job Update Karein ✅' : 'Job Post Karein 🚀')
+                    React.createElement('label', {
+                        style: {
+                            color: 'rgba(255, 255, 255, 0.85)',
+                            fontSize: '0.78rem',
+                            fontWeight: '800',
+                            letterSpacing: '1.1px',
+                            textTransform: 'uppercase',
+                            display: 'block',
+                            marginBottom: '8px'
+                        }
+                    }, '💰 Salary Package'),
+                    React.createElement('input', {
+                        type: 'text',
+                        name: 'salary',
+                        placeholder: 'e.g. PKR 50,000 - 80,000',
+                        defaultValue: jobToEdit ? jobToEdit.salary : '',
+                        style: jobInputStyle
+                    }),
+
+                    React.createElement('label', {
+                        style: {
+                            color: 'rgba(255, 255, 255, 0.85)',
+                            fontSize: '0.78rem',
+                            fontWeight: '800',
+                            letterSpacing: '1.1px',
+                            textTransform: 'uppercase',
+                            display: 'block',
+                            marginBottom: '8px'
+                        }
+                    }, '📝 Job Description'),
+                    React.createElement('textarea', {
+                        name: 'description',
+                        placeholder: 'Job ki tafseel yahan likhein...',
+                        defaultValue: jobToEdit ? jobToEdit.description : '',
+                        required: true,
+                        rows: 5,
+                        style: { ...jobInputStyle, resize: 'vertical', fontFamily: 'inherit', lineHeight: '1.55' }
+                    }),
+
+                    React.createElement('button', {
+                        type: 'submit',
+                        className: 'card-btn',
+                        style: {
+                            width: '100%',
+                            marginTop: '8px',
+                            padding: '16px 24px',
+                            fontSize: '1rem',
+                            fontWeight: '800',
+                            letterSpacing: '0.5px',
+                            background: 'linear-gradient(135deg, #00f2fe 0%, #6e2bff 52%, #ff0080 100%)',
+                            color: '#ffffff',
+                            border: '1px solid rgba(255, 255, 255, 0.3)',
+                            borderRadius: '15px',
+                            cursor: 'pointer',
+                            boxShadow: '0 15px 35px rgba(255, 0, 128, 0.36), 0 0 25px rgba(0, 242, 254, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.4)'
+                        }
+                    }, jobToEdit ? 'Job Update Karein ✅' : 'Job Post Karein 🚀')
+                )
+            )
+        ),
+
+        // POSTED JOBS LIST (Admin Manage Section)
+        React.createElement('div', { style: { width: '100%', maxWidth: '580px' } },
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    marginBottom: '18px'
+                }
+            },
+                React.createElement('h3', {
+                    style: {
+                        color: '#ffffff',
+                        fontSize: '1.2rem',
+                        fontWeight: '800',
+                        margin: 0,
+                        letterSpacing: '-0.3px'
+                    }
+                }, '📋 Posted Jobs'),
+                React.createElement('span', {
+                    style: {
+                        fontSize: '0.75rem',
+                        fontWeight: '800',
+                        color: '#00f2fe',
+                        background: 'rgba(0, 242, 254, 0.1)',
+                        border: '1px solid rgba(0, 242, 254, 0.28)',
+                        padding: '4px 12px',
+                        borderRadius: '50px'
+                    }
+                }, `${jobs.length} Active`)
             ),
 
-            // POSTED JOBS LIST (Admin Manage Section)
-            React.createElement('div', { style: { width: '100%', maxWidth: '500px' } },
-                React.createElement('h3', { style: { color: 'rgba(255,255,255,0.8)', fontSize: '1.1rem', marginBottom: '16px', textAlign: 'left' } }, '📋 Posted Jobs'),
-
-                jobs.length === 0 ? React.createElement('p', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '0.9rem' } }, 'Abhi koi job post nahi hui.') :
-                    jobs.map(job => React.createElement('div', {
-                        key: job.id,
-                        style: { background: 'rgba(255, 255, 255, 0.04)', border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: '14px', padding: '16px 18px', marginBottom: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }
-                    },
-                        React.createElement('div', null,
-                            React.createElement('p', { style: { color: '#fff', fontWeight: '700', fontSize: '0.95rem', margin: 0 } }, job.title),
-                            React.createElement('p', { style: { color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', margin: '4px 0 0' } }, job.salary || 'Salary not mentioned')
+            jobs.length === 0 ? React.createElement('div', {
+                style: {
+                    textAlign: 'center',
+                    padding: '38px 20px',
+                    borderRadius: '20px',
+                    background: 'radial-gradient(circle at 50% 0%, rgba(25, 30, 50, 0.6), rgba(10, 12, 20, 0.85))',
+                    border: '1px dashed rgba(255, 255, 255, 0.14)',
+                    color: 'rgba(255, 255, 255, 0.5)',
+                    fontSize: '0.92rem'
+                }
+            }, 'Abhi koi job post nahi hui.') :
+                jobs.map(job => React.createElement('div', {
+                    key: job.id,
+                    style: {
+                        position: 'relative',
+                        background: 'linear-gradient(145deg, rgba(24, 28, 46, 0.88) 0%, rgba(10, 12, 20, 0.96) 100%)',
+                        border: '1px solid rgba(255, 255, 255, 0.11)',
+                        borderRadius: '18px',
+                        padding: '18px 20px',
+                        marginBottom: '14px',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '12px',
+                        boxShadow: '0 14px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+                        overflow: 'hidden'
+                    }
+                },
+                    React.createElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '5px' } },
+                        React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } },
+                            React.createElement('span', {
+                                style: {
+                                    width: '7px',
+                                    height: '7px',
+                                    borderRadius: '50%',
+                                    background: '#00ff88',
+                                    boxShadow: '0 0 8px #00ff88'
+                                }
+                            }),
+                            React.createElement('p', {
+                                style: { color: '#ffffff', fontWeight: '800', fontSize: '1rem', margin: 0, letterSpacing: '-0.2px' }
+                            }, job.title)
                         ),
-                        React.createElement('div', { style: { display: 'flex', gap: '8px' } },
-                            React.createElement('button', { onClick: toEditJobForm(job), style: { padding: '8px 14px', fontSize: '0.8rem', fontWeight: '600', color: '#00f2fe', background: 'rgba(0, 242, 254, 0.1)', border: '1px solid rgba(0, 242, 254, 0.35)', borderRadius: '10px', cursor: 'pointer' } }, 'Edit ✏️'),
-                            React.createElement('button', { onClick: () => handleJobDelete(job.id), style: { padding: '8px 14px', fontSize: '0.8rem', fontWeight: '600', color: '#ff3366', background: 'rgba(255, 51, 102, 0.1)', border: '1px solid rgba(255, 51, 102, 0.35)', borderRadius: '10px', cursor: 'pointer' } }, 'Delete 🗑️')
-                        )
-                    ))
-            )
-        );
-    } else if (currentPage === 'available-jobs') {
+                        React.createElement('p', {
+                            style: { color: '#00f2fe', fontSize: '0.82rem', fontWeight: '600', margin: '0 0 0 15px', opacity: 0.88 }
+                        }, job.salary || 'Salary not mentioned')
+                    ),
+                    React.createElement('div', { style: { display: 'flex', gap: '8px' } },
+                        React.createElement('button', {
+                            onClick: toEditJobForm(job),
+                            style: {
+                                padding: '9px 15px',
+                                fontSize: '0.82rem',
+                                fontWeight: '700',
+                                color: '#00f2fe',
+                                background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.14), rgba(122, 40, 255, 0.12))',
+                                border: '1px solid rgba(0, 242, 254, 0.38)',
+                                borderRadius: '11px',
+                                cursor: 'pointer',
+                                boxShadow: '0 4px 12px rgba(0, 242, 254, 0.12)'
+                            }
+                        }, 'Edit ✏️'),
+                        React.createElement('button', {
+                            onClick: () => handleJobDelete(job.id),
+                            style: {
+                                padding: '9px 15px',
+                                fontSize: '0.82rem',
+                                fontWeight: '700',
+                                color: '#ff4d79',
+                                background: 'linear-gradient(135deg, rgba(255, 51, 102, 0.15), rgba(255, 0, 128, 0.12))',
+                                border: '1px solid rgba(255, 51, 102, 0.38)',
+                                borderRadius: '11px',
+                                cursor: 'pointer',
+                                boxShadow: '0 4px 12px rgba(255, 51, 102, 0.12)'
+                            }
+                        }, 'Delete 🗑️')
+                    )
+                ))
+        )
+    );
+} else if (currentPage === 'available-jobs') {
         mainElement = React.createElement('main', {
             className: 'services-page',
             style: {
@@ -16171,34 +17476,472 @@ const QuickKitApp = () => {
     )
 ) // Unified Card ends here
         );
-    } else if (currentPage === 'website-upload-form') {
-        const inputStyle = { width: '100%', padding: '14px 18px', margin: '0 0 18px 0', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.1)', background: 'rgba(255, 255, 255, 0.05)', color: '#fff', fontSize: '0.95rem', outline: 'none', boxSizing: 'border-box' };
+    }else if (currentPage === 'website-upload-form') {
+    const inputStyle = {
+        width: '100%',
+        padding: '15px 18px',
+        margin: '0 0 18px 0',
+        borderRadius: '14px',
+        border: '1px solid rgba(255, 255, 255, 0.09)',
+        background: 'rgba(255, 255, 255, 0.035)',
+        color: '#ffffff',
+        fontSize: '0.96rem',
+        outline: 'none',
+        boxSizing: 'border-box',
+        boxShadow: 'inset 0 2px 6px rgba(0, 0, 0, 0.38), 0 1px 0 rgba(255, 255, 255, 0.04)',
+        fontFamily: 'inherit'
+    };
 
-        mainElement = React.createElement('main', { className: 'services-page', style: { padding: '40px 20px', minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center' } },
-            React.createElement('button', { className: 'card-btn', style: { marginBottom: '20px', borderColor: 'rgba(255,255,255,0.3)' }, onClick: (e) => { e.preventDefault(); setCurrentPage('upload-page'); } }, '← Back to Uploads'),
-            React.createElement('h2', { style: { color: '#00f2fe', fontSize: '2rem', marginBottom: '25px', textAlign: 'center' } }, websiteToEdit ? 'Website Edit Karein ✏️' : 'Nayi Website Post Karein 🚀'),
+    mainElement = React.createElement('main', {
+        className: 'services-page',
+        style: {
+            padding: 'clamp(30px, 5vw, 52px) 20px',
+            minHeight: '85vh',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            boxSizing: 'border-box'
+        }
+    },
+        // Top Navigation Bar
+        React.createElement('div', {
+            style: {
+                width: '100%',
+                maxWidth: '580px',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '12px',
+                marginBottom: '26px'
+            }
+        },
+            React.createElement('button', {
+                type: 'button',
+                className: 'card-btn',
+                onClick: (e) => { e.preventDefault(); setCurrentPage('upload-page'); },
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    color: '#ffffff',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    padding: '11px 20px',
+                    borderRadius: '14px',
+                    cursor: 'pointer',
+                    fontWeight: '700',
+                    fontSize: '0.88rem',
+                    letterSpacing: '0.3px',
+                    backdropFilter: 'blur(16px)',
+                    WebkitBackdropFilter: 'blur(16px)',
+                    boxShadow: '0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
+                }
+            }, '← Back to Uploads'),
 
-            React.createElement('form', { key: websiteToEdit ? `edit-${websiteToEdit.id}` : 'new-site', onSubmit: handleWebsiteFormSubmit, style: { width: '100%', maxWidth: '500px', background: 'rgba(20, 20, 30, 0.75)', padding: '35px 30px', borderRadius: '24px', border: '1px solid rgba(255, 255, 255, 0.1)' } },
-                React.createElement('input', { type: 'text', name: 'name', placeholder: 'Website Name', defaultValue: websiteToEdit ? websiteToEdit.name : '', required: true, style: inputStyle }),
-                React.createElement('input', { type: 'text', name: 'price', placeholder: 'Price (e.g. 50,000 PKR)', defaultValue: websiteToEdit ? websiteToEdit.price : '', required: true, style: inputStyle }),
-                React.createElement('input', { type: 'url', name: 'imageLink', placeholder: 'Image URL', defaultValue: websiteToEdit ? websiteToEdit.imageLink : '', required: true, style: inputStyle }),
-                React.createElement('input', { type: 'url', name: 'siteLink', placeholder: 'Website Live Link', defaultValue: websiteToEdit ? websiteToEdit.siteLink : '', required: true, style: inputStyle }),
-                React.createElement('textarea', { name: 'description', placeholder: 'Website Description...', defaultValue: websiteToEdit ? websiteToEdit.description : '', required: true, rows: 5, style: { ...inputStyle, resize: 'vertical' } }),
-                React.createElement('button', { type: 'submit', className: 'card-btn', style: { width: '100%', background: 'linear-gradient(45deg, #00f2fe, #00e08c)' } }, websiteToEdit ? 'Update ✅' : 'Post Website 🚀')
+            React.createElement('span', {
+                style: {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    fontSize: '10.5px',
+                    fontWeight: '800',
+                    letterSpacing: '1.6px',
+                    textTransform: 'uppercase',
+                    color: '#00f2fe',
+                    background: 'linear-gradient(90deg, rgba(0, 242, 254, 0.14), rgba(0, 224, 140, 0.14))',
+                    border: '1px solid rgba(0, 242, 254, 0.32)',
+                    padding: '6px 14px',
+                    borderRadius: '50px',
+                    boxShadow: '0 4px 15px rgba(0, 242, 254, 0.12)'
+                }
+            },
+                React.createElement('span', {
+                    style: {
+                        width: '7px',
+                        height: '7px',
+                        borderRadius: '50%',
+                        background: '#00ff88',
+                        boxShadow: '0 0 10px #00ff88'
+                    }
+                }),
+                'PORTFOLIO STUDIO'
+            )
+        ),
+
+        // Header & Glowing Icon Orb
+        React.createElement('div', {
+            style: {
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                textAlign: 'center',
+                marginBottom: '28px',
+                maxWidth: '580px'
+            }
+        },
+            React.createElement('div', {
+                style: {
+                    width: '74px',
+                    height: '74px',
+                    borderRadius: '22px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '2.3rem',
+                    marginBottom: '16px',
+                    background: 'linear-gradient(145deg, rgba(0, 242, 254, 0.18), rgba(0, 224, 140, 0.16))',
+                    border: '1px solid rgba(0, 242, 254, 0.45)',
+                    boxShadow: '0 16px 38px rgba(0, 242, 254, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.35)'
+                }
+            }, '🌐'),
+            React.createElement('h2', {
+                style: {
+                    margin: '0 0 8px 0',
+                    fontSize: 'clamp(1.75rem, 5vw, 2.3rem)',
+                    fontWeight: '900',
+                    letterSpacing: '-0.7px',
+                    background: 'linear-gradient(95deg, #ffffff 15%, #00f2fe 58%, #00e08c 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    textAlign: 'center'
+                }
+            }, websiteToEdit ? 'Website Edit Karein ✏️' : 'Nayi Website Post Karein 🚀'),
+            React.createElement('p', {
+                style: {
+                    margin: 0,
+                    fontSize: '0.9rem',
+                    color: 'rgba(255, 255, 255, 0.55)',
+                    lineHeight: '1.5'
+                }
+            }, websiteToEdit
+                ? 'Active showcase project ki pricing, links aur details update karein.'
+                : 'Apex Code marketplace & portfolio par naya ready-to-launch project publish karein.')
+        ),
+
+        // Outer Holographic Border Wrapper for Form Card
+        React.createElement('div', {
+            style: {
+                position: 'relative',
+                width: '100%',
+                maxWidth: '580px',
+                padding: '1.5px',
+                borderRadius: '30px',
+                background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.58) 0%, rgba(122, 40, 255, 0.28) 50%, rgba(0, 224, 140, 0.55) 100%)',
+                boxShadow: '0 40px 95px -15px rgba(0, 0, 0, 0.9), 0 0 55px rgba(0, 242, 254, 0.14)',
+                marginBottom: '48px',
+                boxSizing: 'border-box'
+            }
+        },
+            React.createElement('form', {
+                key: websiteToEdit ? `edit-${websiteToEdit.id}` : 'new-site',
+                onSubmit: handleWebsiteFormSubmit,
+                style: {
+                    position: 'relative',
+                    width: '100%',
+                    background: 'radial-gradient(circle at 0% 0%, rgba(28, 32, 52, 0.96) 0%, rgba(9, 10, 18, 0.98) 58%, rgba(5, 6, 11, 0.99) 100%)',
+                    padding: 'clamp(28px, 5vw, 42px) clamp(22px, 4.5vw, 38px)',
+                    borderRadius: '28.5px',
+                    backdropFilter: 'blur(32px)',
+                    WebkitBackdropFilter: 'blur(32px)',
+                    boxSizing: 'border-box',
+                    overflow: 'hidden'
+                }
+            },
+                // Subtle Cyber Grid Mesh Overlay
+                React.createElement('div', {
+                    style: {
+                        position: 'absolute',
+                        inset: 0,
+                        backgroundImage: 'linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px)',
+                        backgroundSize: '28px 28px',
+                        maskImage: 'radial-gradient(circle at 25% 20%, black 20%, transparent 78%)',
+                        WebkitMaskImage: 'radial-gradient(circle at 25% 20%, black 20%, transparent 78%)',
+                        pointerEvents: 'none',
+                        zIndex: 0
+                    }
+                }),
+
+                // Ambient Corner Glows
+                React.createElement('div', {
+                    style: {
+                        position: 'absolute',
+                        top: '-90px',
+                        left: '-70px',
+                        width: '250px',
+                        height: '250px',
+                        background: 'radial-gradient(circle, rgba(0, 242, 254, 0.24), transparent 70%)',
+                        filter: 'blur(30px)',
+                        pointerEvents: 'none',
+                        zIndex: 0
+                    }
+                }),
+                React.createElement('div', {
+                    style: {
+                        position: 'absolute',
+                        bottom: '-90px',
+                        right: '-70px',
+                        width: '260px',
+                        height: '260px',
+                        background: 'radial-gradient(circle, rgba(0, 224, 140, 0.22), transparent 70%)',
+                        filter: 'blur(32px)',
+                        pointerEvents: 'none',
+                        zIndex: 0
+                    }
+                }),
+
+                // Form Fields Wrapper
+                React.createElement('div', { style: { position: 'relative', zIndex: 1 } },
+                    // 2-Column Row: Website Name & Price
+                    React.createElement('div', {
+                        style: {
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                            gap: '14px'
+                        }
+                    },
+                        React.createElement('div', null,
+                            React.createElement('label', {
+                                style: {
+                                    color: 'rgba(255, 255, 255, 0.85)',
+                                    fontSize: '0.76rem',
+                                    fontWeight: '800',
+                                    letterSpacing: '1.1px',
+                                    textTransform: 'uppercase',
+                                    display: 'block',
+                                    marginBottom: '8px'
+                                }
+                            }, '🏷️ Website Name'),
+                            React.createElement('input', {
+                                type: 'text',
+                                name: 'name',
+                                placeholder: 'Website Name',
+                                defaultValue: websiteToEdit ? websiteToEdit.name : '',
+                                required: true,
+                                style: inputStyle
+                            })
+                        ),
+                        React.createElement('div', null,
+                            React.createElement('label', {
+                                style: {
+                                    color: 'rgba(255, 255, 255, 0.85)',
+                                    fontSize: '0.76rem',
+                                    fontWeight: '800',
+                                    letterSpacing: '1.1px',
+                                    textTransform: 'uppercase',
+                                    display: 'block',
+                                    marginBottom: '8px'
+                                }
+                            }, '💰 Price Tag'),
+                            React.createElement('input', {
+                                type: 'text',
+                                name: 'price',
+                                placeholder: 'Price (e.g. 50,000 PKR)',
+                                defaultValue: websiteToEdit ? websiteToEdit.price : '',
+                                required: true,
+                                style: inputStyle
+                            })
+                        )
+                    ),
+
+                    React.createElement('label', {
+                        style: {
+                            color: 'rgba(255, 255, 255, 0.85)',
+                            fontSize: '0.76rem',
+                            fontWeight: '800',
+                            letterSpacing: '1.1px',
+                            textTransform: 'uppercase',
+                            display: 'block',
+                            marginBottom: '8px'
+                        }
+                    }, '🖼️ Preview Image URL'),
+                    React.createElement('input', {
+                        type: 'url',
+                        name: 'imageLink',
+                        placeholder: 'Image URL',
+                        defaultValue: websiteToEdit ? websiteToEdit.imageLink : '',
+                        required: true,
+                        style: inputStyle
+                    }),
+
+                    React.createElement('label', {
+                        style: {
+                            color: 'rgba(255, 255, 255, 0.85)',
+                            fontSize: '0.76rem',
+                            fontWeight: '800',
+                            letterSpacing: '1.1px',
+                            textTransform: 'uppercase',
+                            display: 'block',
+                            marginBottom: '8px'
+                        }
+                    }, '🔗 Website Live Demo URL'),
+                    React.createElement('input', {
+                        type: 'url',
+                        name: 'siteLink',
+                        placeholder: 'Website Live Link',
+                        defaultValue: websiteToEdit ? websiteToEdit.siteLink : '',
+                        required: true,
+                        style: inputStyle
+                    }),
+
+                    React.createElement('label', {
+                        style: {
+                            color: 'rgba(255, 255, 255, 0.85)',
+                            fontSize: '0.76rem',
+                            fontWeight: '800',
+                            letterSpacing: '1.1px',
+                            textTransform: 'uppercase',
+                            display: 'block',
+                            marginBottom: '8px'
+                        }
+                    }, '📝 Project Description'),
+                    React.createElement('textarea', {
+                        name: 'description',
+                        placeholder: 'Website Description...',
+                        defaultValue: websiteToEdit ? websiteToEdit.description : '',
+                        required: true,
+                        rows: 5,
+                        style: { ...inputStyle, resize: 'vertical', lineHeight: '1.55' }
+                    }),
+
+                    React.createElement('button', {
+                        type: 'submit',
+                        className: 'card-btn',
+                        style: {
+                            width: '100%',
+                            marginTop: '8px',
+                            padding: '16px 24px',
+                            fontSize: '1rem',
+                            fontWeight: '800',
+                            letterSpacing: '0.5px',
+                            background: 'linear-gradient(135deg, #00f2fe 0%, #00e08c 100%)',
+                            color: '#041014',
+                            border: '1px solid rgba(255, 255, 255, 0.35)',
+                            borderRadius: '15px',
+                            cursor: 'pointer',
+                            boxShadow: '0 15px 35px rgba(0, 224, 140, 0.32), 0 0 25px rgba(0, 242, 254, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.5)'
+                        }
+                    }, websiteToEdit ? 'Update ✅' : 'Post Website 🚀')
+                )
+            )
+        ),
+
+        // Admin List to Edit/Delete
+        React.createElement('div', { style: { width: '100%', maxWidth: '580px' } },
+            React.createElement('div', {
+                style: {
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    marginBottom: '18px'
+                }
+            },
+                React.createElement('h3', {
+                    style: {
+                        color: '#ffffff',
+                        fontSize: '1.2rem',
+                        fontWeight: '800',
+                        margin: 0,
+                        letterSpacing: '-0.3px'
+                    }
+                }, '⚡ Published Websites'),
+                React.createElement('span', {
+                    style: {
+                        fontSize: '0.75rem',
+                        fontWeight: '800',
+                        color: '#00f2fe',
+                        background: 'rgba(0, 242, 254, 0.1)',
+                        border: '1px solid rgba(0, 242, 254, 0.28)',
+                        padding: '4px 12px',
+                        borderRadius: '50px'
+                    }
+                }, `${websites.length} Live`)
             ),
 
-            // Admin List to Edit/Delete
-            React.createElement('div', { style: { width: '100%', maxWidth: '500px', marginTop: '30px' } },
-                websites.map(site => React.createElement('div', { key: site.id, style: { background: 'rgba(255,255,255,0.05)', padding: '15px', borderRadius: '10px', marginBottom: '10px', display: 'flex', justifyContent: 'space-between' } },
-                    React.createElement('span', { style: { color: '#fff' } }, site.name),
-                    React.createElement('div', null,
-                        React.createElement('button', { onClick: toEditWebsiteForm(site), style: { marginRight: '10px', background: 'none', color: '#00f2fe', border: 'none', cursor: 'pointer' } }, 'Edit'),
-                        React.createElement('button', { onClick: () => handleWebsiteDelete(site.id), style: { background: 'none', color: '#ff3366', border: 'none', cursor: 'pointer' } }, 'Delete')
+            websites.length === 0
+                ? React.createElement('div', {
+                    style: {
+                        textAlign: 'center',
+                        padding: '38px 20px',
+                        borderRadius: '20px',
+                        background: 'radial-gradient(circle at 50% 0%, rgba(25, 30, 50, 0.6), rgba(10, 12, 20, 0.85))',
+                        border: '1px dashed rgba(255, 255, 255, 0.14)',
+                        color: 'rgba(255, 255, 255, 0.5)',
+                        fontSize: '0.92rem'
+                    }
+                }, 'Abhi koi website post nahi hui.')
+                : websites.map(site => React.createElement('div', {
+                    key: site.id,
+                    style: {
+                        position: 'relative',
+                        background: 'linear-gradient(145deg, rgba(24, 28, 46, 0.88) 0%, rgba(10, 12, 20, 0.96) 100%)',
+                        border: '1px solid rgba(255, 255, 255, 0.11)',
+                        borderRadius: '18px',
+                        padding: '16px 20px',
+                        marginBottom: '14px',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '12px',
+                        boxShadow: '0 14px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
+                    }
+                },
+                    React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '12px' } },
+                        site.imageLink && React.createElement('img', {
+                            src: site.imageLink,
+                            alt: site.name,
+                            style: {
+                                width: '44px',
+                                height: '44px',
+                                borderRadius: '12px',
+                                objectFit: 'cover',
+                                border: '1px solid rgba(0, 242, 254, 0.35)'
+                            }
+                        }),
+                        React.createElement('div', null,
+                            React.createElement('span', {
+                                style: { color: '#ffffff', fontWeight: '800', fontSize: '0.98rem', display: 'block' }
+                            }, site.name),
+                            site.price && React.createElement('span', {
+                                style: { color: '#00e08c', fontSize: '0.8rem', fontWeight: '700' }
+                            }, site.price)
+                        )
+                    ),
+                    React.createElement('div', { style: { display: 'flex', gap: '8px' } },
+                        React.createElement('button', {
+                            onClick: toEditWebsiteForm(site),
+                            style: {
+                                padding: '9px 15px',
+                                fontSize: '0.82rem',
+                                fontWeight: '700',
+                                color: '#00f2fe',
+                                background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.14), rgba(122, 40, 255, 0.12))',
+                                border: '1px solid rgba(0, 242, 254, 0.38)',
+                                borderRadius: '11px',
+                                cursor: 'pointer',
+                                boxShadow: '0 4px 12px rgba(0, 242, 254, 0.12)'
+                            }
+                        }, 'Edit ✏️'),
+                        React.createElement('button', {
+                            onClick: () => handleWebsiteDelete(site.id),
+                            style: {
+                                padding: '9px 15px',
+                                fontSize: '0.82rem',
+                                fontWeight: '700',
+                                color: '#ff4d79',
+                                background: 'linear-gradient(135deg, rgba(255, 51, 102, 0.15), rgba(255, 0, 128, 0.12))',
+                                border: '1px solid rgba(255, 51, 102, 0.38)',
+                                borderRadius: '11px',
+                                cursor: 'pointer',
+                                boxShadow: '0 4px 12px rgba(255, 51, 102, 0.12)'
+                            }
+                        }, 'Delete 🗑️')
                     )
                 ))
-            )
-        );
-    } else if (currentPage === 'websites-for-sale') {
+        )
+    );
+} else if (currentPage === 'websites-for-sale') {
         // 💡 Helper function to extract numeric price for accurate sorting
         const getNumericPrice = (priceStr) => {
             if (!priceStr) return 0;
